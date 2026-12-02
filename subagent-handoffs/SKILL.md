@@ -86,8 +86,17 @@ from `templates/CLAUDE.md`, and start each brief from `templates/brief.md`.
   in-place edit; a mistake is deleted, not documented.
 - A **done** handoff file is a frozen record of what that agent did. It is
   never updated. A later correction is a new unit, or an edit to the
-  fact's home. It is kept only for review: once the user is fully
-  satisfied, cleanup `git rm`s it (Procedure, Close).
+  fact's home. It is kept only until its work is accepted; then cleanup
+  `git rm`s it (Procedure, Close).
+
+## Acceptance
+
+The coordinator accepts a unit by keeping its commits at Receive. It may
+accept on its own warrant when it is confident enough that the user would;
+the bar is roughly 85% by default, higher as a wrong acceptance gets
+costlier or harder to undo, lower as it gets cheaper. Below the bar, it asks
+for the user's review and waits. The close commit says who accepted:
+`(accepted: coordinator)` or `(reviewed: user)`.
 
 ## Procedure
 
@@ -110,7 +119,8 @@ from `templates/CLAUDE.md`, and start each brief from `templates/brief.md`.
 5. **Receive:** the agent replies with the path, its unit committed. Read
    its Final report and its commits, and tick the plan's checkbox. Treat the
    commits as a collaborator's: keep them, reset them, `--fixup` them, or
-   ask the agent for more. Then route what came back:
+   ask the agent for more. Keeping them accepts the unit (Acceptance). Then route what
+   came back:
    - a rule every agent needs (an environment workaround) goes into
      `CLAUDE.md`;
    - a constraint on later units goes into their briefs, or into the doc
@@ -125,8 +135,8 @@ from `templates/CLAUDE.md`, and start each brief from `templates/brief.md`.
    in-flight units, each one's Steps say how far it got, and on its scope
    the index holds its finished edits and the working tree its edit in
    flight. Relaunch each with "Resume the task in {{path}}".
-8. **Close:** when the plan's success criteria pass and the user is fully
-   satisfied on review, record the plan's commit range in the plan, then
+8. **Close:** when the plan's success criteria pass and its units are
+   accepted, record the plan's commit range in the plan, then
    `git rm -r {{plan}}.kb/ {{plan}}.jsonschema.yaml`. Its record stays in
    git (`git log -- {{plan}}.kb/`).
 

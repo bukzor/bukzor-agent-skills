@@ -12,6 +12,7 @@ ontology:
   - handoff file
 non-claim-tokens:
   - DAG
+  - POC
 stale-when: a rung nothing cites and nothing fills -- the chain was copied rather than chosen, and the stratification wants re-deriving from what this method actually argues about
 ---
 
