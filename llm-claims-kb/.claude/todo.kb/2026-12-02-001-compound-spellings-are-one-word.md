@@ -1,6 +1,6 @@
 ---
 managed-by: Skill(llm-subtask)
-status: open
+status: done
 required-reading:
   - ../../SKILL.md
   - ../../lib/python/llm_claims_kb/ownership.py
@@ -90,8 +90,88 @@ To settle and report:
 
 ## Steps
 
+- [x] Baseline measurement (`trash/compound/before.*`, gitignored)
+- [x] Tests first: `ownership_test.py`, observed red
+- [x] Adapter: one normalizer, one tokenizer, all sites routed
+- [x] Measure after; attribute each moved finding; acronym variant measured
+- [x] Claim file in `notation.kb/`; docstrings cite its label
+- [x] Checks: pytest, `--census`, the law's witnesses, ledger graph
+- [x] Final report, `status: done`, path-scoped commit
+
 ## Decisions
+
+- **Acronym runs stay whole** (`HTTPServer` -> `httpserver`; `GitHub`
+  still splits, a lower-to-upper boundary). Measured with the extra split
+  `(?<=[A-Z])(?=[A-Z][a-z])`: census, trespass docket and candidates were
+  byte-identical to the unsplit run, so the measurement is neutral. The
+  tie breaks on what each would misread in the fleet's prose: 0
+  acronym-led compounds to separate, against 6 plural acronyms (`ADRs` x5,
+  `READMEs`) the split would mangle (`ADRs` -> `ad-rs`), and `ADR` is a
+  stipulated word.
+- **One tokenizer, not just one normalizer.** The brief routed the sites
+  through one normalizing function; they also had three token regexes,
+  which disagreed beyond compounds (`spoken` glued `edge--and` into one
+  token and kept `owner's` whole; `says` heard `edge` inside `edge-input`).
+  `words()` is now the single tokenization (maximal `[a-z]+(-[a-z]+)*`
+  runs) and `says()` draws exactly its boundaries, so the sites cannot
+  disagree on any input. Candidate counting keeps its >=3-letter filter,
+  now applied to the whole token (`candidate_words`).
+- Phrase stipulations match across any whitespace (`\s+`), so a phrase
+  wrapped across a line break is heard. Moved no finding.
+- Ontology words are hyphenated through a `ontology(theory)` helper at
+  every adapter site that read `theory.ontology`; `ledger.py` is untouched.
+- Claim: `COMPOUND_SPELLING`, `notation.kb/a-compound-is-one-word-in-any-spelling.md`,
+  `standing: user`. The user's ruling covers underscore and camelCase;
+  extending it to stipulations (from this brief, not the user's quoted
+  words), the measurement, and the two adapter choices sit under a
+  `[!DRAFT]` callout in the body, per ruling-fidelity.
+- The law (`design.claims.kb/ownership.py`) needed no change; its
+  witnesses all pass.
 
 ## Open Questions
 
+- Three new trespasses await a confinement audit (cull, move, admit,
+  uniquify), none charged to work in this brief: `python` (owned by
+  `deformalize/.../reader.kb`, said by `purpose.kb`), `extension` (owned
+  by `docs/dev/.../extension.kb`, said by `authorship.kb`), `operator`
+  (owned by `docs/dev/.../authorship.kb`, said by `adjudication.kb`).
+- `bin/llm-claims-kb-graph` fails in `neato -n2` ("missing pos
+  information") on the bare `llm-claims/claims.kb` and `llm-kb/claims.kb`
+  roots; it renders `llm-claims/claims.kb/design.claims.kb` fine.
+  Unrelated to this change; not investigated.
+
 ## Final report
+
+Checks, all foreground from the repo root:
+
+- `uv run pytest -q llm-claims-kb/lib/python/llm_claims_kb/`: 69 passed
+  (50 new in `ownership_test.py`, each observed red against stubs that
+  kept the old behavior).
+- `uv run llm-claims-kb-ownership --census`, before -> after:
+  `trespasses: 26 over 21` -> `29 over 24`; doubles `1 contending, 1
+  inert, 51 foreign` and `imports: 9 idle of 106` unchanged.
+- `--trespass`: +3, -0. All three real, attributed: `python` by ontology
+  normalization (stipulated `Python` never matched lowercased prose);
+  `extension`, `operator` by the shared tokenizer (possessives
+  `extension's`, `operator's` that `says` heard and `spoken` missed).
+- `--candidates`: own 27 -> 25, cull 14 -> 14. `adr` left (now owned via
+  stipulated `ADR`); `fused` fell below the floor (some uses were the
+  label `WHY_IS_FUSED`). Labels-as-one-token also trimmed `act`, `guide`,
+  `dialect`, `idle` by 1-3 uses each, no row crossing a threshold. So
+  labels moved candidates, never trespasses.
+- Law witnesses (`python llm-claims/claims.kb/design.claims.kb/ownership.py`):
+  all 9 pass. `llm.kb-validate llm-claims/claims.kb`: 97 files, 0 errors.
+  `llm-claims-kb-mentions llm-claims/claims.kb`: 0 unresolved. Ledger
+  graph of `design.claims.kb`: acyclic. pyright and black: clean.
+- The first draft of the claim trespassed (`idle import` in its own
+  prose); reworded, census back to 29/24.
+
+Deviation from the brief: one tokenizer as well as one normalizer
+(Decisions). Scratch measurements: `trash/compound/` (gitignored).
+
+Results live in:
+
+- `llm-claims-kb/lib/python/llm_claims_kb/ownership.py` (`hyphenated`,
+  `words`, `says`, `ontology`, `candidate_words`)
+- `llm-claims-kb/lib/python/llm_claims_kb/ownership_test.py`
+- `llm-claims/claims.kb/design.claims.kb/notation.kb/a-compound-is-one-word-in-any-spelling.md`

@@ -100,9 +100,30 @@ def speech(path: Path) -> str:
     return re.sub(r"\A---\n.*?\n---\n", "", path.read_text(), flags=re.DOTALL)
 
 
+def hyphenated(text: str) -> str:
+    """Text with every compound spelled kebab-case: `edgeInput`, `edge_input`
+    and `EDGE_INPUT` all read `edge-input` (COMPOUND_SPELLING).
+
+    Ontology words pass through it too, so a stipulation matches in any
+    spelling. Acronym runs stay whole (`HTTPServer` reads `httpserver`):
+    split, a plural acronym such as `ADRs` would read `ad-rs`.
+    """
+    return re.sub(r"(?<=[a-z])(?=[A-Z])", "-", text).replace("_", "-").lower()
+
+
+def words(text: str) -> tuple[str, ...]:
+    """Hyphenated text's words, in order: maximal hyphen-joined letter runs.
+
+    Every listening site reads this one tokenization (COMPOUND_SPELLING), so
+    no site hears `edge` where another hears only `edge-input`. A double dash
+    separates, and an apostrophe drops, so `owner's` says `owner`.
+    """
+    return tuple(re.findall(r"[a-z]+(?:-[a-z]+)*", text))
+
+
 def prose(path: Path) -> str:
-    """What the law listens to: the claim's speech, lowercased."""
-    return speech(path).lower()
+    """What the law listens to: the claim's speech, hyphenated."""
+    return hyphenated(speech(path))
 
 
 def quotes(theory: Theory, word: str) -> Iterable[tuple[str, str]]:
@@ -115,15 +136,25 @@ def quotes(theory: Theory, word: str) -> Iterable[tuple[str, str]]:
         if claim:
             for block in speech(claim.path).split("\n\n"):
                 for line in re.split(r"(?<=[.!?;:])\s+", " ".join(block.split())):
-                    if says(line.lower(), word):
+                    if says(hyphenated(line), word):
                         yield claim.path.name, line
         else:
             pass
 
 
 def says(text: str, word: str) -> bool:
-    """The word on word boundaries, bare or plural."""
-    return re.search(rf"(?<!\w){re.escape(word)}s?(?!\w)", text) is not None
+    """Hyphenated text says the hyphenated word, bare or plural: as whole
+    words, the boundaries `words` draws (COMPOUND_SPELLING)."""
+    phrase = r"\s+".join(map(re.escape, word.split()))
+    return (
+        re.search(rf"(?<![a-z])(?<![a-z]-){phrase}s?(?![a-z])(?!-[a-z])", text)
+        is not None
+    )
+
+
+def ontology(theory: Theory) -> frozenset[str]:
+    """The theory's stipulated words, hyphenated like the prose they match."""
+    return frozenset(map(hyphenated, theory.ontology))
 
 
 def own_text(theory: Theory) -> str:
@@ -138,15 +169,16 @@ def own_text(theory: Theory) -> str:
     )
 
 
-def spoken(text: str, words: Iterable[str]) -> frozenset[str]:
-    """Which of the words the text says -- bare or plural, phrases included.
+def spoken(text: str, listening: Iterable[str]) -> frozenset[str]:
+    """Which listened-for words the text says -- bare or plural, phrases
+    included, with exactly the verdicts `says` gives (COMPOUND_SPELLING).
 
     Single words go through a token set because the candidate list is the
     whole fleet's ontology and a regex apiece is the scan's hot loop.
     """
-    tokens = frozenset(re.findall(r"[a-z][a-z'-]*", text))
-    singles = frozenset(word for word in words if " " not in word)
-    phrases = frozenset(word for word in words if " " in word)
+    tokens = frozenset(words(text))
+    singles = frozenset(word for word in listening if " " not in word)
+    phrases = frozenset(word for word in listening if " " in word)
     return frozenset(
         word for word in singles if word in tokens or f"{word}s" in tokens
     ) | frozenset(word for word in phrases if says(text, word))
@@ -188,7 +220,7 @@ def adapt(theories: Sequence[Theory], candidates: frozenset[str]) -> frozenset:
     return frozenset(
         law.Theory(
             path=address(theory),
-            ontology=frozenset(theory.ontology),
+            ontology=ontology(theory),
             says=spoken(own_text(theory), candidates) if candidates else frozenset(),
             imports=tuple(
                 address(home[prior.path.resolve()])
@@ -212,7 +244,7 @@ def doubles(theories: Sequence[Theory]) -> Iterable[tuple[str, str, Theory, Theo
                     verdict = "foreign"
                 else:
                     verdict = "contending"
-                for word in sorted(set(one.ontology) & set(other.ontology)):
+                for word in sorted(ontology(one) & ontology(other)):
                     yield word, verdict, one, other
 
 
@@ -223,7 +255,7 @@ def trespasses(theories: Sequence[Theory]) -> tuple[tuple[str, tuple, tuple], ..
     generates (EXCLUSION_FORCE), so grouping the findings once beats asking
     the law's `force` per word, which recomputes the whole scan each call.
     """
-    candidates = {word for theory in theories for word in theory.ontology}
+    candidates = {word for theory in theories for word in ontology(theory)}
     barrel = adapt(theories, frozenset(candidates - contended(theories)))
     docket: dict[tuple[str, tuple], set[tuple]] = {}
     for owner_path, site_path, word in law.word_findings(barrel):
@@ -236,6 +268,11 @@ def trespasses(theories: Sequence[Theory]) -> tuple[tuple[str, tuple, tuple], ..
     )
 
 
+def candidate_words(text: str) -> Iterable[str]:
+    """The words worth weighing for ownership: three letters or more."""
+    return (word for word in words(text) if len(word) >= 3)
+
+
 def usage(theories: Sequence[Theory]) -> Mapping[str, Mapping[str, Counter[str]]]:
     """Per ledger, per word: how many times each theory says it.
 
@@ -246,9 +283,7 @@ def usage(theories: Sequence[Theory]) -> Mapping[str, Mapping[str, Counter[str]]
     tally: dict[str, dict[str, Counter[str]]] = {}
     for theory in theories:
         book = tally.setdefault(str(ledger_of(theory)), {})
-        for word, count in Counter(
-            re.findall(r"[a-z]{3,}(?:-[a-z]+)*", own_text(theory))
-        ).items():
+        for word, count in Counter(candidate_words(own_text(theory))).items():
             book.setdefault(word, Counter())[site(theory)] += count
     for book in tally.values():
         for word in [one for one in book if one.endswith("s") and one[:-1] in book]:
@@ -266,7 +301,7 @@ def sayers(theories: Sequence[Theory]) -> Mapping[str, frozenset[str]]:
     """
     tally: dict[str, set[str]] = {}
     for theory in theories:
-        for word in set(re.findall(r"[a-z]{3,}(?:-[a-z]+)*", own_text(theory))):
+        for word in set(candidate_words(own_text(theory))):
             tally.setdefault(word, set()).add(site(theory))
     for word in [one for one in tally if one.endswith("s") and one[:-1] in tally]:
         tally[word[:-1]] |= tally.pop(word)
@@ -312,7 +347,7 @@ def stipulators(theories: Sequence[Theory]) -> Mapping[str, Mapping[str, str]]:
     found: dict[str, dict[str, str]] = {}
     for theory in sorted(theories, key=lambda one: len(one.path.resolve().parts)):
         book = found.setdefault(str(ledger_of(theory)), {})
-        for word in theory.ontology:
+        for word in ontology(theory):
             book.setdefault(word, site(theory))
     return found
 
@@ -429,7 +464,7 @@ def idle_imports(theories: Sequence[Theory]) -> Iterable[tuple[Theory, Theory]]:
             prior = home.get(cited.path.resolve())
             if (
                 prior
-                and not any(says(text, word) for word in prior.ontology)
+                and not any(says(text, word) for word in ontology(prior))
                 and not support_witnessed(theory, prior, theories)
             ):
                 yield theory, prior
