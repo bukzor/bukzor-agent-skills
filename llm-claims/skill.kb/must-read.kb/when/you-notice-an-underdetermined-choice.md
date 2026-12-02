@@ -14,9 +14,8 @@ stood behind, not everything that lacks a proof.
 
 Two things this does not license:
 
-- **Not self-acceptance.** `+` is not `!` (`../before/signing-a-claim.md`); it is
-  the record of a judgment still waiting for the one judge who can
-  confirm it.
+- **Not self-acceptance.** `+` is not `!` (`../before/signing-a-claim.md`):
+  it records your judgment, not the user's.
 - **Not silence about real forks.** Where the choice turns on something
   only the user knows -- their preference, their constraint, their
   subject -- the honest move is `?`, not a `+` that guesses.

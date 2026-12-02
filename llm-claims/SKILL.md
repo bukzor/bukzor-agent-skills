@@ -65,8 +65,7 @@ it stays bare, standing on its premises. Unsure whether a judgment crept
 in? Sign `+` -- a needless signature invites a needless veto, but a false
 bare hides a judge.
 
-`?` and `+` both want the user's eye, for opposite things -- an answer, a
-veto. One scan finds both: `grep -nE '[A-Z_][?+]'`.
+`?` wants an answer; `+` stands until vetoed. One scan finds both: `grep -nE '[A-Z_][?+]'`.
 
 ## Arrows
 
@@ -178,7 +177,7 @@ the core's "when claims churn" is the trigger, not a user request.
 - `claim add XY: TEXT` -- add a claim; the colon survives here alone,
   because what follows it *is* the claim line
 - `claim accept XY` -- the user's ruling; re-sign `XY!`, with a clause of
-  grounds -- also how a `+` graduates
+  grounds
 - `claim contest XY` -- reopen; mark `XY?`
 - `claim retract XY` -- retract and propagate
 - `claim certify XY` -- name an executable check, run it; on success the

@@ -49,7 +49,7 @@ class Grounding:
     todo: bool
     verdict: str | None
     effective: str  # the weakest judge the fold meets; one of JUDGES
-    is_judge: bool  # its dependents wait on a ruling on this claim itself
+    is_judge: bool  # the claim itself is the judge its dependents rest on
     weakest: tuple[str, ...]  # nearest judges beneath it; a ruling on each grounds it
     rests_on_it: int  # transitive dependents within the ledger
     user_grounds: tuple[str, ...]  # labels of the user-standing claims reached

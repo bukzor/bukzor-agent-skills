@@ -5,10 +5,10 @@ description: "Agent MUST load before presenting a batch of accumulated judgment 
 
 # /review-open-questions [scope]
 
-An **open** is anything still awaiting the owner's input. Its species
-is what silence does: an open *veto* has a default -- the agent chose,
-and silence lets the choice stand -- while an open *question* has
-none, so silence stays blocked. Opens accumulate wherever work is
+An **open** is anything the owner has not ruled on. Its species is
+what silence does: an open *question* has no default, so silence stays
+blocked; an open *veto* has one -- the agent chose, the choice stands
+on its own merit, and silence lets it stand. Opens accumulate wherever work is
 delegated: signed claims, design choices inside a refactor,
 assumptions a document states as settled. This turn converts them into
 rulings on the record. Scope defaults to the current stretch of work.
@@ -20,8 +20,8 @@ courts by cost: your own license, the record, a check, a witness,
 and dearest of all the owner. Every open is settled in the cheapest
 court competent to settle it, and a settlement from the wrong court
 is void both ways: a fact ratified by the owner records a false
-judge; a stipulation defaulted by an agent is a veto still waiting,
-not a ruling.
+judge; a stipulation defaulted by an agent is a recommendation, not
+a ruling.
 
 So before presenting anything, exhaust the cheap courts -- expect
 them to settle most of the batch:
@@ -114,7 +114,7 @@ courts:
   decision" from "rejects your phrasing" -- the latter is a failed
   witness: re-present it, don't relitigate.
 
-Name what stays open -- the next sweep's list -- then close with the
+Name the questions that stay open -- the next sweep's list -- then close with the
 amended plan, compactly; execute on go.
 
 ## Registers
@@ -136,8 +136,8 @@ scope, its file list drives the walkthrough, rejecting wholesale is
 reverting it, and reconciliation complete is the merge. A separate
 staging register buys none of that and bills the fold -- every claim
 moved home after ruling. When the review outlives the diff, the
-standing scan (`grep -rH '^standing:'`) still answers what awaits
-ruling: the sigil is the review state, wherever the claim sits.
+standing scan (`grep -rH '^standing:'`) still answers what is open
+and what stands under veto: the sigil is the review state, wherever the claim sits.
 
 Then adjudicate those edits rather than merely accepting them. A
 schematic edit the register's schema forbids is a ruling all the
