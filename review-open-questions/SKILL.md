@@ -5,19 +5,19 @@ description: "Agent MUST load before presenting a batch of accumulated judgment 
 
 # /review-open-questions [scope]
 
-An **open** is anything the owner has not ruled on. Its species is
-what silence does: an open *question* has no default, so silence stays
-blocked; an open *veto* has one -- the agent chose, the choice stands
-on its own merit, and silence lets it stand. Opens accumulate wherever work is
-delegated: signed claims, design choices inside a refactor,
-assumptions a document states as settled. This turn converts them into
+An **unruled** item is anything the owner has not ruled on. Its
+species is what silence does: an *open question* has no default, so
+silence stays blocked; a *standing recommendation* has one -- the
+agent chose, and silence lets the choice stand. Unruled items
+accumulate wherever work is delegated: signed claims, design choices
+inside a refactor, assumptions a document states as settled. This turn converts them into
 rulings on the record. Scope defaults to the current stretch of work.
 
 ## One law: the cheapest competent court
 
-Call anything that can settle an open a **court**, and order the
+Call anything that can settle an unruled item a **court**, and order the
 courts by cost: your own license, the record, a check, a witness,
-and dearest of all the owner. Every open is settled in the cheapest
+and dearest of all the owner. Each is settled in the cheapest
 court competent to settle it, and a settlement from the wrong court
 is void both ways: a fact ratified by the owner records a false
 judge; a stipulation defaulted by an agent is a recommendation, not
@@ -26,17 +26,17 @@ a ruling.
 So before presenting anything, exhaust the cheap courts -- expect
 them to settle most of the batch:
 
-- **By your own license.** First ask whether anything is open at all.
+- **By your own license.** First ask whether anything is unruled at all.
   An act you may already perform -- reversible, in scope, no one-way
   door -- awaits you, not the owner: do it, and report it. Filing it
-  as an open is void exactly as ratifying a fact is, and costs more:
+  as unruled is void exactly as ratifying a fact is, and costs more:
   the entry outlives the act, and every later sweep re-presents it.
-- **By the record.** Open lists rot, so test against the record, not
+- **By the record.** Unruled lists rot, so test against the record, not
   your memory of it: the owner already ruled (cite it), intervening
   work dissolved it, or an existing ruling covers it -- then the real
   question is scope, "does that ruling bind here too?", and is
   presented as such. A silent drop is a ruling you minted. In doubt
-  whether the record shows a ruling? It doesn't; the open survives.
+  whether the record shows a ruling? It doesn't; the item stays unruled.
 - **By check.** Provable or fetchable without judgment: ground it
   yourself, minting what the grounding needs -- the citation, the
   sub-claim, the runnable check. A fact needs a warrant, not a fiat.
@@ -46,7 +46,7 @@ them to settle most of the batch:
 
 A kill is presented, not just performed: the owner audits the sweep
 only through the kill list, and their context is empty there too.
-One entry per kill, concrete twice over -- first the open in plain
+One entry per kill, concrete twice over -- first the item in plain
 words, as the owner would meet it (what was at stake, what they
 would have been asked), never the codename the work coined for it;
 then the settlement legible in place: the ruling's operative words
@@ -58,7 +58,7 @@ like any wrong-court settlement: it returns to the batch.
 
 What survives every cheaper court is the owner's jurisdiction:
 stipulations -- value choices, scope, one-way doors -- usually the
-minor residue of the opens they came from. However small the
+minor residue of the unruled items they came from. However small the
 residue, it still wants the walkthrough: long work accretes
 vocabulary the owner never adopted, and the rebuild into plain
 language is half the product.
@@ -67,7 +67,7 @@ language is half the product.
 
 The ruling is the one output no agent can produce; the owner's
 attention is the budget, and their context is empty -- they have been
-skimming, which is why the opens are open. Spend accordingly:
+skimming, which is why these are unruled. Spend accordingly:
 
 - **Cluster grain.** Group survivors into the handful of real
   decisions, never the item inventory: a cluster earns a section when
@@ -75,7 +75,7 @@ skimming, which is why the opens are open. Spend accordingly:
   something. Item-grain review manufactures fatigue wearing the
   costume of consent.
 - **Order by priors**, each section leaning only on those before it.
-- **Open with the tally:** swept N, the record settled M, grounding
+- **Lead with the tally:** swept N, the record settled M, grounding
   dissolved most of the rest, K decisions remain. The kill list
   itself goes below the decisions: it is audit trail, not payload,
   and must not stand between the owner and the rulings.
@@ -83,7 +83,7 @@ skimming, which is why the opens are open. Spend accordingly:
 Then one section per decision. Composing this turn is asking the
 user questions, and your trigger bank's entry for that juncture
 governs the form. Sweep-specific on top of it: say what silence
-does for each open, in its species' terms. Below the sections come
+does for each item, in its species' terms. Below the sections come
 the audit lists: the kills, then the leftovers that are NOT
 decisions, each with why: unforced, a work item, a fact already
 stated.
@@ -96,7 +96,7 @@ courts:
 - **Pointers to prior art** are fetchable evidence -- cheap court.
   Follow each BEFORE answering the point that cites it; mark where it
   changed your answer.
-- **Questions** are new opens: answer every one, including the
+- **Questions** are new open questions: answer every one, including the
   rhetorical-looking ones; a counter-question is a ruling deferred,
   so re-present its decision once answered.
 - **Rationales** are warrants, often stronger than yours: file them
@@ -137,7 +137,7 @@ reverting it, and reconciliation complete is the merge. A separate
 staging register buys none of that and bills the fold -- every claim
 moved home after ruling. When the review outlives the diff, the
 standing scan (`grep -rH '^standing:'`) still answers what is open
-and what stands under veto: the sigil is the review state, wherever the claim sits.
+and what stands as a recommendation: the sigil is the review state, wherever the claim sits.
 
 Then adjudicate those edits rather than merely accepting them. A
 schematic edit the register's schema forbids is a ruling all the

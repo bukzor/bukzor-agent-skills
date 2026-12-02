@@ -1,7 +1,7 @@
 # Before Presenting Claims to the User
 
 A `?` is an ask: present it with what an answer would settle. A `+`
-is not: it stands on its own merit, open to veto, and silence is
+is not: it stands on its own merit, subject to veto, and silence is
 consent -- so never render `+` claims as "pending", "awaiting
 ruling", or a sign-off queue.
 
