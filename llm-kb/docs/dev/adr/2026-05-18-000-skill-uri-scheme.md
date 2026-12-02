@@ -138,6 +138,15 @@ intuitively for `$ref`: a `$ref: y.yaml` beside
   triggering.
 - A custom resolver is required; off-the-shelf jsonschema tooling does
   not resolve `skill://` without it.
+- Each host restates the mapping; nothing but this ADR couples them.
+  Resolvers: `lib/python/llmd/frontmatter_validate.py` (jsonschema
+  `$ref`), `~/.vim/pack/invented-here/start/skill-uri/` (vim/nvim `gf`,
+  and yaml-language-server's schema fetches under nvim).
+
+  > [!DRAFT] agent-authored 2026-11-22, vetoable: a change to the
+  > resolution contract updates every resolver listed here; once the
+  > mapping is more than a prefix rewrite (a second skills root, a search
+  > path), extract one resolver that all hosts call.
 
 ## Alternatives Considered
 
