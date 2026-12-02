@@ -29,7 +29,8 @@ its file; the git diff is the strikethrough.
 Words every rung uses:
 
 - **coordinator**: the session that decomposes the plan, briefs units,
-  and reviews what comes back; it implements nothing itself.
+  and reviews what comes back; it implements only what costs its context
+  less to do than to brief.
 - **unit**: one sub-agent's piece of the plan, scoped to a disjoint file
   list and sized for one sitting.
 - **handoff file**: the one file per unit carrying both directions --

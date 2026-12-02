@@ -5,9 +5,34 @@ description: Coordinate a multi-part implementation by delegating each small com
 
 # Sub-agent handoffs
 
-The main session coordinates; sub-agents implement. The coordinator's context
-is the scarce resource, so it writes briefs, reviews reports, and keeps the
-plan current, but never does the components itself.
+The main session coordinates; sub-agents implement.
+
+## Stance: the coordinator's tokens are spent last
+
+> [!@bukzor] 2026-12-02, 4de1e1c6, sensatim: minimizing the oversight
+> agent's tokens is the default stance.
+
+The coordinator is usually the costliest model in the plan, and whatever
+enters its context is paid for again on every later turn. Between two ways to
+the same result, take the one that costs the coordinator less.
+
+- Read only what scoping and briefing a unit needs. Name the paths; the agent
+  opens them.
+- Review a unit by its report, its diff, and a rerun of its checks, not by
+  rereading its sources.
+- Give each unit the cheapest agent tier that can finish it.
+- Delegate only for a net saving. A unit costs a brief, a report, a review of
+  its commits, and plan upkeep. It saves whatever the agent reads and tries on
+  the way to the change. An edit the coordinator can already write from what
+  it knows, such as a follow-up to a user's ruling it just heard, costs more
+  to brief or to message than to make, so the coordinator makes it in its own
+  commit. The opposite error is "it's only two lines": two lines that need an
+  hour of reading are a unit.
+
+> [!DRAFT] the four bullets are agent-authored (2026-11-21, 5fbf610f;
+> 2026-12-02, 4de1e1c6), vetoable.
+
+## Handoffs are files
 
 Every handoff, in both directions, is a file that can be reviewed, revised and
 reused. A prompt or reply that exists only in chat is lost; back-filling it
@@ -94,7 +119,8 @@ from `templates/CLAUDE.md`, and start each brief from `templates/brief.md`.
 6. **Amend** in the fact's home, never in chat, and commit it. Then
    `grep -l {{home}} {{plan}}.kb/*.md` finds the briefs that read it: message
    each open one "reread {{path}}". A done unit that the change invalidates
-   gets a new unit.
+   gets follow-up work: a new unit, or the coordinator's own commit when
+   that costs less.
 7. **Resume** after an interruption: the open handoff files are the
    in-flight units, each one's Steps say how far it got, and on its scope
    the index holds its finished edits and the working tree its edit in
@@ -106,9 +132,6 @@ from `templates/CLAUDE.md`, and start each brief from `templates/brief.md`.
 
 ## Pitfalls
 
-- The coordinator's own failure mode is "it's only two lines, I'll just fix
-  it". Anything beyond reviewing reports and commits, routing, and plan
-  upkeep is a unit, including a tooling bug found along the way.
 - Restating an upstream interface in a brief, "for convenience", is the
   drift this method exists to prevent. Name the path; the agent reads it.
 - Work owned by another repo gets its brief in that repo's `todo.kb/`,
