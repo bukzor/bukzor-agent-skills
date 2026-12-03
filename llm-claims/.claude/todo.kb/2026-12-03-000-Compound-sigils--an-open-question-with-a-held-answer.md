@@ -85,8 +85,9 @@ Units are in `2026-12-03-000-Compound-sigils--an-open-question-with-a-held-answe
         `standing: open` plus `holder:`. No chat-to-files parser exists, so
         none was extended)
 - Wave 2, after the ruling's wording exists:
-  - [ ] `2026-12-03-000-Compound-sigils--an-open-question-with-a-held-answer.kb/2026-12-03-002-tally-and-legends.md` -- step 5, and the
-        legends in the library
+  - [x] `2026-12-03-000-Compound-sigils--an-open-question-with-a-held-answer.kb/2026-12-03-002-tally-and-legends.md` -- step 5, and the
+        legends in the library (6489d28; its own tally line, and the
+        owner is asked only when their ruling is what closes it)
 - Not delegated: the fleet sweep (step 6) waits for the owner to pick a
   slice; step 7 is the owner's.
 
@@ -103,7 +104,7 @@ Units are in `2026-12-03-000-Compound-sigils--an-open-question-with-a-held-answe
       `SKILL.md`), then `ledger.py`, `flatten.py`, `grounding.py`, `dot.py` and
       their tests. `grounding` should read a held open claim as a judge short
       of ground, as it reads `open` today
-- [ ] `review-open-questions`: where a held open claim falls in its tally,
+- [x] `review-open-questions`: where a held open claim falls in its tally,
       between an open question and a standing recommendation
 - [ ] Sweep the fleet's ledgers for `+` claims that are not stipulations, most
       re-marked first. This is large; propose a slice before starting
