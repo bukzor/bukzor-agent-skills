@@ -20,13 +20,13 @@ from pathlib import Path
 from typing import cast
 
 from .ledger import (
-    SIGIL,
     Claim,
     Ledger,
     Theory,
     dangling,
     foreign,
     imported,
+    mark_of,
     read_ledger,
 )
 
@@ -105,14 +105,16 @@ def dot_legend() -> list[str]:
     """A key to the sigils and their ink, as the graph's own label: a legend
     that is a node competes with the claims for a rank and a column."""
     gloss = {
-        "bare": "no judge needed",
-        "open": "no one's yet",
-        "agent": "the agent's call",
-        "user": "the user's call",
+        ("bare", None): "no judge needed",
+        ("open", None): "no one's yet",
+        ("open", "agent"): "open, the agent's answer held",
+        ("open", "user"): "open, the user's answer held",
+        ("agent", None): "the agent's call",
+        ("user", None): "the user's call",
     }
     cells = "".join(
-        f'<TD BORDER="1" COLOR="{COLOR[standing]}"><B>LABEL{SIGIL[standing]}</B><BR/><I>{why}</I></TD>'
-        for standing, why in gloss.items()
+        f'<TD BORDER="1" COLOR="{COLOR[standing]}"><B>LABEL{mark_of(standing, holder)}</B><BR/><I>{why}</I></TD>'
+        for (standing, holder), why in gloss.items()
     )
     # A verdict has no sigil of its own -- it strikes the label the judge
     # signed -- so the key shows the shape rather than a mark to memorize.

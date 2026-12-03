@@ -38,6 +38,22 @@ from llmd.frontmatter_validate import corpus, load_schema, validate_against_sche
 
 # The sigil each standing spells out.
 SIGIL = {"bare": "", "open": "?", "agent": "+", "user": "!"}
+# Who may hold the answer an open claim works from: `?+`, `?!`.
+HOLDERS = ("agent", "user")
+
+
+def mark_of(standing: str, holder: str | None) -> str:
+    """The trailing mark: the standing's sigil, then the holder's, if any."""
+    return SIGIL[standing] + (SIGIL[holder] if holder else "")
+
+
+def standing_of(mark: str) -> tuple[str, str | None]:
+    """The standing and holder a trailing mark spells: the inverse of `mark_of`."""
+    for standing in SIGIL:
+        for holder in (None, *HOLDERS) if standing == "open" else (None,):
+            if mark_of(standing, holder) == mark:
+                return standing, holder
+    raise ValueError(f"no standing is marked {mark!r}")
 
 
 @dataclass(frozen=True)
@@ -59,6 +75,7 @@ class Claim:
     stem: str
     label: str
     standing: str
+    holder: str | None  # whose answer an open claim works from: `?+`, `?!`
     verdict: str | None  # what was ruled, where a ruling took the claim out of force
     why: tuple[Prior, ...]  # what it rests on, in citation order
     verify: str | None  # the CHECK of `-- certified(CHECK)`
@@ -86,7 +103,7 @@ class Claim:
         `!` on a rejected claim says the user signed it, when what they signed
         was its rejection.
         """
-        said = f"{self.label}{SIGIL[self.standing]}"
+        said = f"{self.label}{mark_of(self.standing, self.holder)}"
         return f"~~{said}~~" if self.verdict else said
 
 
@@ -230,6 +247,7 @@ def read_claim(origin: Path, path: Path) -> Claim:
     front, body = split
     assert "label" in front, f"{path}: no `label:`, so this file is no claim"
     label, standing, why = front["label"], front["standing"], front.get("why", [])
+    holder = front.get("holder")
     verdict, verify = front.get("verdict"), front.get("verify")
     authority = front.get("authority")
     todo = front.get("todo", False)
@@ -239,6 +257,7 @@ def read_claim(origin: Path, path: Path) -> Claim:
     assert "defeated-by" not in front, f"{path}: `defeated-by:` is now `stale-when:`"
     assert isinstance(label, str), label
     assert isinstance(standing, str) and standing in SIGIL, standing
+    assert holder is None or (standing == "open" and holder in HOLDERS), (standing, holder)
     assert verdict is None or isinstance(verdict, str), verdict
     assert isinstance(why, list), why
     assert verify is None or isinstance(verify, str), verify
@@ -265,6 +284,7 @@ def read_claim(origin: Path, path: Path) -> Claim:
         stem=path.stem,
         label=label,
         standing=standing,
+        holder=holder,
         verdict=verdict,
         why=tuple(prior(origin, path, str(entry)) for entry in cast(list[object], why)),
         verify=verify,

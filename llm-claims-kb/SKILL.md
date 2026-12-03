@@ -46,7 +46,7 @@ restated here; this skill maps it onto a directory.
 | In chat | On disk |
 |---|---|
 | one claim, one line | one claim, one file (`kebab-case.md`, named in prose) |
-| label + sigil | `label:` + `standing:` frontmatter, the sigil spelled out: `bare`, `open` (`?`), `agent` (`+`), `user` (`!`) |
+| label + sigil | `label:` + `standing:` frontmatter, the sigil spelled out: `bare`, `open` (`?`), `agent` (`+`), `user` (`!`); a held open claim, `?+` or `?!`, is `open` plus `holder:` `agent` or `user` |
 | a struck label, `~~XY~~` | `verdict:` -- present only where a judgment took the claim out of force; the strike says that much, the word says what they ruled |
 | `<-` arrows | `why:` -- file-relative paths; never a copied sigil, standing lives at the definition site |
 | `-- certified(CHECK)` | `verify:` |
@@ -187,7 +187,7 @@ llm-claims-kb-flatten <name>.claims.kb            # the ledger, as one text
 ```
 
 Every structural thing the directory carries comes back as notation:
-`standing:` as the trailing sigil, `verdict:` as a strike through the
+`standing:` and `holder:` as the trailing mark, `verdict:` as a strike through the
 label that sigil signs, `why:` as `<-` arrows whose targets wear their
 own sigils, `verify:` as `-- certified(CHECK)`, the tree as
 indentation, and prose cites of claim files as the labels those files
@@ -297,7 +297,8 @@ the way `Skill(llm-claims)` reads a derivation (SIGNATURE). The fold
 stops at ground -- the owner's word (`user`), or a check (`certified`:
 `bare` with `verify:`) -- and passes through a bare claim that only
 follows from its premises. Anything else it meets is a judge short of
-ground: `agent`, `open`, `struck` (a
+ground: `agent`, `open` (held or not: a held
+answer grounds nothing), `struck` (a
 `verdict:`), `hidden` (bare, unchecked, resting on nothing), or
 `dangling` (a `why:` naming no file). A claim is as weak as the weakest
 judge it meets, however many owner rulings it also cites; a shortest
@@ -305,7 +306,7 @@ path to a user claim is not the measure. A citation into another
 ledger is followed and the claim read there, so an import is graded by
 what it rests on, not by where it lives.
 
-Each record carries `id`, `label`, `standing`, theory, `effective`,
+Each record carries `id`, `label`, `standing`, `holder`, theory, `effective`,
 `is_judge` (the claim itself is the judge its dependents rest on),
 `weakest` (labels of the nearest judges beneath it; a ruling on each
 is what would ground it), `rests_on_it` (transitive dependents in this

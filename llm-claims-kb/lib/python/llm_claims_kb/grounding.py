@@ -45,6 +45,7 @@ class Grounding:
     id: str
     label: str
     standing: str
+    holder: str | None  # whose answer an open claim works from; it grounds nothing
     theory: str
     todo: bool
     verdict: str | None
@@ -217,6 +218,7 @@ def grounding_of(
         id=claim.id,
         label=claim.label,
         standing=claim.standing,
+        holder=claim.holder,
         theory=claim.scope,
         todo=claim.todo,
         verdict=claim.verdict,

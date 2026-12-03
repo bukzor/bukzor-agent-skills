@@ -55,7 +55,8 @@ CITE = re.compile(r"(?:\.\./)*(?:[a-z0-9-]+\.kb/)?[a-z0-9-]+\.md")
 LEGEND = (
     "Notation (`Skill(llm-claims)`): one claim per line; `LABEL` names the locus"
     " of contention, a trailing sigil signs the judge -- `!` the user's call,"
-    " `+` the agent's (veto invited), `?` no one's yet, bare means none is"
+    " `+` the agent's (veto invited), `?` no one's yet, `?+` and `?!` open"
+    " with the agent's or the user's working answer, bare means none is"
     " needed -- and a struck label, `~~LABEL!~~`, is a judgment that took"
     " the claim out of force; `<-` names what the claim rests"
     " on, and `(todo)` on a label means decided but not yet built --"

@@ -125,3 +125,21 @@ class DescribeOrder:
         write_claim(kb / "e.md", "EE", "bare", why=("d.md",))
 
         assert order(kb) == ("AA", "BB", "DD", "EE", "UU")
+
+
+class DescribeHeldOpenClaims:
+    """A held answer grounds nothing: `holder:` leaves an open claim a judge
+    short of ground, read exactly as an unheld one."""
+
+    def it_reads_a_held_open_claim_as_open(self, tmp_path: Path):
+        kb = tmp_path / "x.claims.kb"
+        write_claim(kb / "a.md", "AH", "open", extra="holder: agent\n")
+        write_claim(kb / "u.md", "UH", "open", extra="holder: user\n")
+        write_claim(kb / "d.md", "DD", "bare", why=("u.md",))
+
+        assert rows(kb)["AH"].effective == "open"
+        assert rows(kb)["UH"].effective == "open"
+        assert rows(kb)["UH"].is_judge
+        assert rows(kb)["UH"].holder == "user"
+        assert rows(kb)["DD"].effective == "open"
+        assert rows(kb)["DD"].weakest == ("UH",)

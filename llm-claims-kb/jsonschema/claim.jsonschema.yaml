@@ -24,6 +24,11 @@ $defs:
     required:
       - label
       - standing
+    dependentSchemas:
+      holder:
+        properties:
+          standing:
+            const: open
     properties:
       label:
         description: >-
@@ -46,6 +51,19 @@ $defs:
           invited) | user (!, the user's call)
         type: string
         enum: [bare, open, agent, user]
+      holder:
+        description: >-
+          Open claims only: whose answer the question is worked from while
+          it awaits settlement -- agent (`?+`) or user (`?!`). The text
+          still names what would close it, and a held answer grounds
+          nothing: a reader of `open` reads this claim as open. Absent is
+          a plain `?`, an open question nobody holds an answer to. A
+          field rather than a standing value so that every reader of
+          `open` keeps working, as every scan for `?` still finds `?+`.
+          (Agent-authored 2026-12-03 on @bukzor's ruling of that day,
+          vetoable.)
+        type: string
+        enum: [agent, user]
       verdict:
         description: >-
           Present only when a judgment took the claim out of force.

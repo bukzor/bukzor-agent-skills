@@ -32,7 +32,8 @@ fi
   printf 'label\tstanding\teffective\trests\tweakest\tusers\tforeign\tdangling\n'
   "$raw" "$@" |
     jq -r '[
-      .label, .standing, .effective, .rests_on_it,
+      .label, (.standing + (if .holder then "(" + .holder + ")" else "" end)),
+      .effective, .rests_on_it,
       (if .is_judge then "self" else (.weakest | join(",")) end),
       (.user_grounds | length), .foreign, .dangling
     ] | map(if . == "" then "-" else . end) | @tsv'
