@@ -1,6 +1,6 @@
 ---
 managed-by: Skill(llm-subtask)
-status: open
+status: done
 ---
 
 # The notation skill keeps its own quality passes
@@ -35,7 +35,8 @@ editing.
 
 ## Handoffs
 
-Units are in `2026-12-03-001-The-notation-skill-keeps-its-own-quality-passes.kb/`, coordinated by session 29047d18.
+Closed 2026-12-03 (accepted: coordinator, session 29047d18). Commits
+5422aca..87ac03d; the handoff files are in `git log -- '*2026-12-03-001*.kb/'`.
 
 - Wave 1:
   - [x] `2026-12-03-001-The-notation-skill-keeps-its-own-quality-passes.kb/2026-12-03-000-move-the-passes.md` -- the first three items of
@@ -43,7 +44,8 @@ Units are in `2026-12-03-001-The-notation-skill-keeps-its-own-quality-passes.kb/
         findings judge the notation too)
 - Wave 2, after that unit and the compound-sigils ruling
   (`2026-12-03-000-Compound-sigils--an-open-question-with-a-held-answer.kb/2026-12-03-000-ruling-and-notation.md`) have landed:
-  - [ ] `2026-12-03-001-The-notation-skill-keeps-its-own-quality-passes.kb/2026-12-03-001-occasions-and-additions.md`
+  - [x] `2026-12-03-001-The-notation-skill-keeps-its-own-quality-passes.kb/2026-12-03-001-occasions-and-additions.md` (87ac03d; five new
+        occasions, and a third sweep tier for claim freshness)
 
 ## Move the notation's passes here
 
@@ -64,9 +66,9 @@ The layout is the fleet's:
   - [x] `smoothing.md`
 - [x] `llm-claims-kb`'s sweep runs this skill's sweep first, as it already runs
       `llm-kb`'s
-- [ ] Word each occasion in `skill.kb/must-read.kb/` so that it fires for a
+- [x] Word each occasion in `skill.kb/must-read.kb/` so that it fires for a
       ledger in a file as well as one in a chat
-- [ ] Remove the one real dependency:
+- [x] Remove the one real dependency:
       `skill.kb/must-read.kb/before/signing-a-claim.md` links
       `llm-claims-kb`'s `ruling-fidelity.md`
 - [x] Rule on the signposts. `SKILL.md` (its description, and two lines of its
@@ -80,14 +82,14 @@ The layout is the fleet's:
 Four additions, each with the occasion that should fire it. Write the passes
 after the split above, so that each lands in its final home.
 
-- [ ] New pass, claim freshness: a ledger rots when what it describes moves.
+- [x] New pass, claim freshness: a ledger rots when what it describes moves.
       Walk: run the checks the claims name, and read the ledgers and code they
       cite. Finding: a claim describing a gap since filled, or a plan the build
       diverged from. Repair: restate it in the present, and certify what a check
       now settles. Occasions: before building on a ledger from an earlier
       session, or one you did not write; after a wave of building lands.
       Field instance: the commit "catch up with what is built"
-- [ ] Standing honesty gains the test that a signature needs a judgment left
+- [x] Standing honesty gains the test that a signature needs a judgment left
       over once the premises are granted. A signed claim with none goes bare,
       and a premise it rested on unnamed becomes an arrow. The test's wording is
       already in `before/presenting-claims-to-the-user.md`; make the pass its
@@ -97,7 +99,7 @@ after the split above, so that each lands in its final home.
       `2026-12-03-000-Compound-sigils--an-open-question-with-a-held-answer.md`
       changes what a signature may mark; whichever lands second rewords this
       test
-- [ ] New pass, stated choices: every choice the ledger makes is stated once,
+- [x] New pass, stated choices: every choice the ledger makes is stated once,
       as a signed claim. Finding: two claims that cite each other, an arrow that
       reads backwards, a "declined alternative" inside a claim that otherwise
       follows from its premises, or several claims that give one reason none of
@@ -107,7 +109,7 @@ after the split above, so that each lands in its final home.
       after an edit that adds an arrow; at consolidation. Field instance: the
       commit "name the choices", where `CHECK_BY_REPLAY` and `DOMAIN_MODELING`
       were the unstated two and 22 more claims went bare
-- [ ] `before/signing-a-claim.md` gains one occasion: the owner approving that a
+- [x] `before/signing-a-claim.md` gains one occasion: the owner approving that a
       claim be recorded is a ruling about the ledger, and the claim keeps its
       own standing. Field instance: `BASIS_FIT`, signed `!` on "those additions
       are good", then un-signed at the owner's correction
@@ -118,9 +120,9 @@ after the split above, so that each lands in its final home.
 
 ## Success Criteria
 
-- [ ] An agent with only `Skill(llm-claims)` loaded and a one-file ledger to
+- [x] An agent with only `Skill(llm-claims)` loaded and a one-file ledger to
       improve finds every pass above from the occasions in
       `skill.kb/must-read.kb/`
-- [ ] `grep -rn 'llm-claims-kb' SKILL.md skill.kb/` returns only signposts the
+- [x] `grep -rn 'llm-claims-kb' SKILL.md skill.kb/` returns only signposts the
       owner has allowed
-- [ ] `llm-claims-kb`'s sweep still passes on this repo's ledgers
+- [x] `llm-claims-kb`'s sweep still passes on this repo's ledgers

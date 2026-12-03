@@ -1,13 +1,10 @@
 # TODO
 
-- [ ] .claude/todo.kb/2026-12-03-001-The-notation-skill-keeps-its-own-quality-passes.md
-      -- the owner's ruling that this skill depends on `llm-claims-kb` for
-      nothing: move the notation's quality passes here with their own
-      occasions and sweep, then add the four a field session learned
 - [ ] .claude/todo.kb/2026-12-03-000-Compound-sigils--an-open-question-with-a-held-answer.md
       — the owner's ruling of 2026-12-03: `+` and `!` sign stipulations
       only, and an open question with a held answer takes `?+` or `?!`.
-      One ledger already uses the marks, so the skill is behind it
+      The skill now teaches them (2026-12-03). Left: three open claims
+      for the owner, the fleet sweep, and the Core block re-paste
 - [ ] Review how ontology cascades — ruled vs wanted. The owner,
       2026-09-01: "I don't think that's how ontology cascades, or not
       how it should, at least." The ruled form is CONTAINMENT_ADMITS

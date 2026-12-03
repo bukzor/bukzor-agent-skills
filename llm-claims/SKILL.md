@@ -1,6 +1,6 @@
 ---
 name: llm-claims
-description: "Conversational claim ledger -- the in-chat notation. Agent MUST load on `claim *` marker commands, or when a conversation's claims churn (reversals, contested points, retractions). For a ledger kept as files, load Skill(llm-claims-kb)."
+description: "Claim ledger -- the notation, in a chat or in one file. Agent MUST load on `claim *` marker commands, when a conversation's claims churn (reversals, contested points, retractions), or when reading, editing or improving a ledger written in the notation. For a ledger kept as a directory of claim files, also load Skill(llm-claims-kb)."
 ---
 
 <!-- Core: verbatim-shared with the user's claude.ai preferences.

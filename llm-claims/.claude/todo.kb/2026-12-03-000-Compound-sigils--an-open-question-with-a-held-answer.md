@@ -76,7 +76,9 @@ none to be silently contradicted:
 
 ## Handoffs
 
-Units are in `2026-12-03-000-Compound-sigils--an-open-question-with-a-held-answer.kb/`, coordinated by session 29047d18.
+All units accepted 2026-12-03 (coordinator, session 29047d18). Commits
+5422aca..87ac03d; the handoff files are in git history. Two steps and one
+success criterion remain, below.
 
 - Wave 1, in parallel:
   - [x] `2026-12-03-000-Compound-sigils--an-open-question-with-a-held-answer.kb/2026-12-03-000-ruling-and-notation.md` -- steps 1 to 3 below
@@ -130,8 +132,10 @@ owner: `is-an-unchecked-fact-bare-or-held.md`,
 ## Success Criteria
 
 - [ ] The field ledger's header needs no definition of its own, because the
-      skill supplies it
-- [ ] `llm-claims-kb-flatten` and `llm-claims-kb-grounding` round-trip a
+      skill supplies it. Not yet: the header also narrows bare, which
+      the skill does not do until the owner rules on
+      `is-an-unchecked-fact-bare-or-held.md`
+- [x] `llm-claims-kb-flatten` and `llm-claims-kb-grounding` round-trip a
       ledger that carries held open claims of both holders
-- [ ] The notation's own design ledger passes its sweep with the new claims
+- [x] The notation's own design ledger passes its sweep with the new claims
       filed
