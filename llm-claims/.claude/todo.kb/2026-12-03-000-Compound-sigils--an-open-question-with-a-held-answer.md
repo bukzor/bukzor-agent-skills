@@ -80,7 +80,9 @@ Units are in `2026-12-03-000-Compound-sigils--an-open-question-with-a-held-answe
 
 - Wave 1, in parallel:
   - [ ] `2026-12-03-000-Compound-sigils--an-open-question-with-a-held-answer.kb/2026-12-03-000-ruling-and-notation.md` -- steps 1 to 3 below
-  - [ ] `2026-12-03-000-Compound-sigils--an-open-question-with-a-held-answer.kb/2026-12-03-001-file-form.md` -- step 4
+  - [x] `2026-12-03-000-Compound-sigils--an-open-question-with-a-held-answer.kb/2026-12-03-001-file-form.md` -- step 4 (f8461c9;
+        `standing: open` plus `holder:`. No chat-to-files parser exists, so
+        none was extended)
 - Wave 2, after the ruling's wording exists:
   - [ ] `review-open-questions` -- step 5 (brief not yet written)
 - Not delegated: the fleet sweep (step 6) waits for the owner to pick a
