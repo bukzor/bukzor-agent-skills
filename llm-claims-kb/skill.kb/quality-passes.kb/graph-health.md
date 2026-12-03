@@ -3,9 +3,9 @@
 Extends `Skill(llm-claims)`'s [graph-health], which says what each rot
 means and how to repair it, with the drawing that finds them.
 
-Run `bin/llm-claims-kb-graph <name>.claims.kb` after any rename, before
-committing a batch of new claims, and on any ledger you did not
-write.
+Run `llm-claims-kb/bin/llm-claims-kb-graph <name>.claims.kb` after any
+rename, before committing a batch of new claims, and on any ledger you
+did not write.
 
 Arrows point the way support flows, so the drawing reads in the same
 direction as the `<name>.claims.md` spine. A node is its label over

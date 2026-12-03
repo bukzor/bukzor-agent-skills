@@ -5,9 +5,9 @@ is not: it stands on its own merit, subject to veto, and silence is
 consent -- so never render `+` claims as "pending", "awaiting
 ruling", or a sign-off queue.
 
-Before presenting any ask, check it still needs a judge. A checkable
-claim belongs bare and certified (`claim certify`);
-one that follows from its premises belongs bare over its `<-`. A
+Before presenting any ask, check it still needs a judge:
+[standing-honesty], with the rest of the sweep
+(`committing-or-handing-off-a-ledger.md`). A
 signature on a fact records a false judge and spends user authority
 on nothing -- approval-seeking wearing the ledger's clothes. The asks
 that survive this filter are stipulations: decisions only the user
@@ -19,3 +19,5 @@ third"): a label survives re-rendering, and the reader can grep it.
 
 See SIGNATURE, PROVISIONAL, PLUS_DUTY (`../../../claims.kb/design.claims.kb/notation.kb/`);
 incident: session "over-veto", 2026-08-09.
+
+[standing-honesty]: ../../quality-passes.kb/standing-honesty.md

@@ -37,6 +37,8 @@ the signature goes behind a `?`: `?+` for an answer you work from, `?!`
 for one the user works from, the text naming what would close it. When
 the user accepts a `?+`, it becomes `!` only if their ruling is that
 closing event; with evidence still owed it becomes `?!`. Their approval
-to record a claim signs nothing, and the claim keeps your mark.
+to record a claim, or of a batch ("those additions are good"), is a
+ruling about the ledger: it signs nothing, and each claim keeps the mark
+it had.
 
-[ruling-fidelity]: ../../../../llm-claims-kb/skill.kb/quality-passes.kb/ruling-fidelity.md
+[ruling-fidelity]: ../../quality-passes.kb/ruling-fidelity.md

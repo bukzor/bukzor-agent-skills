@@ -28,7 +28,7 @@ Re-run until passing. Failure stops downstream tiers.
 
 | Scan | Passes when |
 |---|---|
-| `bin/llm-claims-kb-graph <ledger>` | no `why:` drawn red on stderr; acyclic |
+| `llm-claims-kb/bin/llm-claims-kb-graph <ledger>` | no `why:` drawn red on stderr; acyclic |
 | `llm-claims-kb-mentions <ledger>` | 0 tokens unresolved |
 | `llm-claims-kb-ownership` | no contending double your edit introduced; one is the owner's to decide, via `../quality-passes.kb/confinement.md` |
 

@@ -7,8 +7,11 @@ finding means, how it is repaired. A pass names no occasion; an entry in
 
 ## When to consult
 
-- **Before presenting claims or handing a ledger off** --
-  `./procedures.kb/run-quality-passes.md` runs them in tiers.
+- **After editing a ledger, before building on one, after building what
+  one describes** -- the entry that fired names the passes due.
+- **Before presenting claims, committing a ledger file, or handing a
+  ledger off** -- `./procedures.kb/run-quality-passes.md` runs them in
+  tiers.
 - **At consolidation** -- `quality-passes.kb/smoothing.md`, the walk over
   every claim of the ledger. No tier of the sweep runs it.
 

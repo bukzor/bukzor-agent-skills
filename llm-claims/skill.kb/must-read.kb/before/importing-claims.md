@@ -1,6 +1,7 @@
 # Before Importing Claims
 
-The mirror of `../when/the-context-or-session-is-ending.md`: claims arriving from outside the chat -- a
+The mirror of `../when/the-context-or-session-is-ending.md`: claims arriving from outside the ledger, whether it
+is kept in a chat or a file -- a
 summary, a task file, another agent's report, your own prior session.
 
 A conclusion that arrives without its argument enters as the

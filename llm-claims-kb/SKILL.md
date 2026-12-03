@@ -63,12 +63,13 @@ claims are imperatives (conventionally `technical-policy.kb/`) binds
 `jsonschema/policy.jsonschema.yaml` instead -- the claim schema plus
 `force:` (RFC 2119), whose `#force` anchor is borrowable alone.
 
-A claims.kb is a `.kb`: `Skill(llm-kb)`'s quality passes and maintenance
-rules apply to it wholesale. The quality passes in `skill.kb/quality-passes.kb/`
-here are the ledger-specific additions, not replacements. Before
-committing a batch of claims, run the sweep,
-`skill.kb/procedures.kb/run-quality-passes.md`, which runs
-`Skill(llm-kb)`'s first.
+A claims.kb is a `.kb` written in the notation: `Skill(llm-kb)`'s quality
+passes and maintenance rules apply to it wholesale, and so do
+`Skill(llm-claims)`'s passes, which judge the notation in any form. The
+passes in `skill.kb/quality-passes.kb/` here add what a directory of claim
+files needs: the scans, and the fields. Before committing a batch of
+claims, run the sweep, `skill.kb/procedures.kb/run-quality-passes.md`,
+which runs `Skill(llm-kb)`'s and `Skill(llm-claims)`'s first.
 
 ## Layout
 

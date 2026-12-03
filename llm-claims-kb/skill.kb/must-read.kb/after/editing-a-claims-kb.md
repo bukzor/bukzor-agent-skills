@@ -6,11 +6,16 @@ You just added, changed, renamed, or removed claim files. Before the next
 edit builds on these, pass over what you touched:
 
 - a file added, renamed, or removed, or a `why:` changed -- run
-  `bin/llm-claims-kb-graph` on the ledger and read it: [graph-health].
+  `llm-claims-kb/bin/llm-claims-kb-graph` on the ledger and read it:
+  [graph-health].
 - a claim's body or `authority:` quotes a ruling -- [ruling-fidelity].
 - an `ontology:` written, or a claim moved between theories --
   [confinement], against `llm-claims-kb-ownership --trespass` run from the
   project root.
+
+The notation's own passes are due at this edit as well, the signatures
+and the choices among them: `Skill(llm-claims)`'s
+`skill.kb/must-read.kb/after/editing-a-ledger.md`.
 
 The full sweep waits for the commit:
 `../before/committing-a-batch-of-claims.md`.

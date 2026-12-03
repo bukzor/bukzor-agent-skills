@@ -8,7 +8,10 @@ project that schedules these says so in its own policy. Here the ledger is
 the work, not the place an edit lands.
 
 Smooth each ledger the session touches: [smoothing]. It runs the sweep
-before and after its walks, so the sweep needs no separate run.
+before and after its walks, so the sweep needs no separate run. Two of the
+notation's passes come before it, over the whole ledger:
+`Skill(llm-claims)`'s
+`skill.kb/must-read.kb/when/improving-or-consolidating-a-ledger.md`.
 
 ## When NOT to trigger
 

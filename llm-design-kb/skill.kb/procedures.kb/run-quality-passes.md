@@ -4,7 +4,8 @@
 
 Sweep a design record with urgency tiers. A design record is a claims.kb, so
 run `Skill(llm-claims-kb)`'s sweep first, all of it (it runs `Skill(llm-kb)`'s
-in turn): `../../../llm-claims-kb/skill.kb/procedures.kb/run-quality-passes.md`.
+and `Skill(llm-claims)`'s in turn):
+`../../../llm-claims-kb/skill.kb/procedures.kb/run-quality-passes.md`.
 Its blocking scans are this sweep's Tier 1, and its confinement pass over
 `llm-claims-kb-ownership --trespass` is the rungs' confinement; neither is
 repeated here. Then the tier below.

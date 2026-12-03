@@ -1,7 +1,8 @@
 # Before Changing a Claim
 
-**Last wins.** Restating a label supersedes its prior versions; the
-ledger is the surviving union over the whole chat.
+**Last wins.** Restating a label supersedes its prior versions. In a
+chat the ledger is the surviving union over the whole conversation; in a
+file it is the file as it stands.
 
 **Prefer revision.** Re-defining the claim is how a claim changes.
 Retract only what goes away with nothing in its place — delete the line
