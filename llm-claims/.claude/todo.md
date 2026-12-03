@@ -1,5 +1,9 @@
 # TODO
 
+- [ ] .claude/todo.kb/2026-12-03-000-Compound-sigils--an-open-question-with-a-held-answer.md
+      — the owner's ruling of 2026-12-03: `+` and `!` sign stipulations
+      only, and an open question with a held answer takes `?+` or `?!`.
+      One ledger already uses the marks, so the skill is behind it
 - [ ] Review how ontology cascades — ruled vs wanted. The owner,
       2026-09-01: "I don't think that's how ontology cascades, or not
       how it should, at least." The ruled form is CONTAINMENT_ADMITS
