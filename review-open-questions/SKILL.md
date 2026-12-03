@@ -8,7 +8,10 @@ description: "Agent MUST load before presenting a batch of accumulated judgment 
 An **unruled** item is anything the owner has not ruled on. Its
 species is what silence does: an *open question* has no default, so
 silence stays blocked; a *standing recommendation* has one -- the
-agent chose, and silence lets the choice stand. Unruled items
+agent chose, and silence lets the choice stand; a *held open
+question* (`?+`, `?!`) has a working answer but no default: work
+proceeds on its holder's answer, and silence settles nothing, since
+what closes it is the event its text names. Unruled items
 accumulate wherever work is delegated: signed claims, design choices
 inside a refactor, assumptions a document states as settled. This turn converts them into
 rulings on the record. Scope defaults to the current stretch of work.
@@ -44,6 +47,18 @@ them to settle most of the batch:
   the diff, verify command, or quote, and let it rest under standing
   veto; a signature adds nothing a witness didn't.
 
+> [!DRAFT] agent-authored 2026-12-03, vetoable: this paragraph, and
+> every clause on held open questions in this file
+
+A held open question names its own court, and that court is usually
+evidence: close it there when the evidence is cheap, and never ask the
+owner to rule on it -- a hypothesis the owner ratifies is a fact with
+a false judge. It reaches the owner only when its text names their
+ruling as the closing event, or when much rests on an answer whose
+evidence is dear: the question is then "proceed on this answer, or
+buy the evidence first?", a call on cost, not on truth. A `?!` is the
+owner's own working answer: report it, never ask about it.
+
 A kill is presented, not just performed: the owner audits the sweep
 only through the kill list, and their context is empty there too.
 One entry per kill, concrete twice over -- first the item in plain
@@ -76,7 +91,8 @@ skimming, which is why these are unruled. Spend accordingly:
   costume of consent.
 - **Order by priors**, each section leaning only on those before it.
 - **Lead with the tally:** swept N, the record settled M, grounding
-  dissolved most of the rest, K decisions remain. The kill list
+  dissolved most of the rest, H held open questions stay open on a
+  working answer, K decisions remain. The kill list
   itself goes below the decisions: it is audit trail, not payload,
   and must not stand between the owner and the rulings.
 
@@ -86,7 +102,8 @@ governs the form. Sweep-specific on top of it: say what silence
 does for each item, in its species' terms. Below the sections come
 the audit lists: the kills, then the leftovers that are NOT
 decisions, each with why: unforced, a work item, a fact already
-stated.
+stated, a held open question awaiting the event that closes it (say
+whose answer is in use and what that event is).
 
 ## The reply is a new sweep
 
@@ -120,7 +137,8 @@ amended plan, compactly; execute on go.
 ## Registers
 
 Rulings land in whatever register the work already keeps: claim-ledger
-signings (`Skill(llm-claims)`: accepted claims re-sign `!`),
+signings (`Skill(llm-claims)`: an accepted claim re-signs `!`, or
+`?!` when it is a held answer whose evidence is still owed),
 file edits, an ADR, a todo entry. The skill assumes none.
 
 Where the register is files, it is also the *presentation* medium --
@@ -136,8 +154,9 @@ scope, its file list drives the walkthrough, rejecting wholesale is
 reverting it, and reconciliation complete is the merge. A separate
 staging register buys none of that and bills the fold -- every claim
 moved home after ruling. When the review outlives the diff, the
-standing scan (`grep -rH '^standing:'`) still answers what is open
-and what stands as a recommendation: the sigil is the review state, wherever the claim sits.
+standing scan (`grep -rHE '^(standing|holder):'`) still answers what
+is open, whose answer is held, and what stands as a recommendation:
+the sigil is the review state, wherever the claim sits.
 
 Then adjudicate those edits rather than merely accepting them. A
 schematic edit the register's schema forbids is a ruling all the

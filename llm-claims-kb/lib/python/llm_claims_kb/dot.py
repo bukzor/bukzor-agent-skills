@@ -105,12 +105,12 @@ def dot_legend() -> list[str]:
     """A key to the sigils and their ink, as the graph's own label: a legend
     that is a node competes with the claims for a rank and a column."""
     gloss = {
-        ("bare", None): "no judge needed",
-        ("open", None): "no one's yet",
+        ("bare", None): "stands on its premises",
+        ("open", None): "open, no answer held",
         ("open", "agent"): "open, the agent's answer held",
         ("open", "user"): "open, the user's answer held",
-        ("agent", None): "the agent's call",
-        ("user", None): "the user's call",
+        ("agent", None): "the agent's stipulation",
+        ("user", None): "the user's stipulation",
     }
     cells = "".join(
         f'<TD BORDER="1" COLOR="{COLOR[standing]}"><B>LABEL{mark_of(standing, holder)}</B><BR/><I>{why}</I></TD>'

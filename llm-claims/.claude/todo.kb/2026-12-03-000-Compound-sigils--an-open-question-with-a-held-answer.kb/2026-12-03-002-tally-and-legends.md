@@ -1,6 +1,6 @@
 ---
 managed-by: Skill(llm-subtask)
-status: open
+status: done
 required-reading:
   - ./CLAUDE.md
   - ../2026-12-03-001-The-notation-skill-keeps-its-own-quality-passes.kb/CLAUDE.md
@@ -61,8 +61,43 @@ with your commits.
 
 ## Steps
 
+- [x] `review-open-questions/SKILL.md`: place the held open question
+- [x] `flatten.py` LEGEND and `dot.py` gloss: agree with the Sigils section
+- [x] Checks, commit
+
 ## Decisions
+
+- **Its own line in the tally**, neither open question nor standing
+  recommendation. Species there is what silence does; for a held open
+  question work proceeds on the answer (unlike `?`) and silence settles
+  nothing (unlike `+`), as `settle-at-the-cheapest-judge.md` reads in HELD.
+- **What the skill asks.** Nothing, by default: a held open question names
+  its own court, usually evidence, so it closes by check or witness, and an
+  owner ruling on it would be a false judge (the skill's existing law).
+  It reaches the owner only when its text names their ruling as the closing
+  event, or when much rests on an answer whose evidence is dear; the
+  question is then "proceed on this answer, or buy the evidence first?",
+  a cost call. A `?!` is reported, never asked about. Otherwise it is listed
+  among the non-decisions with its holder and closing event.
+- **Phrase kept:** "held open question", Wave 1's coinage in OPEN_WORD's
+  note; it composes with "open question" and needs no edit outside scope.
+- Also aligned: the Registers acceptance rule with HELD's Acceptance bullet
+  (`!`, or `?!` when evidence is still owed), and the standing scan now
+  greps `holder:` too.
+- Legends: bare is "stands on its premises" (the Sigils section's words),
+  `+`/`!` are "stipulation", `?` "nobody holds an answer to".
 
 ## Open Questions
 
+- The DRAFT callout in `review-open-questions/SKILL.md` covers "every clause
+  on held open questions in this file", since three of them are mid-sentence.
+  If one marker per clause is wanted, that is a follow-up.
+
 ## Final report
+
+Checks: `uv run pytest -q` in `llm-claims-kb/`, 72 passed; `llm.kb-validate`
+clean; `llm-kb/bin/llm.kb-validate-links` exits 2 on 116 lines of findings,
+none naming a file this unit touched. No deviations from the brief.
+Results live in `review-open-questions/SKILL.md` (opening species list, the
+held-open-question paragraph after "By witness", the tally line, the audit
+lists, Registers), `LEGEND` in `flatten.py`, `dot_legend()` in `dot.py`.
