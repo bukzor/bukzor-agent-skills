@@ -18,6 +18,9 @@ A `+` is finished when it is signed: in force as written, owing the user
 no review, signature, or reminder. The user may veto or sign it at any
 time, and silence leaves it standing (agent-fiat-gets-its-own-sigil.md).
 
-What this leaves untouched: a `?` still says nobody has judged, and a
-choice only the user can make -- one that blocks work, or is costly to
-undo -- is a `?` put to the user, never a `+` left for them to collect.
+What this leaves untouched: a `?` still says nobody has settled the
+claim, and a choice only the user can make -- one that blocks work, or is
+costly to undo -- is a `?` put to the user, never a `+` left for them to
+collect. Since 2026-12-03 such a `?` may carry the answer the agent works
+from meanwhile, as `?+` (a-held-answer-takes-a-compound-mark.md); it is
+open all the same.

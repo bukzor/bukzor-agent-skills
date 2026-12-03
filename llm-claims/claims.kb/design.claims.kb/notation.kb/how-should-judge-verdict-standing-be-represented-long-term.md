@@ -41,7 +41,9 @@ question still asks is presentation, three parameters:
 - CUT -- which discrete words the written value uses, and when a
   word escalates to the truth/certainty/utility triple; entangled
   with HEDGE_FORM, which the same map would close in the same
-  stroke.
+  stroke. The compound marks `?+` and `?!` are the first written
+  value with two coordinates, a holder and whether the claim is
+  settled (a-held-answer-takes-a-compound-mark.md).
 - CACHE -- when a computed, stance-indexed standing is cached and
   stamped (COMPUTED's discipline). The defeat fixpoint runs over a
   real ledger; the evidence operator whose least fixpoint *is*

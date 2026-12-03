@@ -20,3 +20,11 @@ why:
 wider. What the owner has not ruled on, `?` and `+` together, is
 *unruled*; within it a `?` is an *open question* and a `+` a *standing
 recommendation*, which silence leaves in force (PLUS_DUTY).
+
+> [!DRAFT] agent-authored 2026-12-03, vetoable
+
+A compound mark carries the `?`, so a `?+` or `?!` claim is open, and
+every rule that reads "open" reads it. The owner's later words call the
+compounds open as well (a-signed-claim-is-a-stipulation-or-it-is-open.md).
+Within the unruled, a compound is a *held open question*: an open
+question that names whose answer is in use.

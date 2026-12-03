@@ -29,4 +29,14 @@ sign your own judgments `+` and let them stand: a resting state, which
 the user's veto changes and no signature is owed
 (`../when/you-notice-an-underdetermined-choice.md`).
 
+> [!DRAFT] agent-authored 2026-12-03, vetoable
+
+`+` and `!` sign a stipulation: a claim its signer's act makes true. A
+claim that evidence would settle is open however sure its holder is, and
+the signature goes behind a `?`: `?+` for an answer you work from, `?!`
+for one the user works from, the text naming what would close it. When
+the user accepts a `?+`, it becomes `!` only if their ruling is that
+closing event; with evidence still owed it becomes `?!`. Their approval
+to record a claim signs nothing, and the claim keeps your mark.
+
 [ruling-fidelity]: ../../../../llm-claims-kb/skill.kb/quality-passes.kb/ruling-fidelity.md

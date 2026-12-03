@@ -16,8 +16,11 @@ ontology:
   - render
   - negation
   - mark
+  - held answer
+  - compound mark
 non-claim-tokens:
   - ACT_LOG
+  - BASIS_THIN_BRIDGED
   - CHECK
   - CONDITION
   - DRAFT

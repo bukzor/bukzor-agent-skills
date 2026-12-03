@@ -26,3 +26,13 @@ Grounds: this is the fixed point of the notation's own rules --
 name the judge, no marks on derivations, authority belongs to acts --
 and a second instance of the system arrived at it independently
 (prototype.llm-stet, 2026-08-08), where the user ruled it in.
+
+> [!DRAFT] agent-authored 2026-12-03, vetoable
+
+Read with the later ruling a-signed-claim-is-a-stipulation-or-it-is-open.md:
+what `+` and `!` sign is a stipulation, and a question that someone works
+from an answer to is `?+` or `?!`. The four glyphs still exhaust the
+judges, and the compound adds no fifth
+(a-held-answer-takes-a-compound-mark.md). Whether "a checkable fact"
+still goes bare before it is checked is open:
+is-an-unchecked-fact-bare-or-held.md.

@@ -1,6 +1,6 @@
 ---
 managed-by: Skill(llm-subtask)
-status: open
+status: done
 required-reading:
   - ./CLAUDE.md
   - ../2026-12-03-001-The-notation-skill-keeps-its-own-quality-passes.kb/CLAUDE.md
@@ -79,8 +79,75 @@ is new with your commits.
 
 ## Steps
 
+- [x] File the ruling (user), the reading (agent), three open claims
+- [x] Reconcile the six listed claims, and test OPEN_WORD
+- [x] `SKILL.md` and the two `must-read.kb/` entries
+- [x] Checks, then commit
+
 ## Decisions
+
+- **The sigil rule, as the manual now words it:** `+` and `!` sign a
+  stipulation, a claim its signer's act makes true. A claim that evidence
+  would settle is an open question: `?` when nobody holds an answer, `?+`
+  or `?!` when the agent or the user works from one, its text naming what
+  would close it.
+- Two claims carry the ruling. STIP_OR_OPEN (`standing: user`) holds the
+  three quotes, checked against the transcript of session d92bb7b9 and
+  addressed by line. HELD (`standing: agent`) holds the reading.
+- Bare is not narrowed in the manual. The narrowing contradicts SIGNATURE,
+  which is the owner's ("a checkable fact"), so it is filed as a plain `?`
+  (UNCHECKED_FACT) and `SKILL.md` keeps SIGNATURE's wording. The other two
+  questions are held by the agent: `standing: open`, holder in the body.
+- OPEN_WORD bears the coordinator's reading. The owner's words reserve
+  "open" for "?-marked", and a compound is `?`-marked. A marked note in the
+  claim says so; its sense is unchanged.
+- Reconciliation. STIP (agent) is amended: its last paragraph said `?` is
+  "a question about willingness, not about evidence", which the ruling
+  contradicts. PLUS_DUTY's draft paragraph is amended by one sentence.
+  SIGNATURE, OPEN_ENOUGH and OPEN_WORD each gain a `[!DRAFT]` note and keep
+  their text. GRAIN gains one sentence. PROVISIONAL is untouched: nothing
+  in it conflicts, and its scan finds both compounds unchanged.
+- The scan regex stands: `[A-Z_][?+]` matches `XY?+` and `XY?!` (tested).
+  A second scan, `[A-Z_]\?[+!]`, finds the held answers alone.
+- Core block: the sigil sentence, plus the example. MULTIBYTE becomes
+  `?+`; DECODER becomes `+` and its text a plan, so the block still shows
+  a `+`; policy 3 accepts DECODER, since accepting a hypothesis no longer
+  yields `!`.
+- Addresses are written "d92bb7b9, line 449": the `#L449` form is a new
+  finding in `llm-claims-kb-mentions` (VOICE names the collision).
 
 ## Open Questions
 
+- Beyond the brief's list, inside its files: an acceptance rule. The
+  user's acceptance of a `?+` gives `!` only when their ruling is the
+  closing event, else `?!`; approval to record a claim signs nothing. It
+  is a bullet in HELD, a paragraph in `before/signing-a-claim.md`, and a
+  clause in `SKILL.md`'s Commands. Veto it there if wrong.
+- The reading's fifth bullet says a stipulation is `?+` only when
+  evidence closes it. The field ledger also uses `?+` where the owner's
+  ruling is the closing event (its SHADERS), and the two held questions
+  filed here do the same. HELD's bullets cover both; the plan's wording of
+  bullet two does not say it outright.
+- Pre-existing, untouched: the scan `[A-Z_][?+]` misses a label that ends
+  in a digit (`V2?`).
+- For wave 2: OPEN_WORD's "standing recommendation" for `+` now sits
+  beside "stipulation". I coined "held open question" for the compounds in
+  OPEN_WORD's note; the tally unit may prefer another phrase.
+
 ## Final report
+
+Checks, from the repo root, against a baseline taken before the first edit
+(`trash/compound-sigils/`): `llm.kb-validate` 892 files, 0 errors;
+`llm-claims-kb-graph` on `notation.kb` acyclic, no new dangling `why:`;
+`llm-claims-kb-mentions` and `llm-kb/bin/llm.kb-validate-links` identical
+to baseline (33 tokens, 44 files); ownership census identical.
+
+Results, under `llm-claims/claims.kb/design.claims.kb/notation.kb/`:
+`a-signed-claim-is-a-stipulation-or-it-is-open.md` (the ruling),
+`a-held-answer-takes-a-compound-mark.md` (the reading), and the open
+`is-an-unchecked-fact-bare-or-held.md`, `which-glyph-leads-a-compound-mark.md`,
+`how-is-a-declined-alternative-marked.md`. `notation.md` gained two
+`ontology:` words and one `non-claim-tokens:` entry. The manual:
+`llm-claims/SKILL.md` and the two `skill.kb/must-read.kb/` entries.
+
+Deviation from the brief: the Commands clause in `SKILL.md`, above.

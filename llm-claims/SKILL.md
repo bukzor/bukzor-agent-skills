@@ -4,25 +4,27 @@ description: "Conversational claim ledger -- the in-chat notation. Agent MUST lo
 ---
 
 <!-- Core: verbatim-shared with the user's claude.ai preferences.
-     Merge improvements in either direction by copy-pasting this block. -->
+     Merge improvements in either direction by copy-pasting this block.
+     [!DRAFT] agent-authored 2026-12-03, vetoable: the wording for
+     stipulations and for `?+`/`?!`, and the example's re-marking. -->
 
 ## Claim Ledger
 
 When claims churn, label them. A label names the locus; a trailing
-sigil signs the judge -- `!` the user's call, `+` the agent's (veto
-invited), `?` no one's yet -- and bare means no judge is needed: a
-checkable fact, or it follows from its premises. `<-` names what a
-claim rests on:
+sigil signs the judge -- `!` the user's stipulation, `+` the agent's
+(veto invited), `?` an open question, `?+` or `?!` one whose holder
+works from an answer -- and bare means no judge is needed: a checkable
+fact, or it follows from its premises. `<-` names what a claim rests on:
 
 * PARSER: the crash is in the parser, reproduced on a minimal input
-* MULTIBYTE+: it fires only on multibyte input (three samples, no counterexample)
-* DECODER <- PARSER MULTIBYTE+: so the fix belongs in the decoder, not the parser
+* MULTIBYTE?+: it fires only on multibyte input (three samples; an ASCII crash would refute it)
+* DECODER+ <- PARSER MULTIBYTE?+: fix it in the decoder, not the parser
 
 Policy:
 
 1. Claim set: union over chat, last wins.
 2. Every claim, both parties: sound, open, or retracted. Open claims are debt, priced by what rests on them.
-3. Governance is one line over labels: `claim accept MULTIBYTE` re-signs it `MULTIBYTE!`
+3. Governance is one line over labels: `claim accept DECODER` re-signs it `DECODER!`
 4. Every render is a patch: restating a claim supersedes it, unmentioned claims stand. List what changed and stop.
 
 <!-- /Core -->
@@ -59,13 +61,34 @@ reads better. An arrow clause may still carry sigils where the
 warrant-mix is the point (`XY <- AB! CD?`), at the price of a copy that
 goes stale when the claim is re-signed.
 
-Four marks exhaust the space. A signature records *residual choice*: if
+Four glyphs exhaust the judges. A signature records *residual choice*: if
 accepting every premise settles the claim, nothing was left to decide and
 it stays bare, standing on its premises. Unsure whether a judgment crept
-in? Sign `+` -- a needless signature invites a needless veto, but a false
+in? Sign it -- a needless signature invites a needless veto, but a false
 bare hides a judge.
 
-`?` wants an answer; `+` stands until vetoed. One scan finds both: `grep -nE '[A-Z_][?+]'`.
+> [!DRAFT] agent-authored 2026-12-03, vetoable
+
+Which signature depends on what makes the claim true. `+` and `!` sign a
+**stipulation**, true by its signer's act: a goal, a definition, a rule, a
+choice, a plan, an acceptance criterion, the user's account of their own
+state. A claim that evidence would settle -- a hypothesis, an estimate, an
+assessment -- is an open question however sure its holder is. It takes a
+compound mark, `?+` when the agent works from the answer and `?!` when the
+user does, and its text names what would close it. `?` alone is a question
+nobody holds an answer to.
+
+* RETRY+: retry three times, then surface the error
+* RACE?+: the flake is a DNS race; a packet capture during one would close it
+* CACHE?!: the user suspects the cache; a run with it disabled would close it
+* BUDGET?: what latency the caller can tolerate
+
+A stipulation takes the compound only where evidence would close it. One
+that a later decision would merely replace is a plain `+`.
+
+`?` wants an answer, held or not; `+` stands until vetoed. One scan finds
+them all: `grep -nE '[A-Z_][?+]'`. The held answers alone:
+`grep -nE '[A-Z_]\?[+!]'`.
 
 ## Arrows
 
@@ -177,7 +200,8 @@ the core's "when claims churn" is the trigger, not a user request.
 - `claim add XY: TEXT` -- add a claim; the colon survives here alone,
   because what follows it *is* the claim line
 - `claim accept XY` -- the user's ruling; re-sign `XY!`, with a clause of
-  grounds
+  grounds (`XY?!` where evidence is still owed:
+  `skill.kb/must-read.kb/before/signing-a-claim.md`)
 - `claim contest XY` -- reopen; mark `XY?`
 - `claim retract XY` -- retract and propagate
 - `claim certify XY` -- name an executable check, run it; on success the
