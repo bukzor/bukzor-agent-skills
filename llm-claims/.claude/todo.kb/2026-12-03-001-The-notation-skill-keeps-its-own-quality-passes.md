@@ -38,8 +38,9 @@ editing.
 Units are in `2026-12-03-001-The-notation-skill-keeps-its-own-quality-passes.kb/`, coordinated by session 29047d18.
 
 - Wave 1:
-  - [ ] `2026-12-03-001-The-notation-skill-keeps-its-own-quality-passes.kb/2026-12-03-000-move-the-passes.md` -- the first three items of
-        the move
+  - [x] `2026-12-03-001-The-notation-skill-keeps-its-own-quality-passes.kb/2026-12-03-000-move-the-passes.md` -- the first three items of
+        the move (aa0faaf; six passes, since the graph's
+        findings judge the notation too)
 - Wave 2, after that unit and the compound-sigils ruling
   (`2026-12-03-000-Compound-sigils--an-open-question-with-a-held-answer.kb/2026-12-03-000-ruling-and-notation.md`) have landed:
   - [ ] the occasions, the dependency removal and the three additions (brief
@@ -50,19 +51,19 @@ Units are in `2026-12-03-001-The-notation-skill-keeps-its-own-quality-passes.kb/
 The layout is the fleet's:
 `../../../docs/dev/claims.kb/design.claims.kb/authorship.kb/each-skill-keeps-passes-occasions-and-a-sweep.md`.
 
-- [ ] Create `skill.kb/quality-passes.kb/`, its index `skill.kb/quality-passes.md`
+- [x] Create `skill.kb/quality-passes.kb/`, its index `skill.kb/quality-passes.md`
       and `skill.kb/procedures.kb/run-quality-passes.md`, and update
       `skill.kb/CLAUDE.md`'s "What belongs here" to list them
-- [ ] Split each of `llm-claims-kb`'s passes that judges the notation. The
+- [x] Split each of `llm-claims-kb`'s passes that judges the notation. The
       quality, what a finding means and its repair come here, stated for a
       ledger in any form. The scan command and anything about frontmatter stay
       in `llm-claims-kb`, citing the pass here.
-  - [ ] `standing-honesty.md`
-  - [ ] `ruling-fidelity.md`
-  - [ ] `corollaries.md`
-  - [ ] `confinement.md`
-  - [ ] `smoothing.md`
-- [ ] `llm-claims-kb`'s sweep runs this skill's sweep first, as it already runs
+  - [x] `standing-honesty.md`
+  - [x] `ruling-fidelity.md`
+  - [x] `corollaries.md`
+  - [x] `confinement.md`
+  - [x] `smoothing.md`
+- [x] `llm-claims-kb`'s sweep runs this skill's sweep first, as it already runs
       `llm-kb`'s
 - [ ] Word each occasion in `skill.kb/must-read.kb/` so that it fires for a
       ledger in a file as well as one in a chat
