@@ -1,9 +1,9 @@
 # Corollaries
 
-A rule that follows from others is on file legitimately as a corollary: it cites
-its premises and names the occasion that needs it ([DERIVED_RECORD]).
+A rule that follows from others is on the ledger legitimately as a corollary:
+it cites its premises and names the occasion that needs it ([DERIVED_RECORD]).
 
-- **Premises.** A rule that follows from others but carries no `why:` to them
+- **Premises.** A rule that follows from others but carries no `<-` to them
   stands as if it grounded itself, and will not be revisited when they change.
   Add the arrows.
 - **Occasion.** A corollary naming no occasion reads as restatement, and a

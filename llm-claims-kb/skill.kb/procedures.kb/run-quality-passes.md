@@ -2,12 +2,18 @@
 
 > [!DRAFT] agent-authored 2026-11-25, vetoable
 
-Sweep a claims.kb with urgency tiers. A claims.kb is a `.kb`, so run
-`Skill(llm-kb)`'s sweep first, all of it:
-`../../../llm-kb/skill.kb/procedures.kb/run-quality-passes.md`. Its Tier 1
-`llm.kb-validate <ledger>` is the schema check here as well: it validates
-every claim, roll-up included, against the ledger's `$ref` of
-`jsonschema/claim.jsonschema.yaml`. Then the tiers below.
+Sweep a claims.kb with urgency tiers. A claims.kb is a `.kb` written in the
+notation, so two sweeps run first, all of each:
+
+1. `Skill(llm-kb)`'s, `../../../llm-kb/skill.kb/procedures.kb/run-quality-passes.md`.
+   Its Tier 1 `llm.kb-validate <ledger>` is the schema check here as well: it
+   validates every claim, roll-up included, against the ledger's `$ref` of
+   `jsonschema/claim.jsonschema.yaml`.
+2. `Skill(llm-claims)`'s, `../../../llm-claims/skill.kb/procedures.kb/run-quality-passes.md`.
+   Where a pass below extends one of its passes, run the two together: the
+   extension carries the scan.
+
+Then the tiers below.
 
 Run every scan from the project root. The ownership and mentions scans read
 the ledgers under the working directory, so run inside a ledger they see
@@ -34,9 +40,8 @@ Findings addressed, not deferred.
 |---|---|
 | `../quality-passes.kb/graph-health.md` | a claim added, renamed, or removed, or a `why:` changed |
 | `../quality-passes.kb/confinement.md`, over `llm-claims-kb-ownership --trespass` | a finding names a theory you touched |
-| `../quality-passes.kb/ruling-fidelity.md` | a touched claim quotes a ruling |
+| `../quality-passes.kb/ruling-fidelity.md` | a touched claim carries `authority:` or a `[!@...]` callout |
 | `../quality-passes.kb/standing-honesty.md` | a `standing:` written or changed |
-| `../quality-passes.kb/corollaries.md` | a claim follows from others, or a bloat finding would strip one |
 
 ## Tier 3 -- situational
 
@@ -49,7 +54,7 @@ Skip if condition doesn't clearly match.
 
 ## Completion
 
-1. `Skill(llm-kb)`'s sweep complete.
+1. `Skill(llm-kb)`'s and `Skill(llm-claims)`'s sweeps complete.
 2. Every Tier 1 scan passes.
 3. Every applicable Tier 2 pass asked and findings recovered.
 4. Every applicable Tier 3 pass considered.

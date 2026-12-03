@@ -1,6 +1,6 @@
 ---
 managed-by: Skill(llm-subtask)
-status: open
+status: done
 required-reading:
   - ./CLAUDE.md
   - ../2026-12-03-001-The-notation-skill-keeps-its-own-quality-passes.md
@@ -76,8 +76,65 @@ that ledger.
 
 ## Steps
 
+- [x] `llm-claims`: the six notation passes, index, collection guide
+- [x] `llm-claims`: the sweep; `skill.kb/CLAUDE.md`
+- [x] `llm-claims-kb`: cut passes to file-form extensions; delete what empties
+- [x] `llm-claims-kb`: sweep, index, guides, occasions repointed
+- [x] checks; sweep run on `llm-claims/claims.kb/design.claims.kb/`
+- [x] commit
+
 ## Decisions
+
+- `graph-health` split: dangling arrows, rings, dust and redundant arrows
+  judge the notation (a one-file ledger meets all four); the drawing, its
+  pipeline and lints stay in `llm-claims-kb`. The notation pass gained a
+  repair per finding, which the original left implicit; marked `[!DRAFT]`.
+  `stamp-freshness` is file-only (`last-updated`, `git log`); untouched.
+- `corollaries` deleted from `llm-claims-kb`: only the `<-`/`why:` mapping
+  remained, which `SKILL.md`'s mapping table already holds.
+- `ruling-fidelity` kept as an extension: `authority:` is frontmatter, and
+  `llm-claims/.../before/signing-a-claim.md` (out of scope) still links it.
+- `confinement`, `standing-honesty`, `smoothing` kept as extensions: the
+  ownership scan and `ontology:`; the `standing:` greps; the kb sweep, the
+  drawing and the design-tower questions (`EACH_RUNG`, `REACH`).
+- Notation `smoothing` cites the fleet principle `ONE_HOME`, not `llm-kb`'s
+  pass, and restates the losses check in one clause.
+- Occasions pointing at a pass that kept an extension point at the
+  extension (it cites the new home); only `corollaries` was repointed.
+- The `llm-claims-kb` sweep runs `llm-kb`'s, then `llm-claims`', then its
+  tiers; extension rows run with the pass they extend.
 
 ## Open Questions
 
+- [ ] `llm-claims-kb/SKILL.md` lines 66-71: the sweep "runs `Skill(llm-kb)`'s
+      first" -- add "and `Skill(llm-claims)`'s"; "the ledger-specific
+      additions" should also name the notation passes as `llm-claims`'.
+- [ ] `llm-claims/SKILL.md` Theories, the **Confinement** bullet, restates
+      `quality-passes.kb/confinement.md`'s five dispositions: two homes.
+- [ ] Later unit: `llm-claims/.../before/signing-a-claim.md` should link
+      `llm-claims`' own `ruling-fidelity.md`; no occasion in the
+      `llm-claims` bank points at the passes or sweep yet.
+- [ ] Out of scope: `llm-design-kb/.../run-quality-passes.md` says the kb
+      sweep "runs `Skill(llm-kb)`'s in turn" (now both);
+      `ownership.py` and `single-ownership-is-always-checked.md` cite the kb
+      `confinement.md` (still resolves, via the extension).
+- [ ] The kb sweep and graph-health say `bin/llm-claims-kb-graph`; from the
+      project root it is `llm-claims-kb/bin/llm-claims-kb-graph`.
+
 ## Final report
+
+Checks: `llm.kb-validate llm-claims llm-claims-kb` 142 files, 0 errors;
+`llm.kb-validate-links` same 6 pre-existing broken files under
+`llm-claims/claims.kb/`, none new.
+
+Sweep on `llm-claims/claims.kb/design.claims.kb/`, every step resolved to an
+existing file; nothing repaired. Findings: validate 0 errors; triggers-lint 0;
+graph acyclic, 22 components over 104 nodes (dust), 4 `why:` into other
+ledgers, none red; mentions 6 unresolved tokens (`COMPOUND_SPELLING` 5,
+`VOICE` 1: `L109`); ownership 7 trespasses on this ledger's words, and 1
+fleet contention (`carrier`, in `docs/dev`); 47 claims `agent`/`open`; 1 bare
+claim with no `why:`/`verify:`:
+`ownership.kb/a-stipulation-is-live-when-its-interior-speaks.md`.
+
+Results: `llm-claims/skill.kb/quality-passes.md`, `quality-passes.kb/`,
+`procedures.kb/run-quality-passes.md`, `CLAUDE.md`; `llm-claims-kb/skill.kb/`.

@@ -18,7 +18,12 @@ fires it. Format and naming are `Skill(llm-must-read-kb)`. If a reader
 can decode a ledger line without it, it belongs there rather than in
 `SKILL.md`.
 
-Beside the bank, `reference.kb/` holds only vocabulary a *reader* needs
+`quality-passes.kb/` — one way a ledger rots per file, in any form it
+is kept: the walk, what a finding means, the repair. A pass names no
+occasion; the bank does. `quality-passes.md` is its index, and
+`procedures.kb/run-quality-passes.md` the sweep that runs them in tiers.
+
+Beside these, `reference.kb/` holds only vocabulary a *reader* needs
 and `SKILL.md` links directly — `theories.md` is the sole instance, and
 a second one wants justifying.
 
@@ -27,7 +32,7 @@ no `standing:`. A directive has no standing to contest; the decision it
 implements does, and that decision is a claim in
 `../claims.kb/design.claims.kb/notation.kb/`.
 
-## Quality passes belong here
+## The notation's passes are here
 
 > [!@bukzor] 2026-12-03, sensatim: this skill is everything an agent
 > needs to work in the notation, apart from its on-disk serialization,
@@ -36,12 +41,10 @@ implements does, and that decision is a claim in
 
 The ruling is `SKILL_BOUNDARY`,
 `../claims.kb/design.claims.kb/purpose.kb/the-notation-skill-is-whole-without-its-file-form.md`.
-A pass that judges the notation goes in `quality-passes.kb/` here, its
-occasions in `must-read.kb/`, and the sweep that runs them in
-`procedures.kb/`. The passes are still in `llm-claims-kb`, and
-`../.claude/todo.kb/2026-12-03-001-The-notation-skill-keeps-its-own-quality-passes.md`
-moves them. Until it lands, `before/presenting-claims-to-the-user.md`
-does the sweep's job.
+A pass that judges the notation is this skill's, its occasions are in
+`must-read.kb/`, and its sweep is in `procedures.kb/`. What a directory
+of claim files adds -- scans, frontmatter -- is `Skill(llm-claims-kb)`'s,
+which extends these passes and runs this sweep first.
 
 ## What does NOT belong here
 

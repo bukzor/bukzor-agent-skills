@@ -13,6 +13,6 @@ form adds the frontmatter, and three passes are due while you write it:
 - a quoted ruling -- every qualifier in the quote survives into the body:
   [ruling-fidelity].
 
-[corollaries]: ../../quality-passes.kb/corollaries.md
+[corollaries]: ../../../../llm-claims/skill.kb/quality-passes.kb/corollaries.md
 [standing-honesty]: ../../quality-passes.kb/standing-honesty.md
 [ruling-fidelity]: ../../quality-passes.kb/ruling-fidelity.md

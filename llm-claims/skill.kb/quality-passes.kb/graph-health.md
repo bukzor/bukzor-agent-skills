@@ -1,0 +1,19 @@
+# Graph Health
+
+> [!DRAFT] agent-authored 2026-12-03, vetoable: the notation's share of
+> `Skill(llm-claims-kb)`'s graph-health, with a repair for each finding.
+
+The arrows are the ledger's support, so a ledger is as sound as they are
+wired. Read every `<-` against the labels the ledger defines.
+
+- **Dangling.** An arrow naming no label in the ledger supports nothing.
+  Point it at the claim it meant, or drop it.
+- **Ring.** A cycle of arrows is mutual support, which is no support at
+  all. Every claim on it stays unsupported until something outside the
+  ring lands; find that, or sign the claim the ring was hiding.
+- **Dust.** A ledger whose claims fall into many unconnected pieces,
+  rather than one, has its arrows in prose instead of in `<-` -- the
+  failure this notation exists to prevent. Move them into the arrows.
+- **Redundant.** An arrow that a path through other arrows already
+  implies cites something inherited. Whether that directness was meant
+  is a question for the claim; drop the arrow if it was not.
