@@ -79,24 +79,26 @@ none to be silently contradicted:
 Units are in `2026-12-03-000-Compound-sigils--an-open-question-with-a-held-answer.kb/`, coordinated by session 29047d18.
 
 - Wave 1, in parallel:
-  - [ ] `2026-12-03-000-Compound-sigils--an-open-question-with-a-held-answer.kb/2026-12-03-000-ruling-and-notation.md` -- steps 1 to 3 below
+  - [x] `2026-12-03-000-Compound-sigils--an-open-question-with-a-held-answer.kb/2026-12-03-000-ruling-and-notation.md` -- steps 1 to 3 below
+        (cf9fffa; claims `STIP_OR_OPEN`, the owner's, and `HELD`, the agent's)
   - [x] `2026-12-03-000-Compound-sigils--an-open-question-with-a-held-answer.kb/2026-12-03-001-file-form.md` -- step 4 (f8461c9;
         `standing: open` plus `holder:`. No chat-to-files parser exists, so
         none was extended)
 - Wave 2, after the ruling's wording exists:
-  - [ ] `review-open-questions` -- step 5 (brief not yet written)
+  - [ ] `2026-12-03-000-Compound-sigils--an-open-question-with-a-held-answer.kb/2026-12-03-002-tally-and-legends.md` -- step 5, and the
+        legends in the library
 - Not delegated: the fleet sweep (step 6) waits for the owner to pick a
   slice; step 7 is the owner's.
 
 ## Implementation Steps
 
-- [ ] File the ruling in `claims.kb/design.claims.kb/notation.kb/`, the
+- [x] File the ruling in `claims.kb/design.claims.kb/notation.kb/`, the
       owner's words as `standing: user` and the reading above as the agent's,
       and reconcile the claims listed under Current Situation
-- [ ] `SKILL.md`: the Core block's sigil sentence and example, the Sigils
+- [x] `SKILL.md`: the Core block's sigil sentence and example, the Sigils
       section, and the scan `grep -nE '[A-Z_][?+]'`
-- [ ] The two `must-read.kb/` entries named above
-- [ ] `llm-claims-kb`: a way for the file form to say who holds an open claim
+- [x] The two `must-read.kb/` entries named above
+- [x] `llm-claims-kb`: a way for the file form to say who holds an open claim
       (`jsonschema/claim.jsonschema.yaml`, the mapping table in its
       `SKILL.md`), then `ledger.py`, `flatten.py`, `grounding.py`, `dot.py` and
       their tests. `grounding` should read a held open claim as a judge short
@@ -108,6 +110,12 @@ Units are in `2026-12-03-000-Compound-sigils--an-open-question-with-a-held-answe
 - [ ] USER: re-paste the Core block into claude.ai preferences once it changes
 
 ## Open Questions
+
+Filed as open claims in `claims.kb/design.claims.kb/notation.kb/`, for the
+owner: `is-an-unchecked-fact-bare-or-held.md`,
+`which-glyph-leads-a-compound-mark.md`,
+`how-is-a-declined-alternative-marked.md`. As first written:
+
 
 - Does bare narrow as the reading says? In the field ledger this moved ten
   unchecked facts about published systems to `?+`. The other reading keeps

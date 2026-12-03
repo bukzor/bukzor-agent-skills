@@ -43,8 +43,7 @@ Units are in `2026-12-03-001-The-notation-skill-keeps-its-own-quality-passes.kb/
         findings judge the notation too)
 - Wave 2, after that unit and the compound-sigils ruling
   (`2026-12-03-000-Compound-sigils--an-open-question-with-a-held-answer.kb/2026-12-03-000-ruling-and-notation.md`) have landed:
-  - [ ] the occasions, the dependency removal and the three additions (brief
-        not yet written)
+  - [ ] `2026-12-03-001-The-notation-skill-keeps-its-own-quality-passes.kb/2026-12-03-001-occasions-and-additions.md`
 
 ## Move the notation's passes here
 
