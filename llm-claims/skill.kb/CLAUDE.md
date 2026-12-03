@@ -27,18 +27,21 @@ no `standing:`. A directive has no standing to contest; the decision it
 implements does, and that decision is a claim in
 `../claims.kb/design.claims.kb/notation.kb/`.
 
-## Quality passes live in `Skill(llm-claims-kb)`
+## Quality passes belong here
 
-> [!DRAFT] agent-authored 2026-11-25, vetoable
+> [!@bukzor] 2026-12-03, sensatim: this skill is everything an agent
+> needs to work in the notation, apart from its on-disk serialization,
+> and it depends on `Skill(llm-claims-kb)` for nothing. Improving a
+> ledger that is not a kb is ordinary work.
 
-No `quality-passes.kb/`, no sweep (`LAYOUT`, fleet `authorship.kb/`).
-A pass that judges the notation (standing honesty, ruling fidelity,
-corollaries, confinement) is `llm-claims-kb`'s, and a bank entry here
-links it at the occasion due. A chat-only quality is a lens in the
-entry for its one occasion. Add a collection only for a chat-only pass
-that two occasions here need. A chat has no scans to tier, so
-`before/presenting-claims-to-the-user.md` does the sweep's job. Flush
-moves claims into files, where `llm-claims-kb`'s sweep fires.
+The ruling is `SKILL_BOUNDARY`,
+`../claims.kb/design.claims.kb/purpose.kb/the-notation-skill-is-whole-without-its-file-form.md`.
+A pass that judges the notation goes in `quality-passes.kb/` here, its
+occasions in `must-read.kb/`, and the sweep that runs them in
+`procedures.kb/`. The passes are still in `llm-claims-kb`, and
+`../.claude/todo.kb/2026-12-03-001-The-notation-skill-keeps-its-own-quality-passes.md`
+moves them. Until it lands, `before/presenting-claims-to-the-user.md`
+does the sweep's job.
 
 ## What does NOT belong here
 

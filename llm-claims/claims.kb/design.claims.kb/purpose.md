@@ -7,6 +7,8 @@ ontology:
   - party
   - adoption
   - rung
+non-claim-tokens:
+  - DRAFT
 stale-when: a different competitor -- a setting where the ledger is chosen against a better notation rather than against keeping none
 ---
 

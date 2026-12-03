@@ -1,5 +1,9 @@
 # TODO
 
+- [ ] .claude/todo.kb/2026-12-03-001-The-notation-skill-keeps-its-own-quality-passes.md
+      -- the owner's ruling that this skill depends on `llm-claims-kb` for
+      nothing: move the notation's quality passes here with their own
+      occasions and sweep, then add the four a field session learned
 - [ ] .claude/todo.kb/2026-12-03-000-Compound-sigils--an-open-question-with-a-held-answer.md
       — the owner's ruling of 2026-12-03: `+` and `!` sign stipulations
       only, and an open question with a held answer takes `?+` or `?!`.
