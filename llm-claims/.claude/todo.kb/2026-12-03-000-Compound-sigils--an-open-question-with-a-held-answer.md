@@ -1,6 +1,6 @@
 ---
 managed-by: Skill(llm-subtask)
-status: not-started
+status: open
 ---
 
 # Compound sigils: an open question with a held answer
@@ -73,6 +73,18 @@ none to be silently contradicted:
   older): the owner's words above call the new marks open
 - `how-should-judge-verdict-standing-be-represented-long-term.md` (GRAIN,
   open): possibly the same question at a coarser grain
+
+## Handoffs
+
+Units are in `2026-12-03-000-Compound-sigils--an-open-question-with-a-held-answer.kb/`, coordinated by session 29047d18.
+
+- Wave 1, in parallel:
+  - [ ] `2026-12-03-000-Compound-sigils--an-open-question-with-a-held-answer.kb/2026-12-03-000-ruling-and-notation.md` -- steps 1 to 3 below
+  - [ ] `2026-12-03-000-Compound-sigils--an-open-question-with-a-held-answer.kb/2026-12-03-001-file-form.md` -- step 4
+- Wave 2, after the ruling's wording exists:
+  - [ ] `review-open-questions` -- step 5 (brief not yet written)
+- Not delegated: the fleet sweep (step 6) waits for the owner to pick a
+  slice; step 7 is the owner's.
 
 ## Implementation Steps
 

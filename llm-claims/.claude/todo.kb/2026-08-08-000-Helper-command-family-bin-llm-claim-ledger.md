@@ -198,3 +198,11 @@ value and the prerequisite for everything else; attention is near-free
 once the parser exists; poset is small; replay is real design work and
 should come last — by which point llm-stet may be the right home for
 it (VALUE-CONCENTRATION logic applies to this list too).
+
+## Field evidence, 2026-12-03
+
+A session improving a one-file ledger (`docs/dev/claims.kb/generalized-mvc.md`
+in the sandbox `bukzor-sandbox/bukzor-tea`) had no scan for an
+arrow that names no claim, or for a cycle among the arrows. It wrote a
+throwaway script that asserted both after each pass. `llm-claims-lint` on a
+single file in chat notation would have replaced it.

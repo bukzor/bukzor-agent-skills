@@ -22,12 +22,17 @@ directory adds, and nothing else. Dependency runs one way: `llm-claims-kb`
 cites `llm-claims`, and an agent holding only `llm-claims` lacks nothing
 it needs.
 
-Two consequences, both the agent's reading:
+One consequence, the agent's reading:
 
 - A quality pass that judges the notation, the occasions it is due at and
   the sweep that runs it are `llm-claims`' own. `llm-claims-kb` adds the
   scans and the passes that only a directory of files needs, and its
   sweep runs `llm-claims`' first.
-- A line in `llm-claims` that sends a reader to `llm-claims-kb` at the
-  moment they serialize is a signpost. It is a dependency only if the
-  reader needs what is behind it while still working in the notation.
+
+> [!@bukzor] 2026-12-03, 29047d18, sensatim: a signpost is not a
+> dependency.
+
+A line in `llm-claims` that sends a reader to `llm-claims-kb` at the
+moment they serialize is a signpost, and it may stay. It is a dependency
+only if the reader needs what is behind it while still working in the
+notation.

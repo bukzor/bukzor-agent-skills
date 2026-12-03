@@ -1,6 +1,6 @@
 ---
 managed-by: Skill(llm-subtask)
-status: not-started
+status: open
 ---
 
 # The notation skill keeps its own quality passes
@@ -33,6 +33,18 @@ derivations `+` for a whole sitting, although
 the test that catches it: that entry fires on presenting, and the agent was
 editing.
 
+## Handoffs
+
+Units are in `2026-12-03-001-The-notation-skill-keeps-its-own-quality-passes.kb/`, coordinated by session 29047d18.
+
+- Wave 1:
+  - [ ] `2026-12-03-001-The-notation-skill-keeps-its-own-quality-passes.kb/2026-12-03-000-move-the-passes.md` -- the first three items of
+        the move
+- Wave 2, after that unit and the compound-sigils ruling
+  (`2026-12-03-000-Compound-sigils--an-open-question-with-a-held-answer.kb/2026-12-03-000-ruling-and-notation.md`) have landed:
+  - [ ] the occasions, the dependency removal and the three additions (brief
+        not yet written)
+
 ## Move the notation's passes here
 
 The layout is the fleet's:
@@ -57,11 +69,11 @@ The layout is the fleet's:
 - [ ] Remove the one real dependency:
       `skill.kb/must-read.kb/before/signing-a-claim.md` links
       `llm-claims-kb`'s `ruling-fidelity.md`
-- [ ] Rule on the signposts. `SKILL.md` (its description, and two lines of its
+- [x] Rule on the signposts. `SKILL.md` (its description, and two lines of its
       body) and `skill.kb/must-read.kb/when/the-context-or-session-is-ending.md`
       send a reader to `Skill(llm-claims-kb)` at the moment they serialize. The
-      agent's reading in `SKILL_BOUNDARY` is that a signpost is no dependency;
-      the owner has not ruled on that reading
+      owner ruled 2026-12-03 that a signpost is not a dependency; they stay.
+      Recorded in `SKILL_BOUNDARY`
 
 ## Add what the field session learned
 
@@ -99,7 +111,7 @@ after the split above, so that each lands in its final home.
       claim be recorded is a ruling about the ledger, and the claim keeps its
       own standing. Field instance: `BASIS_FIT`, signed `!` on "those additions
       are good", then un-signed at the owner's correction
-- [ ] Add the field session to
+- [x] Add the field session to
       `2026-08-08-000-Helper-command-family-bin-llm-claim-ledger.md` as evidence
       for `llm-claims-lint`: a one-file ledger had no scan for unresolved arrows
       or cycles, and the session wrote a throwaway script for both
