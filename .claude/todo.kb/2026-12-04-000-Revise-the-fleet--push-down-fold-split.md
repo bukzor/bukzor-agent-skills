@@ -36,6 +36,29 @@ three is `EFFICIENCY`, `../../docs/dev/claims.kb/design.claims.kb/principles.kb/
       (`Skill(claude-code-archeology)`). Every figure below but one is an
       estimate
 
+## 0b. Audit the occasions themselves
+
+> [!@bukzor] 2026-12-04, 29047d18
+> more, the occasions for a skill may be wrongly defined or over-defined
+
+All three lines below take a skill's loading occasions as given, and the
+first pass read them off the descriptions clause by clause. So the
+occasions are checked first, each skill's against the loads step 0 finds:
+
+- [ ] **Wrong:** a clause that fires where the skill is not needed, or that
+      never fires where it is
+- [ ] **Over-defined:** several clauses that are one occasion, or a clause
+      naming an occasion that arises inside the work and belongs in the
+      skill's own bank. `llm-design-kb` lists five clauses and
+      `review-open-questions` four
+- [ ] **Missing:** a load the description did not cause, which the agent
+      reached some other way
+
+The counts of occasions in sections 1 to 3, and the groups drawn from
+them, stand only as far as this audit leaves them.
+`../../docs/dev/claims.kb/design.claims.kb/authorship.kb/descriptions-are-triggers.md`
+is the rule a description is held to.
+
 ## 1. Push down, by LOAD_COST
 
 Text moves to the tier that loads least often and still reaches the agent
