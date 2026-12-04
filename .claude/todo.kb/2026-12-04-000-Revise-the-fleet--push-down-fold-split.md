@@ -1,0 +1,116 @@
+---
+managed-by: Skill(llm-subtask)
+status: not-started
+---
+
+# Revise the fleet: push down, fold, split
+
+**Priority:** Medium
+**Complexity:** Medium per skill; the measurement comes first
+**Context:** 2026-12-04, session 29047d18 (`llm-claims-structure`). The owner
+ratified `SHARED_NEED` and ruled `OCCASION_SPLIT` that day, then asked for a
+todo to revise this repo by them.
+
+## The brief
+
+> [!@bukzor] 2026-12-04, 29047d18
+> Let's file a todo to revise bukzor-agent-skills along these lines:
+>
+> - "push down" content, according to LOAD_COST
+> - consider folding skills together, according to SHARED_NEED
+> - consider splitting skills, according to OCCASION_SPLIT
+
+The three claims are in `../../docs/dev/claims.kb/design.claims.kb/authorship.kb/`:
+`the-invoker-pays-for-every-token.md`,
+`a-skill-body-holds-what-all-its-occasions-share.md`,
+`a-skill-splits-where-its-occasions-share-little.md`. What lies under all
+three is `EFFICIENCY`, `../../docs/dev/claims.kb/design.claims.kb/principles.kb/carry-only-what-the-work-uses.md`.
+
+> [!DRAFT] agent-authored 2026-12-04, vetoable: everything below. A first
+> pass from section sizes and descriptions; one load is measured.
+
+## 0. Measure before cutting
+
+- [ ] For each load of a skill in past sessions, find which occasion fired
+      and which sections the session went on to use
+      (`Skill(claude-code-archeology)`). Every figure below but one is an
+      estimate
+
+## 1. Push down, by LOAD_COST
+
+Text moves to the tier that loads least often and still reaches the agent
+that needs it: from a description into the body, from the body into a file
+gated by an occasion. A body keeps what every one of its loading occasions
+needs.
+
+> [!@bukzor] 2026-12-04, 29047d18, correcting the agent's "whatever its body
+> holds, its one occasion needs"
+> non sequitur; fixed: whatever its body holds, its one occasion *should* need
+
+So a skill with one occasion is checked too. It has nowhere to push text
+down to: what its occasion does not use is cut.
+
+Several occasions, a large body, few gated files:
+
+- [ ] `llm-claims`, 1721 words. Its occasions share the Core block, what each
+      mark means, and arrows, about 670 words. Statuses (200), Theories
+      (430), Commentary (102) and Commands (177) each go behind the occasion
+      that needs them
+- [ ] `llm-claims-kb`, 2790 words, 4 gated files. "Tools provided" is 1332
+      words on five commands, each used at its own occasion
+- [ ] `llm-kb`, 2192 words. "Frontmatter Directives" (525) and "Tools
+      Provided" (452) serve only some of its four occasions
+- [ ] `llm-must-read-kb`, 1726 words, 15 sections, no gated files: the skill
+      that defines occasion-gating does not use it
+- [ ] `claude-code-archeology`, 1517 words, no gated files. "Rewinding" (352)
+      and "Recovery after a crash" (279) each serve one occasion
+- [ ] `llm-subtask`, 1199 words, 12 sections, no gated files. Measured once,
+      this session: `subtask list` used the command list and the example,
+      about 280 words
+
+One occasion each, so read for text the occasion does not use:
+
+- [ ] `subagent-handoffs` (1358), `formalize` (963), and the rest of the
+      single-occasion skills
+
+Descriptions are the dearest tier, 918 words read by every session:
+
+- [ ] Check each description holds only what decides whether to load.
+      `llm-design-kb` (68 words) and `review-open-questions` (66) are the
+      longest
+
+## 2. Consider folding, by SHARED_NEED
+
+Two skills whose loading occasions need mostly the same text are one skill.
+
+- [ ] `review-open-questions` into `llm-claims`: its occasions need the
+      marks. Planned in
+      `../../llm-claims/.claude/todo.kb/2026-12-04-001-Fold-review-open-questions-into-llm-claims.md`.
+      Folded, `llm-claims` has seven occasions in three groups (keep a
+      ledger in a chat; work on one that exists; get rulings), and what the
+      three share is the whole of the slimmed body
+- [ ] `llm-claims` and `llm-claims-kb`: maintaining a ledger directory needs
+      everything reading a ledger does. The owner ruled on their boundary
+      (`SKILL_BOUNDARY`), not on whether there are two
+- [ ] `llm-sessions` into `llm-subtask`: already an idea,
+      `../../llm-subtask/.claude/ideas.kb/2026-05-22-000-fold-llm-sessions-into-llm-subtask.md`
+- [ ] `llm-must-read-kb` and `llm-triggers`, its design successor (86 words)
+
+## 3. Consider splitting, by OCCASION_SPLIT
+
+A skill whose loading occasions fall into groups that share little or
+nothing.
+
+- [ ] `llm-collab`. Coordinating with live sessions, and writing an ADR or
+      devlog entry: the second needs nothing the first does. Its body is 355
+      words with a bank, so the gain is in routing, not in load.
+      `../../docs/dev/adr/2026-09-19-000-llm-collab-owns-peer-session-coordination.md`
+      bears on it
+- [ ] `llm-claims`, folded: does not split. No group's shared need is
+      minimal; the smallest share is a third
+
+## Success Criteria
+
+- [ ] For each skill revised, the share of its body a typical load uses is
+      measured before and after, and rises
+- [ ] The words every session reads (names and descriptions) do not grow
