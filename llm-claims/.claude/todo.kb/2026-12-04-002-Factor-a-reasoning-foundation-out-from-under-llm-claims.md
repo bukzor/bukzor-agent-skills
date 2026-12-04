@@ -41,27 +41,50 @@ On the explicit form:
 
 ## The agent's reading
 
-> [!DRAFT] agent-authored 2026-12-04, vetoable
+> [!DRAFT] agent-authored 2026-12-04, vetoable. This replaces a first reading
+> of the same day that accepted both of the owner's pictures; the owner asked
+> for a check against agreement, and it did not survive.
 
-Three layers, each a skill:
+**The rule proposed.** A skill's `SKILL.md` holds what every one of its
+loading occasions needs, and nothing else; whatever only some occasions need
+is a file gated by an occasion. Two bodies of text are two skills when their
+loading occasions share nothing. Overweight is then measurable: the share of
+`SKILL.md` that the median load does not use.
 
-- **A foundation** (`llm-reasoning`, the owner's working name): what closes a
-  claim, what a claim stands on, who may settle what, and the procedures
-  over that: signing, retracting, the review sweep, what each quality pass
-  looks for. No marks and no files.
-- **A teeny `llm-claims`**: the chat form. The Core block and what it takes to
-  read the marks, as a mapping from the foundation.
-- **`llm-claims-kb`**: the file form, mapped from the foundation and no longer
-  from the chat marks.
+It restates, for skills, the package rules of Martin: what is used together
+is packaged together, what changes together is packaged together, and a
+dependency points at what is more stable.
 
-The test for a foundation is fan-in, the owner's `llm-kb` argument: who builds
-on it. Candidates here: `llm-claims`, `llm-claims-kb`, the review sweep,
-`formalize`, `deformalize`, `llm-design-kb`, `llm-discourse-graph`.
+**What would refute it:** a skill whose occasions share nothing and which is
+still better kept whole, or two skills sharing most of their need which are
+still better kept apart.
 
-A second, independent factor: theories, ontologies and who may say a
-stipulated word. It is optional in use, depends on claims one way only, has
-its own law (`ownership` in the design ledger) and tooling, and is the
-largest section of `SKILL.md` outside the Core block (430 words of 1780).
+**Applied:**
+
+- `llm-claims` is overweight. Its occasions share the Core block and how to
+  read a mark, about 600 words; `SKILL.md` is 1780. The repair is gating:
+  Theories (430), Commands (177), Commentary (102) and the long form of the
+  stipulation rule move behind occasions.
+- The teeny core is that same skill, slimmed. A second skill would carry the
+  same loading occasion as the first, which the rule forbids.
+- No foundation skill for the reasoning yet. Every dependent the first
+  reading listed in fact loads a form: there are two forms and they are
+  near-isomorphic. `llm-kb` passes the same test because its dependents are
+  many and load without one another. The reasoning is also the least stable
+  thing here: two unreconciled accounts and five open questions.
+- What the foundation was wanted for, consistency across forms, is bought
+  more cheaply by the owner's own second idea: one object model in the
+  design ledger, and each form's mapping table checked against it. That is
+  cold text; no agent loads it to do work.
+- `review-open-questions` folds in: its occasions need the marks.
+- By the same rule `llm-claims` and `llm-claims-kb` are one skill, since
+  maintaining a ledger directory needs everything reading one does. The
+  owner ruled on the boundary between them on 2026-12-03 and not on whether
+  there should be two; noted, not proposed.
+
+**Unmeasured:** the 600-word figure is the agent's estimate from the section
+sizes. The real figure is in past sessions: which sections each load of the
+skill went on to use.
 
 ## Before any of it
 
