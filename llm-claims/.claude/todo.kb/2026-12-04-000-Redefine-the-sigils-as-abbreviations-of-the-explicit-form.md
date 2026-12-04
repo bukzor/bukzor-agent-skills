@@ -27,9 +27,10 @@ the notation has a formal meaning and extends to any number of parties.
 - The structure: `../../claims.kb/design.claims.kb/structure.kb/`, of which
   `the-structure-is-truth-maintenance-with-typed-closure.md` is the summary.
 - The explicit form, with the owner's proposal quoted:
-  `explicit-form.md` there.
+  `../../claims.kb/design.claims.kb/notation.kb/explicit-form.md`.
 - The abbreviation table:
-  `explicit-form.kb/defaults-and-abbreviations-recover-the-short-form.md` there.
+  `defaults-and-abbreviations-recover-the-short-form.md` in the `explicit-form.kb/`
+  beside it.
 
 ## To consider before any change
 

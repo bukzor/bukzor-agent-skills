@@ -2,12 +2,21 @@
 label: EXPLICIT_FORM
 standing: open
 why:
-  - every-claim-has-one-court.md
-  - a-working-answer-closes-nothing.md
-  - an-act-may-be-delegated-and-appealed.md
-  - a-check-closes-until-its-world-moves.md
-  - how-do-several-parties-share-a-court.md
+  - ../structure.md
   - ../ownership.md
+non-claim-tokens:
+  - DRAFT
+  - CLAIM3
+  - KEYBOARD_PROBLEM
+  - CHECK_BY_REPLAY
+  - SHADERS
+  - MACHINE_CONF
+  - REPLAY_TRACE
+  - PURE_STEP
+  - KERNEL_ORACLE
+  - FORMAL_PROOF
+  - LIVENESS
+  - BASIS_FIT
 ontology:
   - explicit form
   - abbreviation

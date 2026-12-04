@@ -3,7 +3,7 @@ label: SHORTHAND
 standing: open
 why:
   - ../explicit-form.md
-  - ../where-is-the-court-of-a-pending-claim-recorded.md
+  - ../../structure.kb/where-is-the-court-of-a-pending-claim-recorded.md
 ---
 
 # Defaults and abbreviations recover the short form

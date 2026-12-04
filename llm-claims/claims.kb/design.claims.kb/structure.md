@@ -10,17 +10,8 @@ ontology:
   - working answer
 non-claim-tokens:
   - DRAFT
-  - CLAIM3
-  - KEYBOARD_PROBLEM
   - CHECK_BY_REPLAY
-  - SHADERS
   - MACHINE_CONF
-  - REPLAY_TRACE
-  - PURE_STEP
-  - KERNEL_ORACLE
-  - FORMAL_PROOF
-  - LIVENESS
-  - BASIS_FIT
 stale-when: a ledger whose claims cannot each be assigned one court -- a claim in force that no derivation, check or act closed
 ---
 
@@ -49,6 +40,6 @@ Each claim has three independent coordinates:
 | its closing event | the event that closed it; none while it is pending |
 | its working answer | the parties who proceed on an answer while it is pending |
 
-`structure.kb/` holds the laws, the identification they add up to, the
-questions they leave open, and one notation that writes the coordinates
-out in full.
+`structure.kb/` holds the laws, the identification they add up to, and
+the questions they leave open. It holds no notation: a notation cites
+this theory and is filed under `notation`.

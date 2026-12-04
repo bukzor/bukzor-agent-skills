@@ -2,7 +2,7 @@
 
 - [ ] .claude/todo.kb/2026-12-04-000-Redefine-the-sigils-as-abbreviations-of-the-explicit-form.md
       -- pending the owner's consideration: each mark becomes an
-      abbreviation of the explicit form in `design.claims.kb/structure.kb/`
+      abbreviation of the explicit form, `design.claims.kb/notation.kb/explicit-form.md`
 - [ ] .claude/todo.kb/2026-12-03-000-Compound-sigils--an-open-question-with-a-held-answer.md
       — the owner's ruling of 2026-12-03: `+` and `!` sign stipulations
       only, and an open question with a held answer takes `?+` or `?!`.

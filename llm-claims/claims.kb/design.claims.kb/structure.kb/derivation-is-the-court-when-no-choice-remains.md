@@ -3,7 +3,6 @@ label: RESIDUE
 standing: agent
 why:
   - every-claim-has-one-court.md
-  - ../notation.kb/the-sigil-signs-the-judge.md
 ---
 
 # Derivation is the court when no choice remains

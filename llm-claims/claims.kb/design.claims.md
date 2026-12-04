@@ -56,20 +56,20 @@ and nests the same way at any depth.
 ```
 stance ──► purpose ──► good-smells ──► notation ──► ownership
               └─────────────────────────────────────────┘
-              └──► structure
+              └──► structure ─ ─ ─ ─ ─ ─ ─ ─ ─ ─► (notation's explicit-form)
 ```
 
 | Theory | Holds | Stale when |
 |---|---|---|
 | `stance` | what terminates a regress; what a distinction earns | a stopping point that is a truth rather than an act |
 | `purpose` | the invariant, the cost it must beat, the rung it occupies | a competitor that is a better notation rather than none |
-| `structure` | the reasoning a ledger records, free of any notation; one notation that writes it out in full | a claim in force that no derivation, check or act closed |
+| `structure` | the reasoning a ledger records, free of any notation | a claim in force that no derivation, check or act closed |
 | `good-smells` | criteria any claim notation can be judged against | a ledger written and read by tools |
-| `notation` | the decisions this notation actually made | an inference relation cheap enough to check at entry |
+| `notation` | the decisions this notation actually made; its sub-theory `explicit-form` is a proposed notation that writes `structure` out field by field | an inference relation cheap enough to check at entry |
 | `ownership` | who may say a stipulated name; the law's findings and repairs | a shipped scan enforcing a rule no claim states |
 
 `structure` was read off the notation in use on 2026-12-04, so nothing
-cites it yet. It is meant to sit before `notation`: a mark is judged by
+cites it yet but `notation.kb/explicit-form.md`. It is meant to sit before `notation`: a mark is judged by
 what it projects from the structure.
 
 The chain runs one way and the direction is the point: a criterion is
