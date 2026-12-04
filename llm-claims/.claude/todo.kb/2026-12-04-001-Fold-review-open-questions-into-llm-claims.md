@@ -41,6 +41,15 @@ the held-open-question clauses a sub-agent had added to
 - A skill's description is the text that loads from cold and ships with
   the skill, so the occasion to load `llm-claims` for a review goes there
   (the owner's ruling, below).
+- Weight, measured 2026-12-04 at the owner's question whether `llm-claims`
+  is getting overweight. Its description is 54 words and its `SKILL.md`
+  1780, of which the Core block is 205; `review-open-questions` is 66 and
+  1483. Folded, the review's body lands in files that load on an occasion,
+  so the always-loaded cost is the description clauses alone. The fleet's
+  `DOMAINS` and `PARSIMONY` (`docs/dev/claims.kb/design.claims.kb/authorship.kb/`)
+  put a separable part at the grain of the occasion-gated file, and move a
+  skill boundary only for a new domain. The weight that is not gated is
+  `SKILL.md` outside its Core block.
 
 ## Where each part would go
 
