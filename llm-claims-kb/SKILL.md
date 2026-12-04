@@ -1,6 +1,6 @@
 ---
 name: llm-claims-kb
-description: "Claim ledger kept as files. Agent MUST load when maintaining a ledger directory (*.claims.kb/, or bare claims.kb/ in a scope that supplies the subject), when asked to persist a claim ledger to disk, or when asked to draw, graph, or check the integrity of one. The notation itself is Skill(llm-claims)."
+description: "Claim ledger kept as files. Agent MUST load when maintaining a ledger directory (*.claims.kb/, or bare claims.kb/ in a scope that supplies the subject), when asked to persist a claim ledger to disk, or when asked to draw, graph, or check the integrity of one."
 ---
 --- # workaround: anthropics/claude-code#13003
 # [!DRAFT] agent-authored 2026-12-04, 29047d18, vetoable: 50 sessions loaded

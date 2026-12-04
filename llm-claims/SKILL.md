@@ -1,6 +1,11 @@
 ---
 name: llm-claims
-description: "Claim ledger -- the notation, in a chat or in one file. Agent MUST load on `claim *` marker commands, when a conversation's claims churn (reversals, contested points, retractions), or when reading, editing or improving a ledger written in the notation. For a ledger kept as a directory of claim files, also load Skill(llm-claims-kb)."
+description: "Claim ledger -- the notation, in a chat or in one file. Agent MUST load on `claim *` marker commands, when a conversation's claims churn (reversals, contested points, retractions), or when reading, editing or improving a ledger written in the notation."
+---
+--- # workaround: anthropics/claude-code#13003
+triggers:
+    - when: the ledger is, or is about to be, a directory of claim files
+      read: Skill(llm-claims-kb)
 ---
 
 <!-- Core: verbatim-shared with the user's claude.ai preferences.
@@ -210,6 +215,5 @@ Render a ledger as one nested list, one claim per line, in ASCII (`<-`).
 The last three commands each carry a rule in the bank; `ls` it rather
 than guessing.
 
-A ledger kept as files -- one claim per file, standing in frontmatter --
-is `Skill(llm-claims-kb)`. Why the notation is shaped this way, and
+Why the notation is shaped this way, and
 where to argue with it: `design.claims.md`.
