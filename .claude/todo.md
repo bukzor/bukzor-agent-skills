@@ -5,6 +5,9 @@ managed-by: Skill(llm-subtask)
 Repo-level list. Skill-scoped work lives in each skill's own
 `.claude/todo.md`; the breadcrumbs below point at every open list.
 
+- [ ] .claude/todo.kb/2026-12-04-000-Apply-SHARED_NEED-and-OCCASION_SPLIT-across-the-fleet.md
+      -- a first pass by section size: which skills carry text only some
+      of their occasions use; measure real loads first
 - [ ] Skill guidance still mandates per-repo re-declaration of a skill whose
       own `description:` already names the occasion — a pre-triggers leftover.
       llm-kb contradicts itself: SKILL.md says a root CLAUDE.md "needs no
