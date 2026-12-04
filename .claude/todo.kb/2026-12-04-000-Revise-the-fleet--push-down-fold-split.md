@@ -61,6 +61,22 @@ Every candidate below rests on these, and none was tested:
 So the items below are candidates to discuss with the owner, one skill at a
 time, and not a work list.
 
+## Which presumptions to resolve, and when
+
+A presumption is resolved only when a decision turns on it, and in the
+cheapest way that settles it. Sorted that way:
+
+- Pushing text down inside one skill is right whatever the skill boundaries
+  turn out to be, and is undone by moving a file back. It turns on that
+  skill's occasions and on what its loads used, and on nothing else above.
+- A fold or a split turns on all five, and is costly to undo. It waits.
+- Whether the rules are right is tested by using them once and looking for
+  the refuter each names.
+
+So: a pilot on one skill, push-down only, `llm-claims` proposed. Its
+occasions are settled with the owner and its loads measured; the other
+skills' presumptions stay unresolved until their turn.
+
 ## 0. Establish the occasions, then measure
 
 - [ ] For each skill, say what its occasions should be, from what the skill
