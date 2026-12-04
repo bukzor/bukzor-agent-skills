@@ -1,6 +1,7 @@
 ---
 label: UNCHECKED_FACT
-standing: open
+standing: user
+authority: "@bukzor 2026-12-04, session 29047d18"
 why:
   - a-held-answer-takes-a-compound-mark.md
   - the-sigil-signs-the-judge.md
@@ -9,24 +10,24 @@ why:
 
 # Is an Unchecked Fact Bare, or Held?
 
-A fact its writer recalls and has not checked: does it stay bare, or is
-it `?+` until a check lands? Nobody's answer is in force here beyond the
-owner's standing words, so this is a plain `?`, and the manual teaches
-bare as the-sigil-signs-the-judge.md states it: "a checkable fact, or a
-claim that follows from its premises".
+> [!@bukzor] 2026-12-04, 29047d18
+> A fact that we want to check should have a ? on it, of some kind. It drops
+> the ? when it's checked (and if it's thereby confirmed).
 
-- **Bare narrows.** Bare means settled by what is on the page: the claims
-  it cites, or a certified check. A recalled fact is then `?+`. This was
-  part of the reading the owner asked to have applied to the ledger where
-  STIP_OR_OPEN was ruled, and there it moved ten facts about published
-  systems to `?+` and retired a header disclaimer about them. It keeps a
-  bare claim from resting on anyone's memory.
-- **Bare stays.** Bare covers anything checkable in principle, and `?+`
-  is left to judgments. Entry stays cheap: under the narrowing most
-  claims about the world in a chat are debt until someone runs a check,
-  and settle-at-the-cheapest-judge.md bills a mark that names a judge
-  where a check would have closed the claim free.
+> [!DRAFT] 2026-12-04, 29047d18, derived from the quote above; vetoable
 
-The owner's ruling between the two closes this. Choosing the first amends
-the-sigil-signs-the-judge.md, which is the owner's, and that is why no
-agent can settle it.
+A fact with a check owed is open: `?` where nobody works from an answer,
+`?+` or `?!` where someone does. The check, if it confirms the fact,
+takes the mark off, and the claim goes bare with the check named.
+
+The ruling turns on "that we want to check". A fact nobody wants checked
+owes no check and stays bare, so entry stays cheap for what is common
+ground. What the mark buys is that a bare fact never hides a check
+someone is waiting on.
+
+This reads the-sigil-signs-the-judge.md's "a checkable fact" as "a fact
+with no check owed": checked, or not worth checking. The two readings
+this claim used to weigh were "bare narrows to what is on the page" and
+"bare covers anything checkable in principle"; the ruling takes neither
+whole. It narrows bare by what is wanted, where the first narrowed it by
+what has been done.

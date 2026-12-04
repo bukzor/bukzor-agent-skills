@@ -1,33 +1,27 @@
 ---
 label: DECLINED_ALT
-standing: open
+standing: user
+authority: "@bukzor 2026-12-04, session 29047d18"
 why:
-  - a-held-answer-takes-a-compound-mark.md
   - a-verdict-names-what-the-judge-ruled.md
 ---
 
 # How Is a Declined Alternative Marked?
 
-A ledger describes an alternative its design declined, and gives the
-alternative a line of its own. Held by the agent, so `?+` in the chat
-form: the line is a hypothesis about what the alternative would have
-done, untested, and it is marked `?+`.
+> [!@bukzor] 2026-12-04, 29047d18
+> We ~~markdown-strike~~ such things, no? With some light preference for
+> deleting them, where the historicity is not valuable to future readers.
 
-The one instance so far is BASIS_THIN_BRIDGED, in the ledger where
-STIP_OR_OPEN was ruled. It was hard to place, because nothing is likely
-to close it: the design went another way, so nobody will build the
-alternative to find out. A held answer whose closing event never comes is
-debt that never clears.
+> [!DRAFT] 2026-12-04, 29047d18, derived from the quote above; vetoable
 
-Two other readings, each with a cost:
+An alternative the design declined, where it has a line of its own, is
+struck, with the word `rejected`
+(a-verdict-names-what-the-judge-ruled.md). Where its history is of no
+value to a later reader it is deleted, and that is lightly preferred.
 
-- **Struck, with the word `rejected`** (a-verdict-names-what-the-judge-ruled.md):
-  the proposal was never accepted. The strike is true of the proposal,
-  and it says nothing about whether the description of it is accurate.
-- **No claim at all.** The description lives in the body of the claim
-  that declined it, which is where this ledger keeps its own declined
-  alternatives. The alternative then has no label for other claims to
-  cite.
+The claim that declined it still names it, in its own text, which is
+where a reader looks for what was weighed.
 
-The owner's ruling closes this, or a second instance in another ledger
-that shows which of the three a reader needs.
+An earlier draft held such a line as `?+`, a hypothesis about what the
+alternative would have done. That left a question open that nothing
+would ever close.

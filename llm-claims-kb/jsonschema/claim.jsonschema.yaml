@@ -46,7 +46,7 @@ $defs:
       standing:
         description: >-
           The sigil, spelled out -- it signs the judge: bare (no judge
-          needed -- a checkable fact, or follows from its premises) |
+          needed -- a fact with no check owed, or follows from its premises) |
           open (?, no one's yet) | agent (+, the agent's call, veto
           invited) | user (!, the user's call)
         type: string

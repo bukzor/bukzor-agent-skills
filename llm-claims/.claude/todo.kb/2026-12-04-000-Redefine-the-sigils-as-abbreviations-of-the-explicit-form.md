@@ -40,9 +40,11 @@ the notation has a formal meaning and extends to any number of parties.
       Check that against `HELD` and `STIP_OR_OPEN` in `notation.kb/`
 - [ ] A pending claim must name its court (`X?{check}`, `X?{bukzor}`). Every
       existing `?` lacks one; decide how they migrate
-- [ ] A line with no marker and no arrows becomes a finding. This is the
-      open claim `is-an-unchecked-fact-bare-or-held.md` in `notation.kb/`,
-      and it conflicts with `SIGNATURE`, the owner's, as written
+- [ ] A line with no marker and no arrows becomes a finding. The owner
+      ruled 2026-12-04 that a fact we want checked carries a `?`
+      (`is-an-unchecked-fact-bare-or-held.md` in `notation.kb/`); a fact
+      nobody wants checked stays bare, so this finding is too strong as
+      written
 - [ ] The five open claims in `structure.kb/`, of which
       `how-do-several-parties-share-a-court.md` bears most on the syntax
 - [ ] The file form: `standing:` and `holder:` in `llm-claims-kb` would

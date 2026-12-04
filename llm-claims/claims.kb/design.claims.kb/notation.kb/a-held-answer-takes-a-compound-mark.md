@@ -95,12 +95,12 @@ glyph says whose answer is in use.
 ## Cost
 
 An agent signing a claim now asks one more question: is this true because
-I chose it, or because the world is so? The answer is sometimes unclear,
-and three cases are filed as open:
+I chose it, or because the world is so? The answer is sometimes unclear.
+Three such cases were filed, and the owner answered each on 2026-12-04:
 
-- is-an-unchecked-fact-bare-or-held.md
-- which-glyph-leads-a-compound-mark.md
-- how-is-a-declined-alternative-marked.md
+- is-an-unchecked-fact-bare-or-held.md (ruled)
+- how-is-a-declined-alternative-marked.md (ruled)
+- which-glyph-leads-a-compound-mark.md (the owner's held answer)
 
 The Core block in `SKILL.md` is mirrored in the owner's claude.ai
 preferences, and the mirror is stale until it is pasted again.

@@ -13,8 +13,8 @@ description: "Claim ledger -- the notation, in a chat or in one file. Agent MUST
 When claims churn, label them. A label names the locus; a trailing
 sigil signs the judge -- `!` the user's stipulation, `+` the agent's
 (veto invited), `?` an open question, `?+` or `?!` one whose holder
-works from an answer -- and bare means no judge is needed: a checkable
-fact, or it follows from its premises. `<-` names what a claim rests on:
+works from an answer -- and bare means no judge is needed: a fact
+with no check owed, or it follows from its premises. `<-` names what a claim rests on:
 
 * PARSER: the crash is in the parser, reproduced on a minimal input
 * MULTIBYTE?+: it fires only on multibyte input (three samples; an ASCII crash would refute it)
@@ -76,7 +76,9 @@ state. A claim that evidence would settle -- a hypothesis, an estimate, an
 assessment -- is an open question however sure its holder is. It takes a
 compound mark, `?+` when the agent works from the answer and `?!` when the
 user does, and its text names what would close it. `?` alone is a question
-nobody holds an answer to.
+nobody holds an answer to. A fact we want checked is such a claim: it
+carries a `?` of some kind until the check confirms it, and then goes
+bare with the check named.
 
 * RETRY+: retry three times, then surface the error
 * RACE?+: the flake is a DNS race; a packet capture during one would close it

@@ -114,8 +114,9 @@ success criterion remain, below.
 
 ## Open Questions
 
-Filed as open claims in `claims.kb/design.claims.kb/notation.kb/`, for the
-owner: `is-an-unchecked-fact-bare-or-held.md`,
+Ruled 2026-12-04, in `claims.kb/design.claims.kb/notation.kb/`: a fact we
+want checked carries a `?`; a declined alternative is struck or deleted;
+the `?` leads, held by the owner without a principle. The claims: `is-an-unchecked-fact-bare-or-held.md`,
 `which-glyph-leads-a-compound-mark.md`,
 `how-is-a-declined-alternative-marked.md`. As first written:
 
@@ -132,9 +133,8 @@ owner: `is-an-unchecked-fact-bare-or-held.md`,
 ## Success Criteria
 
 - [ ] The field ledger's header needs no definition of its own, because the
-      skill supplies it. Not yet: the header also narrows bare, which
-      the skill does not do until the owner rules on
-      `is-an-unchecked-fact-bare-or-held.md`
+      skill supplies it. The skill now supplies it (ruled 2026-12-04);
+      dropping the header's definition is the tea coordinator's edit
 - [x] `llm-claims-kb-flatten` and `llm-claims-kb-grounding` round-trip a
       ledger that carries held open claims of both holders
 - [x] The notation's own design ledger passes its sweep with the new claims

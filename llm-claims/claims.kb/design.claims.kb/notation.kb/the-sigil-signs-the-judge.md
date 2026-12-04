@@ -33,6 +33,7 @@ Read with the later ruling a-signed-claim-is-a-stipulation-or-it-is-open.md:
 what `+` and `!` sign is a stipulation, and a question that someone works
 from an answer to is `?+` or `?!`. The four glyphs still exhaust the
 judges, and the compound adds no fifth
-(a-held-answer-takes-a-compound-mark.md). Whether "a checkable fact"
-still goes bare before it is checked is open:
-is-an-unchecked-fact-bare-or-held.md.
+(a-held-answer-takes-a-compound-mark.md). "A checkable fact" is read,
+by the owner's ruling of 2026-12-04, as a fact with no check owed: one we
+want checked carries a `?` until the check confirms it
+(is-an-unchecked-fact-bare-or-held.md).
