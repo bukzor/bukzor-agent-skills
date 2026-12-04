@@ -45,7 +45,9 @@ On the explicit form:
 > of the same day that accepted both of the owner's pictures; the owner asked
 > for a check against agreement, and it did not survive.
 
-**The rule proposed.** A skill's `SKILL.md` holds what every one of its
+**The rule**, now filed in the fleet ledger as `SHARED_NEED` (the agent's) with
+the owner's corollary `OCCASION_SPLIT`, both in
+`docs/dev/claims.kb/design.claims.kb/authorship.kb/`. A skill's `SKILL.md` holds what every one of its
 loading occasions needs, and nothing else; whatever only some occasions need
 is a file gated by an occasion. Two bodies of text are two skills when their
 loading occasions share nothing. Overweight is then measurable: the share of

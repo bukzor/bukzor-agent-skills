@@ -8,6 +8,8 @@ why:
   - ../../../../llm-claims/claims.kb/design.claims.kb/purpose.md
   - authorship.md
   - extension.md
+non-claim-tokens:
+  - DRAFT
 ontology:
   - principle
   - heuristic

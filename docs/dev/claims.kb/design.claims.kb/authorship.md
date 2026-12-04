@@ -17,6 +17,7 @@ ontology:
   - token
   - quality pass
 non-claim-tokens:
+  - DRAFT
   - MUST
   - NOT
   - SKILL
