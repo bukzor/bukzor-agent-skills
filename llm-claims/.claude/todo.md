@@ -1,5 +1,8 @@
 # TODO
 
+- [ ] .claude/todo.kb/2026-12-04-002-Factor-a-reasoning-foundation-out-from-under-llm-claims.md
+      -- pictured by the owner, not ruled: a foundation skill for the
+      reasoning, a teeny `llm-claims` for the chat form
 - [ ] .claude/todo.kb/2026-12-04-001-Fold-review-open-questions-into-llm-claims.md
       -- the owner's strawman: the review becomes an occasion and a
       procedure of this skill; not ruled

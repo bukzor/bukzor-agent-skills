@@ -34,6 +34,11 @@ the notation has a formal meaning and extends to any number of parties.
 
 ## To consider before any change
 
+- [ ] The owner, 2026-12-04: the explicit form is a design tool, to stay
+      under the design ledger and to be pivoted into a model of in-memory
+      objects or messages. So it is not a candidate notation, and this todo's
+      end state changes: each form is defined as a mapping from that model
+      (`2026-12-04-002-Factor-a-reasoning-foundation-out-from-under-llm-claims.md`)
 - [ ] First: reconcile `structure` with the fleet's own theory of standing,
       `../../../docs/dev/claims.kb/strata.claims.kb/standing.kb/`, which the
       session that wrote `structure` did not survey. That theory is older,
