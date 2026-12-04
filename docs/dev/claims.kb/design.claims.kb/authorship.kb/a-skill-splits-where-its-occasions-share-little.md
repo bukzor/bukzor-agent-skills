@@ -10,7 +10,7 @@ why:
 
 # A Skill Splits Where Its Occasions Share Little
 
-> [!@bukzor] 2026-12-04, 29047d18, on reading SHARED_NEED
+> [!@bukzor] 2026-12-04, 29047d18, on reading SHARED_NEED, which the owner then ratified
 > This gives me the other ruling i wanted, implicitly:
 >
 > when a skill has distinct subsets of loading occasions that have no (or

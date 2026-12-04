@@ -1,6 +1,7 @@
 ---
 label: SHARED_NEED
-standing: agent
+standing: user
+authority: "@bukzor 2026-12-04, session 29047d18"
 why:
   - the-invoker-pays-for-every-token.md
   - price-text-by-load-frequency.md
@@ -9,7 +10,11 @@ why:
 
 # A Skill Body Holds What All Its Occasions Share
 
-> [!DRAFT] 2026-12-04, session 29047d18 (`llm-claims-structure`); vetoable
+> [!@bukzor] 2026-12-04, 29047d18, on the claim as written below
+> SHARED_NEED -- ratified
+
+> [!DRAFT] 2026-12-04, session 29047d18 (`llm-claims-structure`): the
+> wording is the agent's, ratified as it stands
 
 A skill's `SKILL.md` holds what every one of its loading occasions needs,
 and nothing else. What only some occasions need is a file gated by an
