@@ -47,8 +47,17 @@ needs.
 > holds, its one occasion needs"
 > non sequitur; fixed: whatever its body holds, its one occasion *should* need
 
-So a skill with one occasion is checked too. It has nowhere to push text
-down to: what its occasion does not use is cut.
+> [!@bukzor] 2026-12-04, 29047d18, correcting the agent's "it has nowhere to
+> push that text down to, the repair is to cut it"
+> this is mistaken. there are "sub-occasions" and the repair may be to create
+> a must-read.kb
+
+So a skill with one loading occasion is checked too. Its work has
+occasions of its own, which arise after it loads, and text that only one of
+them needs goes into a `skill.kb/must-read.kb/` entry named for it.
+`formalize` already does this, with
+`when/independent-verification-is-wanted.md`. Text that no occasion needs
+is cut.
 
 Several occasions, a large body, few gated files:
 
@@ -68,7 +77,7 @@ Several occasions, a large body, few gated files:
       this session: `subtask list` used the command list and the example,
       about 280 words
 
-One occasion each, so read for text the occasion does not use:
+One loading occasion each, so read for the occasions inside the work:
 
 - [ ] `subagent-handoffs` (1358), `formalize` (963), and the rest of the
       single-occasion skills
