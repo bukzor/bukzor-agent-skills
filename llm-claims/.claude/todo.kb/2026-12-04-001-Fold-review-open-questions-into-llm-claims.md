@@ -38,11 +38,9 @@ the held-open-question clauses a sub-agent had added to
 - `llm-claims` already has the occasion:
   `skill.kb/must-read.kb/before/presenting-claims-to-the-user.md`. Two homes
   for one occasion.
-- The description is the only text that loads from cold. An occasion in
-  `llm-claims` fires only once `llm-claims` is loaded, so the trigger words
-  in `review-open-questions`' description need a home that is always read:
-  `llm-claims`' description, or a shell skill that keeps the slash command
-  and holds nothing else.
+- A skill's description is the text that loads from cold and ships with
+  the skill, so the occasion to load `llm-claims` for a review goes there
+  (the owner's ruling, below).
 
 ## Where each part would go
 
@@ -58,17 +56,18 @@ the held-open-question clauses a sub-agent had added to
       `llm-claims-kb`, since it is about a ledger in files
 - [ ] First step of the sweep: put the unruled items in ledger form, one
       line each, so that every item has a label and a mark before it is sorted
-- [ ] Decide the trigger's home, per the last point above. The owner's
-      suggestion, 2026-12-04: a `must-read.kb/` entry ("i feel like
-      /llm-must-read-kb fits that use case well?"). The agent agrees: a bank
-      the host `CLAUDE.md` wires is listed on the first tool call, its
-      filename costs a tenth of a description, and the owner's bank already
-      holds the neighbouring juncture,
-      `~/.claude/must-read.kb/before/asking-several-questions-or-a-multipart-review.md`.
-      The entry's body would say: load `Skill(llm-claims)` and run its
-      sweep. Two costs: the bank is the operator's, so the fleet cannot ship
-      the entry and each host adopts it; and the `/review-open-questions`
-      command goes unless a command file keeps it
+- [ ] The trigger's home is `llm-claims`' description.
+
+      > [!@bukzor] 2026-12-04, 29047d18
+      > if the occasion *to load a skill* is somethign that should "ship with"
+      > a bukzor-agent-skills skill, it belongs in the skill description
+
+      So the clauses of `review-open-questions`' description that still
+      apply move into `llm-claims`' description, and the occasion that
+      reaches the sweep once the skill is loaded is an entry in its
+      `skill.kb/must-read.kb/`. No shell skill, and no entry in an
+      operator's own bank. The `/review-open-questions` command goes with
+      the skill
 - [ ] Retire or re-charter `COURTS`
 
 ## Depends on
