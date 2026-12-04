@@ -29,12 +29,50 @@ three is `EFFICIENCY`, `../../docs/dev/claims.kb/design.claims.kb/principles.kb/
 > [!DRAFT] agent-authored 2026-12-04, vetoable: everything below. A first
 > pass from section sizes and descriptions; one load is measured.
 
-## 0. Measure before cutting
+## What this pass presumed
 
-- [ ] For each load of a skill in past sessions, find which occasion fired
-      and which sections the session went on to use
-      (`Skill(claude-code-archeology)`). Every figure below but one is an
-      estimate
+> [!@bukzor] 2026-12-04, 29047d18
+> more, the occasions for a skill may be wrongly defined or over-defined
+>
+> I think where you're not being careful is which things you're presuming to
+> be correct.
+> Essentially everything is fallible. So finding certainty will require
+> discussion.
+> multiple agreemments between skills, claims count as evidence but not proof.
+
+Every candidate below rests on these, and none was tested:
+
+- **Each description lists the skill's occasions correctly.** It was read as
+  given. A description can name an occasion the skill should not load at,
+  miss one it should, or draw one too wide. One was widened by this very
+  session on 2026-12-03 (`llm-claims`: "reading, editing or improving a
+  ledger"), on one agent's judgment.
+- **A section's size is what an occasion needs of it.** Word counts stand in
+  for need. Which sections a load uses was observed once.
+- **The skills that exist are the right units to start from.** Each fold and
+  split is argued from today's boundaries.
+- **Agreement among claims is support.** The fold of `review-open-questions`
+  leans on `COURTS` and `DOMAINS`, both agent-signed, and on its own
+  resemblance to `llm-claims`. Texts written by agents who read each other
+  agree cheaply.
+- **The three rules are right.** `SHARED_NEED` is a day old and has been
+  applied to nothing.
+
+So the items below are candidates to discuss with the owner, one skill at a
+time, and not a work list.
+
+## 0. Establish the occasions, then measure
+
+- [ ] For each skill, say what its occasions should be, from what the skill
+      is for and from the loads that happened, and settle that with the
+      owner. The description is then corrected to match, before anything is
+      counted against it
+
+- [ ] For each load of a skill in past sessions, find what the session was
+      doing when it loaded and which sections it went on to use
+      (`Skill(claude-code-archeology)`). A load nobody needed and a need
+      that loaded nothing are both findings. Every figure below but one is
+      an estimate
 
 ## 0b. Audit the occasions themselves
 
