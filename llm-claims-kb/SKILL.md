@@ -89,6 +89,14 @@ collection's own schema where one exists, because in a ledger the
 roll-up is a claim. Each `CLAUDE.md` keeps only what a claim cannot:
 where a new file goes.
 
+> [!@bukzor] 2026-12-04, 29047d18, sensatim: the `CLAUDE.md` at a
+> ledger's root carries triggers: reading a claim loads
+> `Skill(llm-claims)`, and writing one loads this skill as well.
+
+A session handed a path into a ledger meets no skill description, and
+39 past sessions wrote claim files with neither skill loaded. Copy the
+fence from `../docs/dev/claims.kb/CLAUDE.md`.
+
 The ledger's name follows its scope: `<name>.claims.kb/` where a
 subject token is needed, bare `claims.md` + `claims.kb/` inside a scope
 that already supplies the subject -- a source's `sources.kb/X.kb/`,
