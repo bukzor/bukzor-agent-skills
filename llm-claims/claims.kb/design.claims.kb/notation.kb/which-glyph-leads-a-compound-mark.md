@@ -1,7 +1,7 @@
 ---
 label: GLYPH_ORDER
-standing: open
-holder: user
+standing: user
+authority: "@bukzor 2026-12-04, session 29047d18, two messages"
 why:
   - a-held-answer-takes-a-compound-mark.md
   - a-signed-claim-is-a-stipulation-or-it-is-open.md
@@ -14,14 +14,15 @@ why:
 > I think the leading ? reads better? I don't have a principled way to decide
 > this.
 
+> [!@bukzor] 2026-12-04, 29047d18, on being given the two reasons below
+> and asked whether they satisfy
+> so
+
 > [!DRAFT] 2026-12-04, 29047d18; vetoable
 
-The `?` leads: `XY?+`, `XY?!`. The owner works from this answer and gave
-it as a preference with no principle behind it, so it is held by the
-owner and still open. The manual and every ledger that uses the marks
-already write it this way.
-
-Two reasons the agent offers for it:
+The `?` leads: `XY?+`, `XY?!`. The owner first gave it as a
+preference with no principle behind it, then accepted these two
+reasons:
 
 - `?+` reads "open, the agent's", and the open half comes first because
   it is the half every policy acts on.
@@ -31,5 +32,3 @@ Two reasons the agent offers for it:
 
 `+?` and `!?` would read "signed, and in question", which may suit a
 stipulation its signer has come to doubt. No ledger has needed that.
-
-What would close this: the owner's ruling, on these reasons or others.

@@ -100,7 +100,7 @@ Three such cases were filed, and the owner answered each on 2026-12-04:
 
 - is-an-unchecked-fact-bare-or-held.md (ruled)
 - how-is-a-declined-alternative-marked.md (ruled)
-- which-glyph-leads-a-compound-mark.md (the owner's held answer)
+- which-glyph-leads-a-compound-mark.md (ruled)
 
 The Core block in `SKILL.md` is mirrored in the owner's claude.ai
 preferences, and the mirror is stale until it is pasted again.

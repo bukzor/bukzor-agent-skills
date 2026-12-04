@@ -116,7 +116,7 @@ success criterion remain, below.
 
 Ruled 2026-12-04, in `claims.kb/design.claims.kb/notation.kb/`: a fact we
 want checked carries a `?`; a declined alternative is struck or deleted;
-the `?` leads, held by the owner without a principle. The claims: `is-an-unchecked-fact-bare-or-held.md`,
+the `?` leads. The claims: `is-an-unchecked-fact-bare-or-held.md`,
 `which-glyph-leads-a-compound-mark.md`,
 `how-is-a-declined-alternative-marked.md`. As first written:
 
