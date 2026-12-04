@@ -77,6 +77,48 @@ So: a pilot on one skill, push-down only, `llm-claims` proposed. Its
 occasions are settled with the owner and its loads measured; the other
 skills' presumptions stay unresolved until their turn.
 
+## Pilot: `llm-claims`, measured 2026-12-04
+
+Every transcript under `~/.claude/projects`, sub-agents included. The
+scripts are scratch, `trash/pilot/{loads,use,occ,noload}.py`. A marker counts
+a session that *wrote* that notation after the load; what a session only
+read is not measured, so each share is a floor.
+
+Who loaded it, of 127 top-level sessions that used the notation:
+
+| session | n | wrote claim files | wrote a ledger in chat |
+|---|---|---|---|
+| loaded `llm-claims` | 28 | 20 | 15 |
+| loaded `llm-claims-kb` alone | 50 | 38 | 7 |
+| loaded neither, wrote claim files | 39 | 39 | 5 |
+| loaded neither, chat ledger only | 10 | 0 | 10 |
+
+So the skill loaded in 28 of 127. Whether the other 99 did worse for it is
+unchecked. All of them predate the description's 2026-12-04 widening.
+
+What the 31 loads (28 sessions, 3 sub-agents) went on to write:
+
+| section | words | loads that wrote it |
+|---|---|---|
+| Claim Ledger (core) | 306 | 20 |
+| Sigils | 398 | 20; the compound marks 1, being two days old |
+| Arrows | 64 | 22 |
+| Statuses and retraction | 197 | `certified` 15, strike 13, `(todo)` 3 |
+| Theories | 429 | 21, of which 15 in chat |
+| Commentary | 101 | 13 |
+| Commands | 176 | 8, each on a user's `claim *` command |
+
+16 of the 31 also loaded `llm-claims-kb`; 19 touched claim files. 15 read at
+least one bank entry; the four most read are `before/writing-a-claim`,
+`signing-a-claim`, `writing-an-arrow` (12 each) and
+`presenting-claims-to-the-user` (10). 13 of the 31 predate the bank's first
+recorded read, 2026-08-24.
+
+Occasions, as the agent classed each load from the prompt before it
+(a rough reading, one label per load): a ledger kept as files, 14; a ledger
+in chat, at the user's word, 6; a formalizing pass, 5; the skill's own
+upkeep, 4; the agent's own initiative on churn, 2.
+
 ## 0. Establish the occasions, then measure
 
 - [ ] For each skill, say what its occasions should be, from what the skill
