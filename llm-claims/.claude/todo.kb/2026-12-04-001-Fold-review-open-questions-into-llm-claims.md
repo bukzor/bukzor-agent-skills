@@ -58,7 +58,17 @@ the held-open-question clauses a sub-agent had added to
       `llm-claims-kb`, since it is about a ledger in files
 - [ ] First step of the sweep: put the unruled items in ledger form, one
       line each, so that every item has a label and a mark before it is sorted
-- [ ] Decide the trigger's home, per the last point above
+- [ ] Decide the trigger's home, per the last point above. The owner's
+      suggestion, 2026-12-04: a `must-read.kb/` entry ("i feel like
+      /llm-must-read-kb fits that use case well?"). The agent agrees: a bank
+      the host `CLAUDE.md` wires is listed on the first tool call, its
+      filename costs a tenth of a description, and the owner's bank already
+      holds the neighbouring juncture,
+      `~/.claude/must-read.kb/before/asking-several-questions-or-a-multipart-review.md`.
+      The entry's body would say: load `Skill(llm-claims)` and run its
+      sweep. Two costs: the bank is the operator's, so the fleet cannot ship
+      the entry and each host adopts it; and the `/review-open-questions`
+      command goes unless a command file keeps it
 - [ ] Retire or re-charter `COURTS`
 
 ## Depends on
