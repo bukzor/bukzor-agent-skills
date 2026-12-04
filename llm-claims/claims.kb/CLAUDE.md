@@ -1,11 +1,9 @@
 --- # workaround: anthropics/claude-code#13003
 triggers:
-    - when: reading a claim
+    - when: reading or writing a claim
       read: Skill(llm-claims)
     - when: writing, amending or judging a claim
-      read:
-          - Skill(llm-claims)
-          - Skill(llm-claims-kb)
+      read: Skill(llm-claims-kb)
 ---
 
 # claims.kb
