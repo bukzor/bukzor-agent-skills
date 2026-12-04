@@ -1,5 +1,8 @@
 # TODO
 
+- [ ] .claude/todo.kb/2026-12-04-001-Fold-review-open-questions-into-llm-claims.md
+      -- the owner's strawman: the review becomes an occasion and a
+      procedure of this skill; not ruled
 - [ ] .claude/todo.kb/2026-12-04-000-Redefine-the-sigils-as-abbreviations-of-the-explicit-form.md
       -- pending the owner's consideration: each mark becomes an
       abbreviation of the explicit form, `design.claims.kb/notation.kb/explicit-form.md`
