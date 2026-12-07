@@ -189,11 +189,11 @@ finds every note in a render.
 
 ## Commands
 
-`claim list`, `add`, `accept`, `contest`, `retract`, `certify` and `flush`
-are marker commands (`Skill(llm-subtask)`); what each obliges is
-`skill.kb/must-read.kb/when/the-user-gives-a-claim-command.md`. Also act
-on your own initiative -- the core's "when claims churn" is the trigger,
-not a user request.
+A pseudo-command of the form `claim ...` is a marker command
+(`Skill(llm-subtask)`); the commands and what each obliges are
+`skill.kb/must-read.kb/when/the-user-gives-a-claim-command.md`. Without
+one, act on your own initiative -- the core's "when claims churn" is the
+trigger, not a user request.
 
 Render a ledger as one nested list, one claim per line, in ASCII (`<-`).
 

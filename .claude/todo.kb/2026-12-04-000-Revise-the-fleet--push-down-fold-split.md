@@ -122,9 +122,10 @@ upkeep, 4; the agent's own initiative on churn, 2.
 Pushed down 2026-12-06, at the owner's go-ahead; `SKILL.md` 1774 words to
 1597:
 
-- [x] Commands: the seven names stay in the body, since a name is how the
-      occasion is recognized; what each obliges is
-      `when/the-user-gives-a-claim-command.md`
+- [x] Commands: names and definitions both go to
+      `when/the-user-gives-a-claim-command.md`. The owner, 2026-12-06,
+      sensatim: names without definitions are the worst of both, and the
+      occasion is recognized by form, a pseudo-command `claim ...`
 - [x] `(todo)`: the body keeps the example and one line; placing and
       dropping it is `before/marking-a-claim-decided-but-unbuilt.md`
 - [ ] Theories' last third and Sigils' second-rendering paragraph: these
