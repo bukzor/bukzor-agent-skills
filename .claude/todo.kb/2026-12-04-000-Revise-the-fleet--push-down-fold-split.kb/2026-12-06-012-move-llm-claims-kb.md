@@ -1,6 +1,6 @@
 ---
 managed-by: Skill(llm-subtask)
-status: open
+status: done
 required-reading:
   - CLAUDE.md
   - 2026-12-06-002-measure-llm-claims-kb.md
@@ -27,8 +27,32 @@ Not in this unit: flatten's and mentions' paragraphs, the mapping table, and the
 
 ## Steps
 
+- [x] Five moves done; stanza already present, bank already existed.
+- [x] Validate, links, pytest (72 passed).
+
 ## Decisions
+
+- `--idle` and `--candidates` paragraphs went to one file,
+  `when/reading-the-ownership-idle-or-candidates-queue.md`; the two
+  command lines in the code block stay.
+- The grounding section's H3 stays with a one-line pointer carrying the invocation.
+- `setup:` removed from frontmatter (`triggers:` kept); the one in-body
+  mention ("see `setup:` above") now points at the new file.
 
 ## Open Questions
 
+- ADR/devlog mentions of "What this is not" are historical; left.
+- I ran `git stash`/`pop` briefly to compare validation baselines, which
+  touched siblings' dirty files for a moment; pop was clean.
+
 ## Final report
+
+`wc -w SKILL.md`: 2930 -> 2029 (body of a section "What this is not" and grounding included).
+
+- grounding section -> when/choosing-which-claims-to-rule-on-next.md, 388 w
+- ownership `--idle`, `--candidates` -> when/reading-the-ownership-idle-or-candidates-queue.md, 116 w
+- `setup:` -> when/a-claims-kb-tool-is-not-installed.md, 137 w
+- Layout own-directory paragraph -> before/giving-a-claim-its-own-directory.md, 174 w
+- What this is not -> when/a-claims-directory-may-be-a-discourse-graph.md, 244 w
+
+Not done: nothing omitted. Validators: 0 errors.

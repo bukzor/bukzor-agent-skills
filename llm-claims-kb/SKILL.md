@@ -8,26 +8,6 @@ description: "Claim ledger kept as files. Agent MUST load when maintaining a led
 # bring it in.
 triggers:
     - read: Skill(llm-claims)
-setup: |
-    `uv add llm-claims-kb` from within this workspace also puts
-    `llm-claims-kb-ownership`/`-dot`/`-flatten`/`-mentions`/`-grounding` on `$PATH`
-    as installed console scripts (see Tools provided below) -- and code
-    that imports `llm_claims_kb` directly gets the package too.
-    `llm-claims-kb` is a workspace member, so `uv add` detects the
-    sibling and wires `tool.uv.sources` to it -- no PyPI lookup, no
-    manual `[tool.uv.sources]` edit.
-
-    From a separate repo (not a workspace member), add it explicitly as
-    an editable path dependency:
-
-    ```sh
-    uv add --editable ../relative/path/to/bukzor-agent-skills/llm-claims-kb
-    ```
-
-    Editable matters: without it, `uv sync` snapshot-builds llm-claims-kb
-    once and later edits to its source don't reach the consumer until
-    the next sync. `[tool.uv.sources] llm-claims-kb = { path = "...",
-    editable = true }` is the resulting/equivalent manual form.
 ---
 
 > **IMPERATIVE:**
@@ -105,20 +85,7 @@ tokens -- `claims.kb/design.md` + `design.kb/`, never
 `claims.kb/design.claims.kb/` -- because the container already supplied
 the word "claims" and a name repeats no token its container supplies.
 
-A claim may take a directory of its own: `<slug>/LABEL.md`, the slug
-kebab-case for the locus (llm-kb's self-describing name), the stem the
-label exactly, so one path shows both handles and a `why:` line reads as
-a citation without opening the file. A theory the same way,
-`<slug>/LABEL.md` beside `<slug>/LABEL.kb/` and `<slug>/LABEL.jsonschema.yaml`,
-its slug the ontology's locus rather than its label lowercased. A plain
-directory inside a collection is a prefix on the names of what it holds,
-never a boundary: the claim is named `<slug>/LABEL`, is confined to the
-collection above, and is governed by that collection's schema. The
-ledger's own root stays `claims.md` beside `claims.kb/` (or the
-`<name>.claims` pair): that name is llm-kb's type marker, saying a
-ledger starts here, and the rule governs what is inside. Both forms may
-share a ledger; a rename from one to the other is a rename like any
-other (below). Worked instance: `ideation.epistemics/kb-dynamics/docs/dev/`.
+A claim may take a directory of its own, `<slug>/LABEL.md`: `skill.kb/must-read.kb/before/giving-a-claim-its-own-directory.md`.
 
 `X.kb/` alone, with the `.md` not yet written, is legal and means one
 thing only: an **open theory**. It stipulates no words, so its claims
@@ -164,7 +131,7 @@ every `why:` and prose reference in live files -- historical records
 ## Tools provided
 
 All but `llm-claims-kb-graph` are console scripts installed by the
-`llm-claims-kb` package (`uv add llm-claims-kb` -- see `setup:` above);
+`llm-claims-kb` package (`uv add llm-claims-kb` -- if one is missing, `skill.kb/must-read.kb/when/a-claims-kb-tool-is-not-installed.md`);
 called by bare name below, on `$PATH` once installed. All of them read
 the ledger through `lib/python/llm_claims_kb/ledger.py`.
 
@@ -281,81 +248,12 @@ one of the owner's own siblings, with no import to license it,
 grouped per stipulation and ranked by force. It is a queue, not an
 error list -- every finding has four honest repairs (cull, move,
 admit, uniquify) and the scan picks none of them; the same audit
-chooses. `--idle` is a queue
-too: an import whose words go unsaid may still carry real support,
-and only reading the citing theory tells.
-
-`--candidates` asks the prior question, which is about the ontology
-rather than a departure from it: a word a ledger leans on and says in
-one theory only is worth owning, because its appearance elsewhere
-would signal a concerns violation; a word said across many theories
-is ambient vocabulary and owning it polices noise. Concentration is
-the measure, never rarity in English. `--floor` and `--ceiling` move
-the two thresholds.
+chooses.
 
 ### llm-claims-kb-grounding
 
-Purpose: find the claims whose chain to the owner's word is weakest,
-weighted by how much rests on them -- the order the ledger's own `why:`
-graph implies for review, whenever review comes. A quoted chat is not a ground here; only a
-`standing: user` claim is, or a bare claim with a `verify:` check.
-
-```bash
-llm-claims-kb-grounding <name>.claims.kb          # one JSON record per claim, weakest first
-bin/llm-claims-kb-grounding <name>.claims.kb          # the same, as a table
-bin/llm-claims-kb-grounding --json <name>.claims.kb   # the raw records, via the wrapper
-```
-
-A claim's `effective` standing is the fold over its `why:` graph, read
-the way `Skill(llm-claims)` reads a derivation (SIGNATURE). The fold
-stops at ground -- the owner's word (`user`), or a check (`certified`:
-`bare` with `verify:`) -- and passes through a bare claim that only
-follows from its premises. Anything else it meets is a judge short of
-ground: `agent`, `open` (held or not: a held
-answer grounds nothing), `struck` (a
-`verdict:`), `hidden` (bare, unchecked, resting on nothing), or
-`dangling` (a `why:` naming no file). A claim is as weak as the weakest
-judge it meets, however many owner rulings it also cites; a shortest
-path to a user claim is not the measure. A citation into another
-ledger is followed and the claim read there, so an import is graded by
-what it rests on, not by where it lives.
-
-Each record carries `id`, `label`, `standing`, `holder`, theory, `effective`,
-`is_judge` (the claim itself is the judge its dependents rest on),
-`weakest` (labels of the nearest judges beneath it; a ruling on each
-is what would ground it), `rests_on_it` (transitive dependents in this
-ledger), the `user_grounds` it reaches, and how many priors are
-`foreign` (a file outside this ledger) or `dangling`. Order is judges
-first, then claims weak through an ancestor, then the grounded, each
-group most-depended-on first -- so the head of the output is where a
-ruling, whenever one comes, carries the most, and its `rests_on_it`
-is how much.
-
-A ledger that signs its derivations `+` reads as fiat all the way up:
-every claim is its own judge, and no ruling grounds another. That is
-the notation's reading, not the tool's -- a derivation goes bare.
+Which claims rest on the weakest ground, most-depended-on first, for choosing what to rule on next: `llm-claims-kb-grounding <name>.claims.kb`. Method: `skill.kb/must-read.kb/when/choosing-which-claims-to-rule-on-next.md`.
 
 ## What this is not
 
-`Skill(llm-discourse-graph)` also keeps claims in files: a bare
-`claims.kb/` beside `questions.kb/`, `sources.kb/`, and two more --
-five node types tracking belief across a project. This skill is one
-node type deep and standing-first: `label:` and `standing:` in every
-file, `why:` arrows, a claim file naming every collection. Meeting a
-claims directory, tell them apart by shape, not name: sibling node-type
-collections mean the discourse graph; frontmatter standing and a `.md`
-beside every `.kb/` mean a ledger. A bare name is no evidence either
-way -- a ledger nested in a scope that supplies its subject is bare
-`claims.md` + `claims.kb/` too.
-
-One equivalence carries in both directions: a struck label -- on disk,
-`verdict:` present -- and the discourse graph's `live: false` say the
-same thing, that the claim is no longer in force. Neither says it was
-wrong. The graph needs a second field because its `status:` is
-truth-valued, so without `live:` retiring a claim would mean calling it
-`retracted`; a ledger's `standing:` names the judge rather than the
-truth, so retirement costs only a word -- `retired` where nothing
-replaced the claim, `superseded` where something did. What does not
-translate is the graph's `superseded-by:`, which names the successor in
-a field; a ledger names it in the body, and the successor's label is
-what `grep` finds.
+A bare `claims.kb/` beside `questions.kb/` is `Skill(llm-discourse-graph)`, not a ledger; otherwise: `skill.kb/must-read.kb/when/a-claims-directory-may-be-a-discourse-graph.md`.
