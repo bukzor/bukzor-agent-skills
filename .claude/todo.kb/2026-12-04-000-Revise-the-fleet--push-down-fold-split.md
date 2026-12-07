@@ -189,12 +189,12 @@ Pushed down 2026-12-06, at the owner's go-ahead; `SKILL.md` 1774 words to
   mark it weak; repair the load gap with triggers in the skeletons and by
   naming `/session-end` and sub-agent briefs as routes; delete the text
   nothing reads.
-  - [ ] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-010-move-llm-subtask.md`
-  - [ ] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-011-move-llm-kb.md`
-  - [ ] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-012-move-llm-claims-kb.md`
-  - [ ] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-013-move-llm-design-kb.md`
-  - [ ] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-014-move-claude-code-archeology.md`
-  - [ ] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-015-move-llm-must-read-kb.md`
+  - [x] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-010-move-llm-subtask.md` (df12880; 1234 words to 1074)
+  - [x] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-011-move-llm-kb.md` (4832808; 2234 to 1840)
+  - [x] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-012-move-llm-claims-kb.md` (ca42dc6; 2930 to 2031)
+  - [x] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-013-move-llm-design-kb.md` (50876fc, 403a799; 1158 to 1019)
+  - [x] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-014-move-claude-code-archeology.md` (c2cb4a0; 1560 to 950)
+  - [x] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-015-move-llm-must-read-kb.md` (b78b535; 1765 to 1570)
   - No unit for `review-open-questions`: both its candidates are marked
     weak. None for `subagent-handoffs`: 118 words qualify, and the bank
     stanza they would need costs 70
