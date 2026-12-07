@@ -1,6 +1,6 @@
 ---
 name: claude-code-archeology
-description: "Agent MUST load on /claude-code-archeology, when a question is about what happened in a past Claude Code session (what was tried, decided, or lost), when recovering sessions after a crash or freeze, or before parsing anything under ~/.claude/projects."
+description: "Agent MUST load on /claude-code-archeology, when a question is about what happened in a past Claude Code session (what was tried, decided, or lost), when asked what Claude Code work cost (tokens, dollars), when recovering sessions after a crash or freeze, or before parsing anything under ~/.claude/projects."
 ---
 
 # Claude Code archeology

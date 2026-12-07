@@ -16,5 +16,6 @@ cost-benefit-sweh:
 ---
 
 - [x] Write `references/create-new-trigger.md` (canonical trigger-file creation procedure; blocker for the slash command)
-- [ ] todo.kb/2026-05-15-000-must-read-slash-command.md — blocker cleared
-      (procedure now exists); command itself still unbuilt
+- [ ] todo.kb/2026-05-15-000-must-read-slash-command.md — unblocked; the
+      procedure is `SKILL.md`'s "Trigger File Format" and "Naming" (the
+      reference file was deleted 2026-12-06, unread); command still unbuilt

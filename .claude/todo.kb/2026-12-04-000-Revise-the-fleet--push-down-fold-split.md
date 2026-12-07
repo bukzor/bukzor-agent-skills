@@ -216,20 +216,17 @@ Pushed down 2026-12-06, at the owner's go-ahead; `SKILL.md` 1774 words to
   this week are conditional, which that record allows; `when: reading or
   writing a claim` restores a load it removed on purpose. No trigger is
   given to `llm-kb`, whose body follows that record
-- Met on the way, and nobody's yet:
-  - `claude-code-archeology`'s description does not name a cost question,
-    and its entry for one is reached only after the skill loads
+- Met on the way. Fixed 2026-12-07 on the coordinator's initiative:
+  `claude-code-archeology`'s description names a cost question;
+  `llm-design-kb`'s documented `cp` copies `claims.jsonschema.yaml` too;
+  `llm-must-read-kb`'s two todos name `SKILL.md` instead of the deleted
+  `create-new-trigger.md`. Outside this repo, uncommitted in `~`:
+  `claude-tokens --help` prints its usage, and the delegation entry gained
+  a `[!DRAFT]` bullet, "name the skills the work falls under"
+- Still nobody's:
   - `llm-claims-kb` says the children of a bare `claims.kb/` are named
     `design.kb`; this repo's are `design.claims.kb`. Two test agents
     remarked on it
-  - `llm-design-kb`'s skeleton has `docs/dev/claims.jsonschema.yaml` beside
-    `claims.kb/`, which the documented `cp` does not copy
-  - `llm-must-read-kb/.claude/todo.md` and its
-    `2026-05-15-000-must-read-slash-command.md` still name the deleted
-    `create-new-trigger.md`
-  - `claude-tokens --help` crashes; no date or session filter is documented
-  - Naming skills in a sub-agent's brief: belongs in the owner's
-    delegation entry under `~/.claude/must-read.kb/`, not in this repo
 - Folds and splits (sections 2 and 3): no report supports a split
 
 ## 0. Establish the occasions, then measure

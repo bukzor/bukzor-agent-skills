@@ -7,7 +7,7 @@ several ledgers a project accumulates. Bootstrap it by copying this
 skill's `skeleton/` wholesale:
 
 ```bash
-cp -r <this-skill>/skeleton/docs/dev/claims.kb docs/dev/
+cp -r <this-skill>/skeleton/docs/dev/claims.kb <this-skill>/skeleton/docs/dev/claims.jsonschema.yaml docs/dev/
 ```
 
 That lands `design.md` beside `design.kb/`, the six rung theories with
