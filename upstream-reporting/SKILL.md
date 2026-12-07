@@ -17,26 +17,19 @@ notices the reply.
 The user's identity is on every post. Draft freely; post only on an
 explicit go-ahead for that specific artifact.
 
-> [!DRAFT] agent-authored 2026-12-07 (session `pyright-gap-report`,
-> vetoable): section 0, section 2's repro rules, the title rule, the form-draft
-> format and `issue-form-url`, and the Discussions notes. Each one saves a turn
-> that filing microsoft/pyright#12118 spent.
+> [!DRAFT] agent-authored 2026-12-07, vetoable: section 0, section 2's repro
+> rules, the title rule, `issue-form-url`, and the never-prefill rule.
 
 ## 0. Read the tracker's rules first
 
-Before drafting, read what the project asks of reporters. It decides who may
-send, which fields are the user's to write, and the shape of the draft:
+Before drafting, read what the project asks of reporters: its issue forms,
+its contribution and AI policies, any instructions it keeps for agents. They
+decide who may send, which fields are the user's to write, and the shape of
+the draft.
 
-```bash
-gh api repos/O/R/contents/.github/ISSUE_TEMPLATE --jq '.[].name'  # forms: field ids, required fields
-gh api repos/O/R/contents --jq '.[].name' | grep -iE 'contrib|polic|ai'
-gh api repos/O/R/contents/.github/skills --jq '.[].name'  # their instructions for agents
-```
-
-Some projects refuse agent-filed reports and require the reporter's own words
-in named fields. Ask the user for those words early, while you research,
-not at the end. They can only write them once they understand the bug, so
-give them a small file shaped like their own situation to read and run.
+If the user must write some of it in their own words, ask early, not at the
+end. They can only write it once they understand the bug, so give them a
+small file shaped like their own situation to read and run.
 
 ## 1. Search before writing
 
@@ -51,10 +44,9 @@ google-issuetracker --tracker 157 'terms'            # one component
 ```
 
 Search the error string verbatim, then the mechanism in the maintainers'
-vocabulary (they named the subsystem, you didn't). GitHub's search of
-Community discussions (github.com/orgs/community) misses; use WebSearch with
-`allowed_domains: ["github.com"]`, which also finds other people's
-workarounds in their own repositories. Closed issues count:
+vocabulary (they named the subsystem, you didn't). A tracker's own search
+can miss; a web search scoped to its host also finds other people's
+workarounds in their own projects. Closed issues count:
 a fixed-but-unreleased bug changes the report into a version question,
 and a wontfix changes it into a workaround.
 
@@ -67,12 +59,11 @@ Three shapes, and a single investigation often produces all three:
   - Reduce it in a scratch directory outside any project's configuration,
     and state the configuration it does use.
   - Give it a minimal pair: the smallest edit that flips the tool's verdict
-    while plainly not changing the right answer. One contrast like that
-    beats any number of "error, as expected" lines; cut those.
-  - Where the tool makes a claim, witness it at run time: a check the tool
-    calls unnecessary that fails when run says more than any argument.
-  - Name things from a domain anyone knows (`Handler`, `Click`, `Quit`), not
-    `A`, `B`, `S`.
+    while plainly not changing the right answer. Cut lines that only show
+    the tool behaving.
+  - Where the tool makes a claim, contradict it with what happens when the
+    code runs.
+  - Name things from a domain anyone knows, not with placeholders.
 - **Evidence on an existing issue** -- they have it, thinly. An
   independent occurrence with versions and logs is what unsticks a
   stale thread; say what's new in your data, don't restate theirs.
@@ -87,11 +78,7 @@ the post is a defect in the file.
 
 - No notes addressed to the user inside the body. Put context above an
   explicit boundary, and label the fields as the form labels them
-  (`## Title`, `## Description`) so the copy boundaries are obvious. For a
-  GitHub issue form, the header holds `repo: O/R` and `template: X.yml`,
-  the boundary is a line of 70 `=`, and each section is `## <field-id>`
-  (plus `## title`), so `issue-form-url` can build the link from it. A
-  field the user writes in, or appends to, stays empty in the draft.
+  (`## Title`, `## Description`) so the copy boundaries are obvious.
 - The title names the mechanism and the contrast, not the symptom: titles
   route triage, and a symptom routes it to the wrong subsystem. The symptom
   opens the body.
@@ -121,17 +108,11 @@ request." That converts their question into a yes.
 
 - **GitHub** -- `gh issue create` / `gh issue comment` on go-ahead,
   posting under the user's authenticated identity.
-- **GitHub form links** -- when the form wants something `gh` can't
-  send (the user's own words, a checkbox, a label only the form applies),
-  hand the user a prefilled link: `issue-form-url DRAFT.md` (beside this
-  file) prints it, and checks the field ids, the required fields, and that
-  GitHub takes its length (logged out, a 6.8 KB link got a 500). A
-  prefilled field reverts to the link's value about 1 s after the user
-  types in it (orgs/community/discussions/214979), so give them any text
-  to append to as a paste, not in the link.
-- **GitHub Discussions** -- `gh` has no command; use GraphQL
-  `createDiscussion` with the repository's and category's ids (org-level
-  discussions live in a repository, e.g. `community/community`).
+- **GitHub form links** -- when the form wants what `gh` can't send,
+  hand the user a prefilled link from `issue-form-url` (beside this file;
+  its docstring gives the draft's format, and it checks the link). Never
+  prefill a field the user must write in or add to: the form may overwrite
+  their edit.
 - **Walled trackers** (Buganizer, logins, captchas) -- the user pastes.
   Give them the file path, tell them which fields you filled, and say
   which component to file under if you determined one.
@@ -149,8 +130,7 @@ inbox nobody reads. On posting, enroll the URL:
 upstream-replies add <url>     # nags at shell startup when the thread moves
 ```
 
-It takes GitHub issues and Buganizer, not yet GitHub Discussions; for one of
-those, the author's own GitHub subscription is the watch.
+If it can't take the URL, tell the user what watches the thread instead.
 
 Then close the loop locally: record `posted-url` on the artifact, and
 mark the internal todo done with a pointer to the thread rather than
