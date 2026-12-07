@@ -128,9 +128,28 @@ Pushed down 2026-12-06, at the owner's go-ahead; `SKILL.md` 1774 words to
       occasion is recognized by form, a pseudo-command `claim ...`
 - [x] `(todo)`: the body keeps the example and one line; placing and
       dropping it is `before/marking-a-claim-decided-but-unbuilt.md`
+- [x] Tested 2026-12-06 by a fresh agent given two `claim` commands and
+      an unbuilt decision: it read both new entries at their occasions and
+      placed the `(todo)` and the `certified` line correctly
 - [ ] Theories' last third and Sigils' second-rendering paragraph: these
       rest on where reading ends and writing begins, which the measurement
       does not see. Unruled
+
+## Handoffs
+
+- Wave 1, measurement, changing no skill:
+  - [ ] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-000-measure-llm-subtask.md`
+  - [ ] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-001-measure-llm-kb.md`
+  - [ ] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-002-measure-llm-claims-kb.md`
+  - [ ] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-003-measure-llm-design-kb.md`
+  - [ ] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-004-measure-claude-code-archeology.md`
+  - [ ] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-005-measure-review-open-questions.md`
+  - [ ] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-006-measure-llm-must-read-kb.md`
+  - [ ] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-007-measure-subagent-handoffs.md`
+- Wave 2, one unit per skill, written after the owner has ruled on that
+  skill's report: correct its description, move the text the ruling names,
+  test with a fresh agent
+- Folds and splits (sections 2 and 3) wait on wave 2
 
 ## 0. Establish the occasions, then measure
 
