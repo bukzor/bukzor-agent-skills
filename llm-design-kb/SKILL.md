@@ -94,7 +94,8 @@ A rejected option is not deleted. It stays as a struck claim carrying
 next session re-proposes the dead idea and re-pays the whole argument.
 At the **second contending answer** the question takes the
 decision-point shape (`Skill(llm-kb)`): `$ITEM.md` poses the question,
-`$ITEM.kb/` holds one file per candidate, chosen and declined alike.
+`$ITEM/` holds one file per candidate, chosen and declined alike --
+plain, as every directory inside a ledger is unless its schema changes.
 
 ## Persist: file the ledger
 

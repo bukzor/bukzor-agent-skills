@@ -10,10 +10,10 @@ skill's `skeleton/` wholesale:
 cp -r <this-skill>/skeleton/docs/dev/claims.kb <this-skill>/skeleton/docs/dev/claims.jsonschema.yaml docs/dev/
 ```
 
-That lands `design.md` beside `design.kb/`, the six rung theories with
+That lands `design.md` beside `design/`, the six rung theories with
 their questions and `why:` arrows, a `technical-policy.kb/` for
-cross-cutting imperatives, and a bound schema for each collection. The
+cross-cutting imperatives, and the two schemas that govern them. The
 rungs arrive `standing: open` -- they are the questions, not answers,
-and answering them is the first act. Each empty collection holds a
+and answering them is the first act. Each empty directory holds a
 `.keepme` explaining itself; delete it when the first claim lands, and
 delete any rung the project does not want.

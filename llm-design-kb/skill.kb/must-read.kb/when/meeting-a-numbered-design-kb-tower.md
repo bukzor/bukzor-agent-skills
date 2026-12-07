@@ -24,13 +24,13 @@ recovers something the tower could not record:
 
 | Numbered tower | Ledger |
 |---|---|
-| `0NN-<rung>.kb/` | `<rung>.md` beside `<rung>.kb/` -- a theory; the digits go, the order lives in `why:` |
-| `040-design.kb/` | `architecture.kb/` -- `design.kb/design.kb/` would repeat the word its container supplies |
+| `0NN-<rung>.kb/` | `<rung>.md` beside `<rung>/` -- a theory; the digits go, the order lives in `why:` |
+| `040-design.kb/` | `architecture/` -- `design/design/` would repeat the word its container supplies |
 | `why:` frontmatter | `why:` frontmatter, unchanged -- the field this skill contributed to the claim schema |
 | an entry that reads as settled | a claim with a `standing:` naming who settled it, which the tower had nowhere to say |
 | `070-future-work.kb/` | `?` claims where nothing is decided, `todo: true` where something is decided and unbuilt -- each filed under the rung it concerns, not in a bucket |
 | an inline "why not X" note | a struck sibling claim carrying `verdict:` and its ground |
-| an alternatives listing | the decision-point shape: `$ITEM.md` poses the question, `$ITEM.kb/` holds one file per candidate |
+| an alternatives listing | the decision-point shape: `$ITEM.md` poses the question, `$ITEM/` holds one file per candidate |
 | `> [!TODO]` | `todo: true` |
 | `> [!QUESTION]` | `standing: open` |
 | auxiliary `background.kb/` | an auxiliary theory beside the rungs -- unchanged in kind, now a claim like any other |

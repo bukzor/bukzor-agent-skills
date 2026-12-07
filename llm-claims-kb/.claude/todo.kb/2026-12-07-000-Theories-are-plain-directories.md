@@ -23,8 +23,9 @@ changes there: a theory is `X.md` beside a plain `X/`.
       `skill.kb/must-read.kb/before/giving-a-claim-its-own-directory.md`
 - [x] `ledger.py` reads both forms; every existing ledger flattens to the same
       text as before
-- [ ] `skeleton/` here and `llm-design-kb/skeleton/`: plain theories. The
-      design skeleton's `technical-policy.kb/` keeps its suffix
+- [x] `llm-design-kb/skeleton/`: plain theories, six schema stubs and a
+      schema copy gone; `technical-policy.kb/` keeps its suffix. This
+      skill's skeleton holds no theory
 - [ ] `Skill(llm-kb)`: say that a ledger is the exception to "what elaborates
       `X.md` goes under `X.kb/`", or point at this skill for it
 - [ ] Migrate this repo's ledgers one at a time: `git mv`, delete the stubs,

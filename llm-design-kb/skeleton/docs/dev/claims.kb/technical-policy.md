@@ -2,7 +2,7 @@
 label: POLICY
 standing: open
 why:
-  - design.kb/requirements.md
+  - design/requirements.md
 non-claim-tokens:
   - RFC
 ---
