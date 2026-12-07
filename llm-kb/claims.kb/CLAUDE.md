@@ -2,7 +2,7 @@
 triggers:
     - when: reading or writing a claim
       read: Skill(llm-claims)
-    - when: writing, amending or judging a claim
+    - when: writing, amending or judging a claim file
       read: Skill(llm-claims-kb)
 ---
 
