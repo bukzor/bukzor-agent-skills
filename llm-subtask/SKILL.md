@@ -1,23 +1,22 @@
 ---
 name: llm-subtask
-description: "Agent MUST load on 'subtask'/'todo' commands, on multi-task work or mid-task questions, or when recording work for later: a todo, an idea, or what the next session should pick up"
+description: "Agent MUST load on 'subtask'/'todo' commands, on multi-task work or mid-task questions, or when recording work for later: a todo, an idea, or what the next session should pick up, or on /session-start and /session-end"
 ---
 --- # workaround: anthropics/claude-code#13005
-setup: |
-    Projects using this skill should include a "Current Work" section
-    pointing to the todo system:
-
-    ```markdown
-    ## Current Work
-
-    Check `.claude/todo.md` and `.claude/todo.kb/` for active efforts. Load `Skill("llm-subtask")` for maintenance.
-    ```
-
-    This gives future sessions a clear entry point for ongoing/planned work.
 default: subtask load
 ---
 
 # Subtask Management
+
+> **IMPERATIVE:**
+>
+> Your FIRST action when this skill loads MUST be:
+> `Bash("ls -RF skill.kb/must-read.kb/")`
+>
+> That listing is an index of triggers: each filename names the occasion to
+> read it. Walk it while planning, before ANY action, and read every entry
+> whose trigger matches the work at hand — `before/` entries must be read
+> *before* the action they name, not alongside it.
 
 Four-tier task decomposition (finest to coarsest):
 
@@ -92,15 +91,6 @@ with no brackets at all is **invisible** to backlog enumeration — it
 will not appear in `task-list.md`, will not be rated by `wsjf-rank`, and
 will be silently lost when the work needs to compete for time.
 
-This applies in every location the inventory scans:
-
-- `*/.claude/todo.md`
-- `*/.claude/sessions.kb/*.md`
-- `CLAUDE.*Task*.md`
-- (`todo.kb/` and `todo.d/` use "existence is signal" — files there
-  count regardless of bullets — but their **inline** items still need
-  brackets to be enumerated.)
-
 **Rule:** any line you intend to track as work uses a bracketed status —
 `- [ ]` not started, `- [~]` in progress, `- [x]` done (see "Example:
 subtask list" below for the full status-indicator set).
@@ -112,13 +102,9 @@ wrote `- pick an oss project` instead of `- [ ] pick an oss project`.
 The line was real, the bullet was wrong, the work was invisible to every
 sweep that ran in between.
 
-**Audit:** when reviewing a file for tasks, search for `^ *- [^[]` —
-those are non-task bullets (no brackets at all). Convert to a bracketed
-status if they're work; rewrite as prose if they're not.
-
 ## Integration: todo.md + todo.kb/
 
-Tier 2 (tactical) and Tier 3 (strategic) work together: <https:todo.md> is a single prioritized list containing both inline tasks and references to planning files in <https:todo.kb/>. The only permitted section break is `## Later`, and it is a commitment boundary, not a priority bucket: lines below it are uncommitted might-never items (the line-grain form of `ideas.kb/` — see Ideas Pattern), which sweeps may surface but must never nag. Low-priority *committed* work doesn't go there — it just sits lower in the list.
+Tier 2 (tactical) and Tier 3 (strategic) work together: <https:todo.md> is a single prioritized list containing both inline tasks and references to planning files in <https:todo.kb/>. The only permitted section break is `## Later`, and it is a commitment boundary, not a priority bucket: lines below it are uncommitted might-never items (the line-grain form of `ideas.kb/` ), which sweeps may surface but must never nag. Low-priority *committed* work doesn't go there — it just sits lower in the list.
 
 **Example pattern:**
 ```markdown
@@ -186,30 +172,6 @@ Example output:
 Suggest `subtask save` when user says "done", "wrap up", "gotta go", or "that's all".
 
 Suggest `todo clear` when `[x]` items outnumber `[ ]` items in todo.md.
-
-## Ideas Pattern
-
-`.claude/ideas.kb/` captures unprioritized ideas without disrupting focused work.
-
-**When to use:** Mid-task inspiration that deserves capture but not immediate pursuit.
-
-**Lifecycle:**
-1. **Exploring** — Initial capture, may be refined over time
-2. **Promoted** → Becomes `todo.kb/` entry when ready for action
-3. **Rejected** → Document reasoning (optionally as ADR), delete file
-4. **Forgotten** — Acceptable; important ideas resurface naturally
-
-**Key distinction:**
-- `todo.kb/` = committed work, will be done
-- `ideas.kb/` = speculative, might never happen
-
-**Create ideas via:** `~/.claude/skills/llm-subtask/bin/llm-subtask-idea --title "Idea title"`
-
-## References
-
-Deep dives available in `skill.kb/reference.kb/`:
-- [four-tier-system.md](skill.kb/reference.kb/four-tier-system.md) - Full explanation of all four tiers
-- [marker-commands.md](skill.kb/reference.kb/marker-commands.md) - How marker commands work (unusual pattern)
 
 ## Architecture Decisions
 
