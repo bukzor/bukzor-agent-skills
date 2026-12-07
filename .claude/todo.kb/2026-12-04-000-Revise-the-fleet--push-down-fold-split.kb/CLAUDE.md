@@ -84,3 +84,48 @@ What the pilot learned, which your candidates must respect:
 
 The Final report is at most 80 lines. Quote a user's prompt only where a
 label needs the example, and no more than a line of it.
+
+## A move unit
+
+Wave 2 units each move named text out of one skill's `SKILL.md`. For these
+the scope rule above widens: your scope is that skill's directory and your
+handoff file. `~/.claude/skills/*` symlink into this repo, so an edit is live
+at once.
+
+> [!@bukzor] 2026-12-06, 29047d18, sensatim: move every candidate that under
+> a quarter of loads used and whose report does not mark it weak; delete
+> the text nothing reads; give the skeletons a trigger.
+
+Your brief lists the moves. The evidence for each is the wave 1 report it
+names; read its Final report, items 3 and 5, and no further.
+
+- A move is a move. The text arrives in its new file as it was, apart from
+  an H1 restating the trigger and at most one sentence naming the occasion.
+  Add no rule, and improve no wording on the way.
+- The destination is an entry in the skill's own bank,
+  `skill.kb/must-read.kb/{before,after,when}/`. Load `Skill(llm-must-read-kb)`
+  for the format and for how a slug is chosen. The filename in your brief
+  is a proposal; a better name for the occasion is yours to pick.
+- Where the skill has no bank, create one, and put the canonical
+  IMPERATIVE stanza near the top of `SKILL.md`, verbatim from
+  `llm-must-read-kb/SKILL.md`, "Skill scope".
+- What an agent needs to recognize the occasion stays in the body. Leave
+  one line there when the filename alone would not be found: a tool's name
+  and what it answers, a term a reader will meet. Never leave names
+  without their definitions; a family recognized by its form needs only
+  the form.
+- Afterwards `grep -rn` the repo for references to what moved (a section
+  title, a path, a phrase another skill quotes) and repoint the ones inside
+  your scope. List the ones outside it in Open Questions.
+- Change the `description:` only where your brief says to.
+- Files already dirty or untracked when you start are someone else's.
+- Finish with `llm.kb-validate` and `llm-kb/bin/llm.kb-validate-links` (run
+  by path) on the skill's directory, with no new errors, and
+  `(cd llm-claims-kb && uv run pytest -q)` if you touched that skill.
+- Stage paths as you go; commit your scope and your handoff file with
+  `git commit-files PATHS -- -m MSG`. `git add` a new file by its path
+  first.
+
+The Final report gives `wc -w SKILL.md` before and after, each move as
+"section -> file, words", anything in the brief you did not do and why, and
+is at most 40 lines.

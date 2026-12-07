@@ -184,10 +184,30 @@ Pushed down 2026-12-06, at the owner's go-ahead; `SKILL.md` 1774 words to
     writing and not reading. The counts compare within a report better
     than across them.
 
-- Wave 2, one unit per skill, written after the owner has ruled on that
-  skill's report: correct its description, move the text the ruling names,
-  test with a fresh agent
-- Folds and splits (sections 2 and 3) wait on wave 2
+- Wave 2, moves. The owner, 2026-12-06, accepted three recommendations:
+  move every candidate under a quarter of loads used whose report does not
+  mark it weak; repair the load gap with triggers in the skeletons and by
+  naming `/session-end` and sub-agent briefs as routes; delete the text
+  nothing reads.
+  - [ ] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-010-move-llm-subtask.md`
+  - [ ] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-011-move-llm-kb.md`
+  - [ ] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-012-move-llm-claims-kb.md`
+  - [ ] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-013-move-llm-design-kb.md`
+  - [ ] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-014-move-claude-code-archeology.md`
+  - [ ] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-015-move-llm-must-read-kb.md`
+  - No unit for `review-open-questions`: both its candidates are marked
+    weak. None for `subagent-handoffs`: 118 words qualify, and the bank
+    stanza they would need costs 70
+  - Left for the owner: `llm-subtask`'s command family, `llm-kb`'s Schema
+    Files, `llm-claims-kb`'s flatten and mentions paragraphs,
+    `llm-must-read-kb`'s Adoption (5 of 20, exactly a quarter)
+- Found while briefing: `docs/dev/adr/2026-08-27-000-Skill-load-triggers-live-in-the-description--not-in-project-frontmatter.md`
+  removed 82 project directives, as unconditional. `llm-subtask`'s share of
+  sessions fell from 45% in August to 20% in September. The triggers added
+  this week are conditional, which that record allows; `when: reading or
+  writing a claim` restores a load it removed on purpose. No trigger is
+  given to `llm-kb`, whose body follows that record
+- Folds and splits (sections 2 and 3): no report supports a split
 
 ## 0. Establish the occasions, then measure
 
