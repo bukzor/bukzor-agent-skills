@@ -195,6 +195,15 @@ Pushed down 2026-12-06, at the owner's go-ahead; `SKILL.md` 1774 words to
   - [x] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-013-move-llm-design-kb.md` (50876fc, 403a799; 1158 to 1019)
   - [x] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-014-move-claude-code-archeology.md` (c2cb4a0; 1560 to 950)
   - [x] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-015-move-llm-must-read-kb.md` (b78b535; 1765 to 1570)
+  - Tested 2026-12-06: a fresh agent per skill, given one situation per
+    moved entry, read every one of the 18 entries at its occasion and
+    answered from it. Loading `llm-claims-kb` also loaded `llm-claims`, by
+    the frontmatter trigger of 2026-12-04
+  - Closed 2026-12-06 (accepted: coordinator). Commits 9ff9049..d7d2d02;
+    the six move files are in `git log -- '*2026-12-06-01?-move-*'`. The
+    wave 1 reports stay until the owner has ruled on what they left open
+  - Four of the six agents ran `git stash` in the shared tree; one commit
+    lost half its paths to it and the coordinator made the rest (403a799)
   - No unit for `review-open-questions`: both its candidates are marked
     weak. None for `subagent-handoffs`: 118 words qualify, and the bank
     stanza they would need costs 70
@@ -207,6 +216,20 @@ Pushed down 2026-12-06, at the owner's go-ahead; `SKILL.md` 1774 words to
   this week are conditional, which that record allows; `when: reading or
   writing a claim` restores a load it removed on purpose. No trigger is
   given to `llm-kb`, whose body follows that record
+- Met on the way, and nobody's yet:
+  - `claude-code-archeology`'s description does not name a cost question,
+    and its entry for one is reached only after the skill loads
+  - `llm-claims-kb` says the children of a bare `claims.kb/` are named
+    `design.kb`; this repo's are `design.claims.kb`. Two test agents
+    remarked on it
+  - `llm-design-kb`'s skeleton has `docs/dev/claims.jsonschema.yaml` beside
+    `claims.kb/`, which the documented `cp` does not copy
+  - `llm-must-read-kb/.claude/todo.md` and its
+    `2026-05-15-000-must-read-slash-command.md` still name the deleted
+    `create-new-trigger.md`
+  - `claude-tokens --help` crashes; no date or session filter is documented
+  - Naming skills in a sub-agent's brief: belongs in the owner's
+    delegation entry under `~/.claude/must-read.kb/`, not in this repo
 - Folds and splits (sections 2 and 3): no report supports a split
 
 ## 0. Establish the occasions, then measure
