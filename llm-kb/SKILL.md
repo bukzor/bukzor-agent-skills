@@ -2,26 +2,6 @@
 name: llm-kb
 description: "Conventions for structured multi-agent knowledge bases. Agent MUST load when creating a .kb/ collection, when adding, renaming, splitting, or removing files in one, when writing or changing a `*.jsonschema.yaml`, or when explaining or repairing a .kb/ layout."
 ---
---- # workaround: anthropics/claude-code#13005
-setup: |
-    `uv add llm-kb` from within this workspace also puts `llm.kb-validate`
-    on `$PATH` as an installed console script (see Tools Provided below)
-    -- and code that imports `llmd` directly gets the package too.
-    `llm-kb` is a workspace member, so `uv add` detects the sibling and
-    wires `tool.uv.sources` to it -- no PyPI lookup, no manual
-    `[tool.uv.sources]` edit.
-
-    From a separate repo (not a workspace member), add it explicitly as
-    an editable path dependency:
-
-    ```sh
-    uv add --editable ../relative/path/to/bukzor-agent-skills/llm-kb
-    ```
-
-    Editable is enforced: without it, `uv sync` snapshot-builds llm-kb once
-    and later edits to its source never reach the consumer, so
-    `llm.kb-validate` refuses to run from such a copy. `[tool.uv.sources] llm-kb = { path = "...", editable =
-    true }` is the resulting/equivalent manual form.
 ---
 
 > **IMPERATIVE:**
@@ -317,29 +297,6 @@ no false positives, but blind to bare-relative refs like `foo.kb/bar.md`.
 recall, and CLI examples in prose will surface as hits to triage. Use
 it for a deliberate sweep, not as a per-commit gate.
 
-> [!DRAFT] agent-authored 2026-09-09, c388d0cc, vetoable
->
-> Read the prefix as an authoring convention, not only as a precision
-> knob: write `../foo.md` to ask that it resolve, `foo.md` to mention
-> it. A backticked path can be a link, or a string quoted from
-> elsewhere -- a path another file's `why:` holds, a name a rename
-> retired and an ADR keeps as provenance. Only a link must resolve
-> here, and a quotation written as one is a defect in the prose, not
-> in the tool. Two of the three broken links in `docs/dev` on
-> 2026-09-09 were exactly that (commit `767d56a`), and a third of the
-> species -- a command example with a trailing placeholder -- is
-> already a regression case in
-> `./.claude/todo.kb/2026-07-25-000-Test-coverage-for-llm-kb-validate-links.md`.
-
-Checks three sources: frontmatter path fields, backticked body paths,
-and markdown link destinations (inline `[t](../x.md)` and reference
-definitions `[label]: ../x.md`, wrapped or not). URLs and bare `#anchor`
-destinations are skipped; a trailing `#anchor` is stripped before
-resolving. Destinations pass the same `--strict`/`--lax` shape gate as
-backticked paths. Folding it
-into `llm.kb-validate` proper is tracked in
-`./.claude/todo.kb/2026-06-03-000-validate-path-references.md`.
-
 ## References
 
 When creating a `.kb` from scratch, you must read
@@ -354,17 +311,3 @@ Other references, load as relevant:
 - `skill.kb/reference.kb/complete-example.md` - Worked example (birthday party planning)
 - `skill.kb/reference.kb/splitting-large-docs.md` - Splitting heuristics
 - `skill.kb/reference.kb/dated-slug-filename.md` - `$DATE-NNN-slug.md` naming, used by any dated collection
-
-## Methodology kb (self-applied)
-
-`docs/dev/` contains pre-distilled methodology this skill applies to itself:
-
-- `procedures.kb/` -- step-by-step methods for recurring kb tasks
-- `case-studies.kb/` -- narratives from instructive failures
-- `concepts.kb/` -- structured definitions of recurring terms
-
-`ls -RF docs/dev/procedures.kb/` lists procedures by task-shaped filename
-(`post-mortem.md`, not `error-recovery-method.md`). Load one when its task
-matches the user's request. Cross-referenced sibling collections
-(`failure-modes.kb/`, `principles.kb/`, `glossary.kb/`) are seeded by
-procedures as they're run; consult those when procedure files reference them.
