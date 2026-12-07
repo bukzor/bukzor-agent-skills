@@ -129,3 +129,4 @@ names; read its Final report, items 3 and 5, and no further.
 The Final report gives `wc -w SKILL.md` before and after, each move as
 "section -> file, words", anything in the brief you did not do and why, and
 is at most 40 lines.
+- Never `git stash`, `git checkout -- PATH` or `git restore`: siblings' uncommitted edits are in the same tree. To compare with the state before your change, read `git show HEAD:PATH`.
