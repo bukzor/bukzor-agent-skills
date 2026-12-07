@@ -1,6 +1,6 @@
 ---
 managed-by: Skill(llm-subtask)
-status: open
+status: done
 required-reading:
   - CLAUDE.md
   - 2026-12-06-003-measure-llm-design-kb.md
@@ -25,8 +25,27 @@ Not in this unit: Review's decision-point shape (weakest evidence), the rungs, M
 
 ## Steps
 
+- [x] Move Persist skeleton paragraphs
+- [x] Move In unledgered prose
+- [x] Trigger in skeleton design.kb/CLAUDE.md
+- [x] grep, validate
+
 ## Decisions
+
+- Moved the first three Persist blocks (home, `cp`, "That lands...", 99 words); "Then file the reviewed ledger..." stays, under a retitled `## Persist: file the ledger` with a two-line pointer to the bank occasion.
+- Kept the filenames proposed.
+- Body keeps the `[!QUESTION]` rule plus one sentence; the tense definitions moved.
 
 ## Open Questions
 
+None; no references outside scope found.
+
 ## Final report
+
+`wc -w SKILL.md`: 1158 -> 1023.
+
+- Persist (skeleton copy) -> `skill.kb/must-read.kb/when/starting-a-design-record-where-none-exists.md`, 99 words
+- In unledgered prose (all but the `[!QUESTION]` rule) -> `skill.kb/must-read.kb/before/writing-a-design-callout-outside-the-ledger.md`, ~60 words
+- Trigger frontmatter added to `skeleton/docs/dev/claims.kb/design.kb/CLAUDE.md`; sibling CLAUDE.md untouched.
+- Heading `Persist: copy the skeleton, then file` renamed `Persist: file the ledger` (no inbound references found).
+- `llm.kb-validate`: 43 files, 0 errors; validate-links: 0 broken. Not run: llm-claims-kb pytest (untouched).
