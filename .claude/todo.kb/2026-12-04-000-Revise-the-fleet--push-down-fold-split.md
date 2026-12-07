@@ -229,6 +229,27 @@ Pushed down 2026-12-06, at the owner's go-ahead; `SKILL.md` 1774 words to
     remarked on it
 - Folds and splits (sections 2 and 3): no report supports a split
 
+## The move threshold, derived
+
+> [!DRAFT] agent-authored 2026-12-07, 29047d18, vetoable. Replaces the
+> "quarter of loads" used in wave 2, which was a guess.
+
+From `~/.claude/docs/dev/claims.kb/attention-costs.kb/cost-structure.kb/what-adding-a-token-actually-costs.md`:
+a token entering with `R` turns left costs `w + h*R` (measured blend: 1.86
++ 0.1 * 24.7 = 4.33). A passage of `W` tokens in the body pays that on
+every load. As a bank entry it pays it for its filename (`F`, about 15
+tokens) on every load, and on the share `p` of loads that use it, for the
+passage again plus one extra turn, which rebills the context `C` at `h`.
+Move when
+
+    p < (W - F)(w + hR) / (W(w + hR) + hC)
+
+`C` is assumed 60k, not measured. At h = 0.1 the line is 7% for 100 words,
+21% for 300, 41% for 750; at Fable's h = 0.025 it is 14%, 36%, 59%. Where
+the read shares a turn the agent would take anyway, `hC` is zero and
+nearly everything longer than a filename moves. Not priced: a missed read
+(0 of 18 in the wave-2 tests), and what unread text does to attention.
+
 ## 0. Establish the occasions, then measure
 
 - [ ] For each skill, say what its occasions should be, from what the skill
