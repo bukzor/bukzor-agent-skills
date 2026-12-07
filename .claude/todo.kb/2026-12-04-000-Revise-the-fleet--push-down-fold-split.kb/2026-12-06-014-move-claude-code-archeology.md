@@ -1,6 +1,6 @@
 ---
 managed-by: Skill(llm-subtask)
-status: open
+status: done
 required-reading:
   - CLAUDE.md
   - 2026-12-06-004-measure-claude-code-archeology.md
@@ -27,8 +27,31 @@ Not in this unit: the opening rule against grepping raw JSONL, the tools table, 
 
 ## Steps
 
+- [x] Create bank and stanza
+- [x] Four moves; library paragraph relocated under The tools
+- [x] grep references; validate
+
 ## Decisions
+
+- Cost entry in `when/` (asked what work cost); kept the [!DRAFT] marker with the moved text. Body keeps one line: "The `claude-tokens*` tools answer what a session or task cost."
+- Recovery steps in `after/` (a crash already happened); heading and opening paragraph stay.
+- Rewinding: heading stays with one line (abandoned branch can be extracted and resumed); the section moved verbatim.
+- Mining: heading and two habits stay; paragraph moved with its `Skill(incident-forensics)` pointer.
 
 ## Open Questions
 
+- `.claude/todo.md:127` cites the "Recovery after a crash" section (outside scope); its heading still exists, so it is still valid.
+
 ## Final report
+
+`wc -w SKILL.md`: 1560 -> 950 (stanza and pointer lines included).
+
+- What it cost (tokens paragraphs) -> `when/asked-what-claude-code-work-cost.md`, 133 words file (121 moved)
+- Recovery numbered steps -> `after/a-crash-or-freeze-killed-claude-code-sessions.md`, 218 file (196 moved)
+- Rewinding -> `when/returning-a-session-to-a-state-the-rewind-picker-will-not-offer.md`, 365 file (353 moved)
+- Mining first paragraph -> `when/a-transcript-is-evidence-in-an-incident.md`, 58 file (~40 moved)
+- Library paragraph moved under The tools; "What it cost" heading removed.
+
+Proposed description wording for the cost occasion (not applied): add ", or when asked what Claude Code work cost" -- though the bank entry now carries it, so the description likely needs nothing.
+
+Validators: llm.kb-validate 0 errors; validate-links 0 broken. Nothing in the brief skipped.

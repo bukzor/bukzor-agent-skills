@@ -5,6 +5,16 @@ description: "Agent MUST load on /claude-code-archeology, when a question is abo
 
 # Claude Code archeology
 
+> **IMPERATIVE:**
+>
+> Your FIRST action when this skill loads MUST be:
+> `Bash("ls -RF skill.kb/must-read.kb/")`
+>
+> That listing is an index of triggers: each filename names the occasion to
+> read it. Walk it while planning, before ANY action, and read every entry
+> whose trigger matches the work at hand — `before/` entries must be read
+> *before* the action they name, not alongside it.
+
 `~/.claude/projects/*/*.jsonl` is the only durable record of most work
 done here. It answers questions nothing else can -- what was tried and
 abandoned, what a command printed before the machine froze, what was
@@ -28,25 +38,6 @@ hit. Use the tools below; they decode first.
 | `claude-jsonl-display < FILE`                 | render a transcript readably -- **on stderr**; stdout carries only a machine-oriented `result.result` line, if any, so `\| tail`/`\| grep` on stdout alone will not see it |
 | `claude-jsonl-to-log < FILE`                   | same rendering, captured to a `.log` file beside it           |
 
-## What it cost
-
-> [!DRAFT] agent-authored 2026-09-16, vetoable.
-
-`claude-tokens | claude-tokens-cost` writes one costed row per API
-request. `claude-tokens-wire` reads the same calls off a mitmproxy
-capture instead -- same schema, and it sees ~11% more requests than any
-transcript does. `-histogram` groups them; `-params` fits the estimator
-constants.
-
-Dedupe on `(requestId, message.id)` is load-bearing, and is why these
-totals can be added up at all: the CLI writes one record per content
-block, each repeating that response's whole `usage`.
-
-What the numbers mean -- the pricing multipliers, what the corpus cost,
-how to estimate a task before running it -- is a body of findings with
-its own standing, kept as a claim ledger rather than restated here:
-`~/.claude/docs/dev/claims.kb/attention-costs.md`.
-
 Library behind them: `claude_code_archeology.{session,search,inventory,
 tree,format_short,branch_extract}` -- import it rather than re-parsing
 when a question needs custom analysis:
@@ -58,6 +49,8 @@ PY
 ```
 
 Every module is doctested; `uv run pytest` in that repo runs them.
+
+The `claude-tokens*` tools answer what a session or task cost.
 
 ## Format facts that bite
 
@@ -103,45 +96,7 @@ Every module is doctested; `uv run pytest` in that repo runs them.
 
 ## Rewinding to a state the picker will not offer
 
-Extraction hands you a whole branch and `/rewind` cuts it back, and
-between them that is the whole recipe:
-
-1. `claude-branch-list FILE` (or a `claude-search` hit) names any record
-   on the branch you want -- a locator, not a boundary.
-2. `claude-branch-extract FILE <uuid>` writes a new session holding that
-   branch through its tip; add `--as-session <cwd>` when the source is a
-   subagent's.
-3. `cd <cwd> && claude --resume <new-id>`, `/rewind` to the prompt of
-   yours the state sits behind, then send the turn again.
-
-**Extraction running forward to the tip is wanted, not a gap.** Naming
-the record and stopping there is `/rewind`'s job, done later and better:
-the picker offers every prompt of yours, and taking one drops the later
-era from context. An extraction-time cut was tried and removed for
-duplicating it. The residue -- dropping a tail mid-turn, where no prompt
-of yours precedes the cut -- is `claude-jsonl-truncate`'s job, in place
-or to a fresh id (`Skill(claude-code-surgery)`), not a second flag
-here. Do not re-add one.
-
-Two things do not come back with it: the repo state the dropped turn
-worked against -- version control is the only rewind for that, so commit
-each step of anything you may want to re-run -- and, for a promoted
-subagent, its agent definition. Re-asking without rewinding is not the
-same experiment: the first answer stays in context, and what comes back
-is a revision of it.
-
-**A subagent is not rewound by rewinding its caller.** Its transcript is
-a separate append-only file, bound to the spawning tool-use by
-`subagents/agent-<id>.meta.json` and resumed through its `agentId`, and
-the file-history records backing `/rewind` cover the repo only, never
-`~/.claude/projects`. So a caller cut plus a re-sent turn reaches a
-subagent that remembers everything. Cut both files, or -- better for
-anything you may want to replay -- run the other side as its own session
-and drive it with `SendMessage`.
-
-In-place surgery -- cutting a poisoned tail so the *same* agent id
-resumes, clearing a `stoppedByUser` refusal in the meta.json -- is
-`Skill(claude-code-surgery)`.
+An abandoned branch can be extracted and resumed.
 
 ## Recovery after a crash or freeze
 
@@ -154,36 +109,7 @@ result, and sub-agents whose `meta.json` lacks `finished`.
 `claude-inventory --days 2 --sh` casts a wider net: every recent session,
 registered or not.
 
-1. Sort the sessions into three kinds:
-   - *interrupted*: `busy`, a tool call with no result, or an unfinished
-     sub-agent;
-   - *idle with uncommitted work*: its last reply says so;
-   - *clean*.
-
-   Run `git status` and `git log` in each cwd: a dead sub-agent may have
-   left partial edits, or none.
-2. Resume the interrupted ones in new tmux windows, sending no prompt:
-   `tmux new-window -d -n NAME -c CWD`, then
-   `tmux send-keys -t NAME 'claude --resume ID' Enter`. Check that each one
-   came up with `tmux capture-pane -p -t NAME`. Never send a message to a
-   resumed session: a coordinator may relaunch sub-agents that have side
-   effects. Give the user a suggested message instead, saying what died,
-   when, and the state of the tree.
-3. A dead sub-agent's result never reaches its parent, so the parent has to
-   relaunch it. The CLI says so on resume ("didn't finish before the
-   previous session ended").
-4. The crash time is the newest write across the transcripts and
-   `~/.claude/backups/`, not the boot time (`/proc/uptime`).
-5. When a session's useful work is on an abandoned branch,
-   `claude-branch-list` it and extract the branch rather than hunting
-   through the live chain.
-
 ## Mining a session for evidence
-
-When the transcript is evidence about an incident rather than work to
-resume, file it like any other perishable source -- capture the extract
-into the investigation's `evidence.kb/`, don't re-read the JSONL at
-every question. See `Skill(incident-forensics)`.
 
 Two habits keep this honest:
 
