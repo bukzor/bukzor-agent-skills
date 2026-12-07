@@ -93,6 +93,11 @@ Who loaded it, of 127 top-level sessions that used the notation:
 | loaded neither, wrote claim files | 39 | 39 | 5 |
 | loaded neither, chat ledger only | 10 | 0 | 10 |
 
+These counts are not deduplicated: a resumed or forked session copies its
+history into a new transcript, and the archeology unit found 62 raw loads
+to be 50 distinct ones. Read every count in this plan before 2026-12-06 as
+up to a fifth too high.
+
 So the skill loaded in 28 of 127. Whether the other 99 did worse for it is
 unchecked. All of them predate the description's 2026-12-04 widening.
 
@@ -142,7 +147,7 @@ Pushed down 2026-12-06, at the owner's go-ahead; `SKILL.md` 1774 words to
   - [ ] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-001-measure-llm-kb.md`
   - [ ] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-002-measure-llm-claims-kb.md`
   - [ ] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-003-measure-llm-design-kb.md`
-  - [ ] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-004-measure-claude-code-archeology.md`
+  - [x] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-004-measure-claude-code-archeology.md` (1268cbb)
   - [ ] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-005-measure-review-open-questions.md`
   - [ ] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-006-measure-llm-must-read-kb.md`
   - [ ] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-007-measure-subagent-handoffs.md`
