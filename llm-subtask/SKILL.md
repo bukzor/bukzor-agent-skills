@@ -1,6 +1,6 @@
 ---
 name: llm-subtask
-description: "Agent MUST load on 'subtask'/'todo' commands, on multi-task work or mid-task questions, or when recording work for later: a todo, an idea, or what the next session should pick up, or on /session-start and /session-end"
+description: "Agent MUST load on 'subtask'/'todo' commands, on /session-start and /session-end, on multi-task work or mid-task questions, or when recording work for later: a todo, an idea, or what the next session should pick up"
 ---
 --- # workaround: anthropics/claude-code#13005
 default: subtask load
