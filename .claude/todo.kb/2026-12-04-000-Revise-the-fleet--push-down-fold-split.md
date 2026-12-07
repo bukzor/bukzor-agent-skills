@@ -143,14 +143,47 @@ Pushed down 2026-12-06, at the owner's go-ahead; `SKILL.md` 1774 words to
 ## Handoffs
 
 - Wave 1, measurement, changing no skill:
-  - [ ] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-000-measure-llm-subtask.md`
-  - [ ] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-001-measure-llm-kb.md`
-  - [ ] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-002-measure-llm-claims-kb.md`
-  - [ ] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-003-measure-llm-design-kb.md`
+  - [x] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-000-measure-llm-subtask.md` (cad1a63)
+  - [x] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-001-measure-llm-kb.md` (c512392)
+  - [x] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-002-measure-llm-claims-kb.md` (385041a)
+  - [x] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-003-measure-llm-design-kb.md` (38484f9)
   - [x] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-004-measure-claude-code-archeology.md` (1268cbb)
-  - [ ] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-005-measure-review-open-questions.md`
-  - [ ] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-006-measure-llm-must-read-kb.md`
-  - [ ] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-007-measure-subagent-handoffs.md`
+  - [x] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-005-measure-review-open-questions.md` (0fd93cb)
+  - [x] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-006-measure-llm-must-read-kb.md` (9f27971)
+  - [x] `2026-12-04-000-Revise-the-fleet--push-down-fold-split.kb/2026-12-06-007-measure-subagent-handoffs.md` (236e325)
+  All eight accepted 2026-12-06 (accepted: coordinator): each is a
+  measurement, and changed no skill. Read across them:
+
+  | skill | did its work unloaded | candidate push-down, words of body |
+  |---|---|---|
+  | `llm-subtask` | 31 of 215 sessions | 480 of 1150 |
+  | `llm-kb` | 71 against 60 loaded; 28 of the 71 read `SKILL.md` by path | 480 of 2230 |
+  | `llm-claims-kb` | 20 sessions against 73; 15 sub-agents against 12 | 1090 of 2930 |
+  | `llm-design-kb` | 19 against 19, since late August | 215 of 1160 |
+  | `claude-code-archeology` | 33 to 56 against 36 | 700 of 1560 |
+  | `review-open-questions` | 15 found, likely 30, against 34 | 290 of 1410 |
+  | `llm-must-read-kb` | 15 adds against 12 | 620 of 1765 |
+  | `subagent-handoffs` | 0 | 165 of 1410 |
+
+  - Seven of eight have a load gap, and in four it is as large as the
+    loads. The pilot's finding is the fleet's.
+  - A description is one of several things that load a skill. `/session-end`
+    is the largest loader of `llm-subtask` (82 of 220) and loads
+    `llm-design-kb` and `review-open-questions` too; `/align`, a project's
+    `CLAUDE.md`, a sub-agent's brief and a sibling skill account for more.
+    No description names these, and sub-agents miss most often.
+  - Agents read `SKILL.md` by path in place of loading it: 28 sessions for
+    `llm-kb`, 13 for `llm-claims-kb`, 7 for `llm-subtask`.
+  - No skill's loads fall into groups that share little. Nothing here
+    supports a split.
+  - Text nothing reads: `llm-subtask`'s three `reference.kb/` files, 0
+    reads; `llm-must-read-kb`'s `create-new-trigger.md`, 1146 words, 0
+    reads; `llm-kb`'s `before/writing-or-changing-a-jsonschema-file.md`,
+    1 read against 41 loads that wrote a schema.
+  - The units deduplicated forks differently, and every use marker sees
+    writing and not reading. The counts compare within a report better
+    than across them.
+
 - Wave 2, one unit per skill, written after the owner has ruled on that
   skill's report: correct its description, move the text the ruling names,
   test with a fresh agent
