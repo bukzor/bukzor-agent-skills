@@ -119,6 +119,18 @@ Occasions, as the agent classed each load from the prompt before it
 in chat, at the user's word, 6; a formalizing pass, 5; the skill's own
 upkeep, 4; the agent's own initiative on churn, 2.
 
+Pushed down 2026-12-06, at the owner's go-ahead; `SKILL.md` 1774 words to
+1597:
+
+- [x] Commands: the seven names stay in the body, since a name is how the
+      occasion is recognized; what each obliges is
+      `when/the-user-gives-a-claim-command.md`
+- [x] `(todo)`: the body keeps the example and one line; placing and
+      dropping it is `before/marking-a-claim-decided-but-unbuilt.md`
+- [ ] Theories' last third and Sigils' second-rendering paragraph: these
+      rest on where reading ends and writing begins, which the measurement
+      does not see. Unruled
+
 ## 0. Establish the occasions, then measure
 
 - [ ] For each skill, say what its occasions should be, from what the skill

@@ -122,14 +122,7 @@ A claim decided but not yet built takes a `(todo)` on its label:
 
     * XY! (todo) <- AB!: the island rule is ***
 
-The body already states the future state, so the mark grades the tense
-rather than restating it. It sits on the label and ahead of the arrows:
-past them it would read as a modifier of the last prior, whose tense is
-its own business. It touches neither the label -- which must survive the
-day the state ships -- nor the sigil, spent on the judge. When the state
-lands, drop the token; the line is already the descriptive sentence.
-Undecided stays plain `?` (an-open-question-needs-no-new-mark); in files
-the tense is `todo: true` (`Skill(llm-claims-kb)`).
+The mark grades the tense, and comes off when the state lands.
 
 ## Theories
 
@@ -196,24 +189,13 @@ finds every note in a render.
 
 ## Commands
 
-Marker commands (`Skill(llm-subtask)`); also act on your own initiative --
-the core's "when claims churn" is the trigger, not a user request.
-
-- `claim list` -- render the surviving ledger
-- `claim add XY: TEXT` -- add a claim; the colon survives here alone,
-  because what follows it *is* the claim line
-- `claim accept XY` -- the user's ruling; re-sign `XY!`, with a clause of
-  grounds (`XY?!` where evidence is still owed:
-  `skill.kb/must-read.kb/before/signing-a-claim.md`)
-- `claim contest XY` -- reopen; mark `XY?`
-- `claim retract XY` -- retract and propagate
-- `claim certify XY` -- name an executable check, run it; on success the
-  claim goes bare, suffixed `-- certified(CHECK)`
-- `claim flush` -- end-of-context extraction
+`claim list`, `add`, `accept`, `contest`, `retract`, `certify` and `flush`
+are marker commands (`Skill(llm-subtask)`); what each obliges is
+`skill.kb/must-read.kb/when/the-user-gives-a-claim-command.md`. Also act
+on your own initiative -- the core's "when claims churn" is the trigger,
+not a user request.
 
 Render a ledger as one nested list, one claim per line, in ASCII (`<-`).
-The last three commands each carry a rule in the bank; `ls` it rather
-than guessing.
 
 Why the notation is shaped this way, and
 where to argue with it: `design.claims.md`.
