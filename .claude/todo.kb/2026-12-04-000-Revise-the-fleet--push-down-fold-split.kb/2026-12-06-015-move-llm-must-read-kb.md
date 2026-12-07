@@ -1,6 +1,6 @@
 ---
 managed-by: Skill(llm-subtask)
-status: open
+status: done
 required-reading:
   - CLAUDE.md
   - 2026-12-06-006-measure-llm-must-read-kb.md
@@ -26,8 +26,30 @@ Not in this unit: "Adoption" (5 of 20 loads, a quarter, so over the owner's bar)
 
 ## Steps
 
+- [x] Create bank, stanza, two entries; delete reference.kb; repoint; validate
+
 ## Decisions
+
+- Stanza placed right after the H1, verbatim from "Skill scope".
+- File Format's "~50 lines" sentence now names the entry path instead of the
+  removed section title (the pointer the brief called for).
+- In the aliasing entry, "(next section)" became "(see `when/a-trigger-body-outgrows-its-trigger.md`)": the only wording change, because the section it pointed at is a sibling file now.
+- Composition entry gets no added occasion sentence; its first sentence already is the occasion.
+- Deleted all of `reference.kb/` including its CLAUDE.md (it governed only the deleted file). Live links to `create-new-trigger.md`: none.
 
 ## Open Questions
 
+- Stale mentions of `create-new-trigger.md` remain in
+  `llm-must-read-kb/.claude/todo.md` and `.claude/todo.kb/2026-05-15-000-must-read-slash-command.md` (a todo whose blocker was that file), and in `llm-kb/migrations.kb/.../old_paths.py` (outside scope, a path list). Not edited.
+- ADR `docs/dev/adr/2026-08-29-001-No-aliasing...` line 123 says "No aliasing" section in the same file; historical, outside scope.
+
 ## Final report
+
+`wc -w SKILL.md`: 1765 -> 1570 (includes +~75 for the stanza).
+
+- No aliasing -> `skill.kb/must-read.kb/before/giving-an-entry-a-second-name.md`, ~190 words
+- Composition with `procedures.kb/` -> `skill.kb/must-read.kb/when/a-trigger-body-outgrows-its-trigger.md`, ~85 words
+- Deleted `skill.kb/reference.kb/` (create-new-trigger.md 1146 words + CLAUDE.md)
+- Bank created; IMPERATIVE stanza added to SKILL.md.
+
+Not done: nothing. Validation: `llm.kb-validate` 66 files, 0 errors; validate-links 0 broken (needs an absolute path; the relative one crashes).

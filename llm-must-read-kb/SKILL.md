@@ -12,6 +12,16 @@ setup: |
 
 # Must-Read Trigger Banks
 
+> **IMPERATIVE:**
+>
+> Your FIRST action when this skill loads MUST be:
+> `Bash("ls -RF skill.kb/must-read.kb/")`
+>
+> That listing is an index of triggers: each filename names the occasion to
+> read it. Walk it while planning, before ANY action, and read every entry
+> whose trigger matches the work at hand — `before/` entries must be read
+> *before* the action they name, not alongside it.
+
 Extends `Skill(llm-kb)` with a **prescribed access pattern**: a `.kb/`
 whose entries are consulted by *triggered conditional read*, not by free
 query. Filename names the trigger; body holds the directives.
@@ -97,7 +107,7 @@ agent confirm the match before reading further.}
   must self-orient the reader.
 - **Keep bodies short.** A trigger file that exceeds ~50 lines is a
   signal that the method belongs in a shared `procedures.kb/` (see
-  "Composition with procedures.kb/").
+  `skill.kb/must-read.kb/when/a-trigger-body-outgrows-its-trigger.md`).
 - **State the trigger condition in prose**, even though the filename
   encodes it. Filenames slug; bodies disambiguate.
 
@@ -144,51 +154,6 @@ must-read.kb/before/lazy-loading/commands.md
 The juncture verb (`before`/`after`/`when`) stays at the top; nested
 dirs add a topic axis. Don't sub-nest `.kb/` directories — the trigger
 slug, not the directory shape, carries the categorization.
-
-## No aliasing
-
-Do not give one body multiple filenames, by symlink or copy. Every
-alias is its own row in the index: the scan surfaces each name, the
-agent reads each match, and the same body lands in context once per
-alias. Copies add drift on top of the duplication.
-
-When one body seems to serve several triggers:
-
-- **Broaden the canonical slug** until it names the whole family
-  (`before/modifying-production-data.md`, not per-variant delete/
-  update/insert names) — but only while it stays concrete. A slug of
-  action verbs fires; an abstract description of the situation gets
-  scanned past.
-- **Keep the name that fires.** When one variant's slug has proven to
-  trigger reads and the broader description hasn't, effectiveness
-  outranks incumbency: the proven name becomes canonical.
-- **Name the remaining occasions in the body's opening prose**, where
-  the H1 restates the trigger — the slug fires the read; prose
-  carries the variants a slug cannot.
-- **Two occasions with no honest broader name are two entries.** If
-  they share method, factor it into `procedures.kb/` (next section)
-  and keep each trigger file a thin pointer.
-
-## Composition with `procedures.kb/`
-
-When a trigger's method is shared across triggers, or long enough to
-deserve its own file, factor it out:
-
-```
-skill.kb/
-├── must-read.kb/
-│   ├── before/marking-kb-work-done.md   ─ "run the validation pass"
-│   └── after/creating-or-editing-kb-files.md  ─ "run the quality passes"
-├── quality-passes.kb/
-│   ├── claudemd-enumeration.md
-│   └── per-file-scope.md
-└── procedures.kb/
-    └── validation.md
-```
-
-Trigger file says **when**; procedure file says **how**. The trigger
-references the procedure by path. Multiple triggers can reference one
-procedure (deduplication).
 
 ## Scopes (Homes)
 
