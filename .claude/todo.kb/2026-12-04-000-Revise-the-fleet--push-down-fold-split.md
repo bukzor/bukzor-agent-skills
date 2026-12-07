@@ -168,6 +168,31 @@ them, stand only as far as this audit leaves them.
 `../../docs/dev/claims.kb/design.claims.kb/authorship.kb/descriptions-are-triggers.md`
 is the rule a description is held to.
 
+## Where the words are paid, measured 2026-12-06
+
+Top-level sessions that loaded each skill, over all 1145 transcripts
+(`trash/pilot/fleet.py`), times today's body. The product is the order to
+work in: three skills pay more than the other twenty together.
+
+| skill | sessions | body, words | sessions x words |
+|---|---|---|---|
+| `llm-subtask` | 214 | 1234 | 264k |
+| `llm-kb` | 117 | 2234 | 261k |
+| `llm-claims-kb` | 69 | 2930 | 202k |
+| `llm-design-kb` | 70 | 1158 | 81k |
+| `claude-code-archeology` | 43 | 1560 | 67k |
+| `llm-collab` | 152 | 434 | 66k |
+| `review-open-questions` | 35 | 1483 | 52k |
+| `llm-claims` | 28 | 1600 | 45k |
+| `llm-discourse-graph` | 33 | 951 | 31k |
+| `llm-must-read-kb` | 16 | 1765 | 28k |
+| `llm-sessions` | 42 | 561 | 24k |
+| `subagent-handoffs` | 14 | 1412 | 20k |
+| `formalize` | 11 | 1011 | 11k |
+
+The rest are under 6k each. A body's size today stands in for its size at
+each past load, which it was not.
+
 ## 1. Push down, by LOAD_COST
 
 Text moves to the tier that loads least often and still reaches the agent
