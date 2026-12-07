@@ -1,3 +1,9 @@
+--- # workaround: anthropics/claude-code#13003
+triggers:
+    - when: writing or amending
+      read: Skill(llm-design-kb)
+---
+
 # design.kb -- where a new file goes
 
 One claim per file, under the rung whose question it answers. The

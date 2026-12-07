@@ -96,23 +96,11 @@ At the **second contending answer** the question takes the
 decision-point shape (`Skill(llm-kb)`): `$ITEM.md` poses the question,
 `$ITEM.kb/` holds one file per candidate, chosen and declined alike.
 
-## Persist: copy the skeleton, then file
+## Persist: file the ledger
 
-The default home is `docs/dev/claims.kb/`, which leaves room for the
-several ledgers a project accumulates. Bootstrap it by copying this
-skill's `skeleton/` wholesale:
-
-```bash
-cp -r <this-skill>/skeleton/docs/dev/claims.kb docs/dev/
-```
-
-That lands `design.md` beside `design.kb/`, the six rung theories with
-their questions and `why:` arrows, a `technical-policy.kb/` for
-cross-cutting imperatives, and a bound schema for each collection. The
-rungs arrive `standing: open` -- they are the questions, not answers,
-and answering them is the first act. Each empty collection holds a
-`.keepme` explaining itself; delete it when the first claim lands, and
-delete any rung the project does not want.
+The default home is `docs/dev/claims.kb/`. Where no
+`claims.kb/design.md` exists yet, start from the skeleton:
+`skill.kb/must-read.kb/when/starting-a-design-record-where-none-exists.md`.
 
 Then file the reviewed ledger per `Skill(llm-claims-kb)`: one claim
 per file, standing in frontmatter, arrows as `why:`. The operation
@@ -140,12 +128,6 @@ hold the record to what is now true:
 
 ## In unledgered prose
 
-Documents outside the ledger -- READMEs, contracts, synthesis files --
-carry the same tense distinction as callouts: `> [!TODO]` for decided
-but unbuilt, `> [!QUESTION]` for undecided, undecorated prose for what
-ships today. Never implement a `[!QUESTION]`: an agent that builds an
-open question has shipped an unratified guess.
-
-They are the ledger's poor relation, and a churning callout is the
-signal to promote the document's claims into the ledger, where they
-gain a judge and a ground.
+Documents outside the ledger carry the same tense callouts. Never
+implement a `[!QUESTION]`: an agent that builds an open question has
+shipped an unratified guess.
