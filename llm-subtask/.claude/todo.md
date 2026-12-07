@@ -38,7 +38,7 @@ cost-benefit-sweh:
         locally — green in the repo, absent from the list the owner
         chooses from. Worked instance:
         `private.meta-reasoning-corpus` devlog `2026-08-28-003`
-  - [ ] `todo clear` greps a closed item's key phrase before deleting
+  - [ ] `todo gc` greps a closed item's key phrase before deleting
         it; extend that to the item's declined alternatives and
         revisit conditions, which carry different phrases. A discharged
         todo took `Revisit once a remote exists — pushed is a fine

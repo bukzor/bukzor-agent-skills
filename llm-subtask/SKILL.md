@@ -56,7 +56,7 @@ Mostly notional, only reified on demand.
 - `subtask prepend` -- Signal priority shift, refocus on new work stream
 - `subtask append` -- Queue a subtask *behind all current work*; chat-local, nothing written to a file
 - `subtask pop` -- Mark current subtask complete
-- `subtask list` -- Enumerate pending work from conversation context
+- `subtask list` -- Enumerate the session's work from conversation context: done, in flight, pending
 
 ### Persistent (Tier 2 & 3)
 
@@ -71,7 +71,7 @@ Mostly notional, only reified on demand.
 - `todo append` -- Append a task
 - `todo pop` -- Mark the current task (should be first) as complete
 - `todo list` -- Read and display `.claude/todo.md`
-- `todo clear`
+- `todo gc`
     1. for each `[x]` item, grep devlog for its key phrase
     2. if no match, ask user before removing
     3. also delete completed `todo.kb/` files
@@ -138,7 +138,7 @@ Nest prerequisites under goals. Children complete before parent.
 
 ## Example: subtask list
 
-When user requests `subtask list`, enumerate pending work from conversation context using markdown list format with status indicators.
+When user requests `subtask list`, enumerate the session's work from conversation context -- where it started, what is done, what is pending -- using markdown list format with status indicators.
 
 **Important:** Wrap task lists in a "code fence" to prevent the client from
 stripping status indicators. Without a code fence, `- [x]` and `- [ ]` are
@@ -171,7 +171,7 @@ Example output:
 
 Suggest `subtask save` when user says "done", "wrap up", "gotta go", or "that's all".
 
-Suggest `todo clear` when `[x]` items outnumber `[ ]` items in todo.md.
+Suggest `todo gc` when `[x]` items outnumber `[ ]` items in todo.md.
 
 ## Architecture Decisions
 

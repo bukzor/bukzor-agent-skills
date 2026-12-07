@@ -229,6 +229,29 @@ Pushed down 2026-12-06, at the owner's go-ahead; `SKILL.md` 1774 words to
     remarked on it
 - Folds and splits (sections 2 and 3): no report supports a split
 
+## Rulings, 2026-12-07
+
+> [!@bukzor] 2026-12-07, 29047d18, sensatim
+
+- The 2026-08-27 record and the 2026-12-04 ledger-root triggers both
+  stand. `llm-kb` gets no trigger
+- `llm-must-read-kb`: editing an entry's body is outside its occasion
+- `subagent-handoffs`: widening its description to delegated work of any
+  kind is tentatively accepted, and not applied here. The skill is being
+  rewritten by session 31fbe1b1 (`llm-collab-review`); its report,
+  `2026-12-06-007-measure-subagent-handoffs.md`, is kept for that session
+- `llm-subtask`: the command is `todo gc` (remove what is no longer
+  relevant), not `todo clear`. `subtask list` covers the whole session:
+  where it started, what is done, what is pending
+- The reports' questions about how to weigh the data and about unchecked
+  harm are closed as recorded
+- Ledger layout: `llm-claims-kb/.claude/todo.kb/2026-12-07-000-Theories-are-plain-directories.md`
+
+Unruled: the fold of `review-open-questions`; the held-back push-down
+candidates; two project `CLAUDE.md` files that still declare `llm-kb`
+(`~/.vim`, mitmproxy). The other seven reports are removed (`git log --
+'*2026-12-04-000-Revise*.kb/'`).
+
 ## The move threshold, derived
 
 > [!DRAFT] agent-authored 2026-12-07, 29047d18, vetoable. Replaces the
