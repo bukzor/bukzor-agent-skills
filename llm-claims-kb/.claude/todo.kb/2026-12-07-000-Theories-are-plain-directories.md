@@ -1,0 +1,50 @@
+---
+managed-by: Skill(llm-subtask)
+status: open
+---
+
+# Theories are plain directories
+
+**Priority:** High -- every ledger written in the old form is one more to migrate
+**Complexity:** Medium -- mechanical per ledger, but about 230 references in this repo alone
+**Context:** 2026-12-07, session 29047d18. The ruling is the `[!@bukzor]`
+callout in `../../SKILL.md`, "Layout".
+
+## Problem Statement
+
+A theory was `X.md` beside `X.kb/`, with an `X.jsonschema.yaml` stub beside
+that. Of 73 such stubs in this repo's ledgers, 70 only point back at the claim
+schema. The owner ruled that a ledger has no `.kb` inside it unless the schema
+changes there: a theory is `X.md` beside a plain `X/`.
+
+## Implementation Steps
+
+- [x] State the rule in `SKILL.md` and
+      `skill.kb/must-read.kb/before/giving-a-claim-its-own-directory.md`
+- [x] `ledger.py` reads both forms; every existing ledger flattens to the same
+      text as before
+- [ ] `skeleton/` here and `llm-design-kb/skeleton/`: plain theories. The
+      design skeleton's `technical-policy.kb/` keeps its suffix
+- [ ] `Skill(llm-kb)`: say that a ledger is the exception to "what elaborates
+      `X.md` goes under `X.kb/`", or point at this skill for it
+- [ ] Migrate this repo's ledgers one at a time: `git mv`, delete the stubs,
+      sweep `why:` and prose references (`SKILL.md`, "Renames"). The six
+      `design.claims.kb/` become `design/` in the same move
+- [ ] The scans in the quality passes and in `SKILL.md` that name
+      `<name>.claims.kb/` or `*.kb` paths
+- [ ] Ledgers in other repos, and paths into this repo's ledgers from
+      `~/.claude`
+
+## Open Questions
+
+- An open theory used to be `X.kb/` with no `.md`. It now needs its `.md`
+  with `standing: open`. Does any ledger have one to convert?
+- `dot` labels a cluster with the directory's name, so a plain theory is
+  drawn without `.kb`. Fine, or should the drawing mark theories otherwise?
+
+## Success Criteria
+
+- [ ] `find . -path '*claims.kb/*' -name '*.kb'` lists only directories whose
+      schema differs from the ledger's
+- [ ] `llm.kb-validate` and `uv run pytest` pass; `llm-claims-kb-graph` reports
+      no dangling `why:` in any ledger

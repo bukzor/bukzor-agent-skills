@@ -6,7 +6,7 @@ A claim may take a directory of its own: `<slug>/LABEL.md`, the slug
 kebab-case for the locus (llm-kb's self-describing name), the stem the
 label exactly, so one path shows both handles and a `why:` line reads as
 a citation without opening the file. A theory the same way,
-`<slug>/LABEL.md` beside `<slug>/LABEL.kb/` and `<slug>/LABEL.jsonschema.yaml`,
+`<slug>/LABEL.md` beside `<slug>/LABEL/`,
 its slug the ontology's locus rather than its label lowercased. A plain
 directory inside a collection is a prefix on the names of what it holds,
 never a boundary: the claim is named `<slug>/LABEL`, is confined to the

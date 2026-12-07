@@ -2,6 +2,7 @@
 managed-by: Skill(llm-subtask)
 ---
 
+- [~] <https:todo.kb/2026-12-07-000-Theories-are-plain-directories.md>
 - [x] Ledger auto-discovery misses the scoped-bare form ruled below.
       `mentions.py:43` and `ownership.py:70` both walk
       `rglob("*.claims.kb")`, which cannot match a directory named

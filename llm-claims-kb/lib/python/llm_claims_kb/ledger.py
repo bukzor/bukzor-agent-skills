@@ -4,16 +4,18 @@ One claim per file, label and standing in frontmatter
 (`jsonschema/claim.jsonschema.yaml`). A theory is one of those claims and not
 a second kind of thing: `<theory>.md` states the ontology in its body and its
 `ontology:`, its `why:` names the priors, and the claims confined to it are
-the sibling `<theory>.kb/`.
+the sibling directory `<theory>/`.
 
-One rule holds at every depth -- a `.md` beside a `.kb/` of the same name
+One rule holds at every depth -- a `.md` beside a directory of the same name
 defines that theory, a `.md` alone is a claim -- so the shape nests without
 limit, and the ledger itself is the outermost instance of it:
-`<name>.claims.md` is the defining claim of `<name>.claims.kb/`.
+`<name>.claims.md` is the defining claim of `<name>.claims.kb/`. Inside a
+ledger the directory is plain unless the schema changes there; `<theory>.kb/`
+is that case, and the form every theory took before 2026-12-07. Both are read.
 
-A plain directory inside a collection is a prefix on the names of what it
+A plain directory with no `.md` beside it is a prefix on the names of what it
 holds, not a boundary: `<slug>/LABEL.md` is one claim named `<slug>/LABEL`,
-and a `.kb/` under a plain directory is a theory of the collection above.
+and a theory under such a directory is a theory of the collection above.
 A file there is named for its label, so the path shows both handles at
 once. One git ignores is scratch and not read.
 
@@ -194,15 +196,23 @@ def claim_id(origin: Path, path: Path) -> str:
     return "/".join([*directories, relative.stem])
 
 
+def is_theory_directory(directory: Path) -> bool:
+    """A directory whose claims are confined to a theory of their own: a
+    `.kb/`, or a plain directory with its defining claim beside it."""
+    return directory.name.endswith(".kb") or (
+        directory.parent / f"{directory.name}.md"
+    ).is_file()
+
+
 def collection_of(origin: Path, path: Path) -> Path | None:
     """The collection a file of this ledger is a member of, or None for the
     ledger's own defining claim, which sits beside the root.
 
-    Read from the nearest `.kb/` above, through any plain directories
-    between: those are prefixes on their members' names, not boundaries.
+    Read from the nearest theory directory above, through any prefix
+    directories between: those are not boundaries.
     """
     for parent in path.parents:
-        if parent.name.endswith(".kb"):
+        if is_theory_directory(parent):
             return parent
         if os.path.normpath(parent) == os.path.normpath(origin):
             return None
@@ -275,8 +285,8 @@ def read_claim(origin: Path, path: Path) -> Claim:
     assert isinstance(ontology, list), ontology
     assert isinstance(non_claim_tokens, list), non_claim_tokens
     assert stale_when is None or isinstance(stale_when, str), stale_when
-    if not path.parent.name.endswith(".kb") and collection_of(origin, path) is not None:
-        # Under a plain directory the path is the label's home: `<slug>/LABEL.md`.
+    if not is_theory_directory(path.parent) and collection_of(origin, path) is not None:
+        # Under a prefix directory the path is the label's home: `<slug>/LABEL.md`.
         assert path.stem == label, (path, label)
     return Claim(
         id=claim_id(origin, path),
@@ -319,6 +329,7 @@ def read_theory(origin: Path, collection: Path) -> Theory:
         if md.name != "CLAUDE.md"
         and not md.name.startswith(".")
         and not (md.parent / f"{md.stem}.kb").is_dir()
+        and not (md.parent / md.stem).is_dir()
     ]
     return Theory(
         name=claim_id(origin, defining),
@@ -330,13 +341,13 @@ def read_theory(origin: Path, collection: Path) -> Theory:
 
 
 def plain_directories(collection: Path) -> tuple[Path, ...]:
-    """The subdirectories that are neither collections nor conventions
+    """The subdirectories that are neither theories nor conventions
     (dotted), less what git ignores."""
     plain = sorted(
         child
         for child in collection.iterdir()
         if child.is_dir()
-        and not child.name.endswith(".kb")
+        and not is_theory_directory(child)
         and not child.name.startswith(".")
     )
     return tuple(corpus(collection, plain))
@@ -351,8 +362,15 @@ def members(collection: Path) -> tuple[Path, ...]:
 
 
 def collections_in(collection: Path) -> tuple[Path, ...]:
-    """Every `.kb/` a collection holds, directly or under plain directories."""
-    found = sorted(collection.glob("*.kb"))
+    """Every theory directory a collection holds, directly or under prefix
+    directories."""
+    found = sorted(
+        child
+        for child in collection.iterdir()
+        if child.is_dir()
+        and is_theory_directory(child)
+        and not child.name.startswith(".")
+    )
     for plain in plain_directories(collection):
         found += collections_in(plain)
     return tuple(found)

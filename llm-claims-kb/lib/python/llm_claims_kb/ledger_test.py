@@ -125,3 +125,45 @@ class DescribeSlugDirectories:
         write(root / "trash" / "SCRATCH.md", claim("SCRATCH"))
 
         assert "SCRATCH" not in {claim.label for claim in read_ledger(root).claims}
+
+
+class DescribePlainTheories:
+    """A theory's directory is plain: `X.md` beside `X/` defines it, and its
+    claims are named in prose like any others. `X.kb/` is still read, for the
+    theory whose schema changes and for ledgers that predate the plain form."""
+
+    def ledger(self, tmp_path: Path) -> Path:
+        root = tmp_path / "claims.kb"
+        write(tmp_path / "claims.jsonschema.yaml", LEDGER_SCHEMA)
+        write(tmp_path / "claims.md", "---\nlabel: ROOT\nstanding: bare\nontology: [x]\n---\n\n# Root\n")
+        write(root / "design.md", claim("DESIGN"))
+        write(root / "design" / "purpose.md", claim("PURPOSE"))
+        write(root / "design" / "purpose" / "a-ledger-is-cheap.md", claim("CHEAP", "../purpose.md"))
+        write(root / "design" / "a-plain-claim.md", claim("PLAIN"))
+        write(root / "policy.md", claim("POLICY"))
+        write(root / "policy.kb" / "never-stash.md", claim("NO_STASH"))
+        return root
+
+    def it_reads_a_plain_directory_beside_its_claim_as_a_theory(self, tmp_path: Path):
+        from .ledger import read_ledger
+
+        ledger = read_ledger(self.ledger(tmp_path))
+        assert [theory.name for theory in ledger.theories] == [
+            "claims",
+            "claims/design",
+            "claims/design/purpose",
+            "claims/policy",
+        ]
+
+    def it_confines_each_claim_to_the_nearest_theory(self, tmp_path: Path):
+        from .ledger import read_ledger
+
+        ledger = read_ledger(self.ledger(tmp_path))
+        scopes = {claim.label: claim.scope for theory in ledger.theories for claim in theory.claims}
+        assert scopes == {
+            "PLAIN": "claims/design",
+            "CHEAP": "claims/design/purpose",
+            "NO_STASH": "claims/policy",
+        }
+        defining = {theory.defining.label: theory.container for theory in ledger.theories if theory.defining}
+        assert defining == {"ROOT": "", "DESIGN": "claims", "PURPOSE": "claims/design", "POLICY": "claims"}

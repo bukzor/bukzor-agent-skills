@@ -38,15 +38,16 @@ restated here; this skill maps it onto a directory.
 | `(todo)` on the label (decided, not yet built) | `todo:` -- boolean, default false; dropped when the state lands, the label never moves |
 | the user's words, quoted | `> [!@bukzor] <address>` in the body, quoting the owner *sensatim* (rather than verbatim) at that address (`<session>#L<n>` or an owner commit), never paraphrased; the agent's own composition is `> [!DRAFT] <address>`, naming the callouts it derives from |
 | restating a label | editing the file; the git diff's `-` is the strikethrough |
-| a theory | a claim like any other -- `<theory>.md`, carrying `ontology:`, `non-claim-tokens:` and `stale-when:`, beside the `<theory>.kb/` its words admit; `why:` are its priors |
-| indentation | the tree: what a `.kb/` holds is nested under the claim naming it, at any depth |
+| a theory | a claim like any other -- `<theory>.md`, carrying `ontology:`, `non-claim-tokens:` and `stale-when:`, beside the `<theory>/` directory its words admit; `why:` are its priors |
+| indentation | the tree: what a theory's directory holds is nested under the claim naming it, at any depth |
 | `claim list` | `ls`; the standing scan is `grep -rH '^standing:' <name>.claims.kb/`, recursive so theories answer too; the verdict scan is `grep -rl 'verdict:'` |
 
 Schema: `jsonschema/claim.jsonschema.yaml`. Link or copy it next to
-each ledger and `$ref` it from a per-collection schema. A theory whose
-claims are imperatives (conventionally `technical-policy.kb/`) binds
-`jsonschema/policy.jsonschema.yaml` instead -- the claim schema plus
-`force:` (RFC 2119), whose `#force` anchor is borrowable alone.
+each ledger and `$ref` it from the ledger's one schema, which governs
+every plain directory inside. A theory whose claims are imperatives
+(conventionally `technical-policy.kb/`) changes schema, so it keeps the
+suffix and binds `jsonschema/policy.jsonschema.yaml` -- the claim schema
+plus `force:` (RFC 2119), whose `#force` anchor is borrowable alone.
 
 A claims.kb is a `.kb` written in the notation: `Skill(llm-kb)`'s quality
 passes and maintenance rules apply to it wholesale, and so do
@@ -58,8 +59,9 @@ which runs `Skill(llm-kb)`'s and `Skill(llm-claims)`'s first.
 
 ## Layout
 
-One rule, every level: `X.md` beside `X.kb/` defines that theory, `X.md`
-alone is a claim of the theory it sits in. So the ledger's top file is
+One rule, every level: `X.md` beside a directory `X/` defines that
+theory, `X.md` alone is a claim of the theory it sits in, and `X/` alone
+is a prefix on the names of what it holds. So the ledger's top file is
 both roles at once -- the defining claim and the prose roll-up, one
 file, claim frontmatter over roll-up prose, carrying the poset and the
 scan commands -- and a theory holds theories the same way it holds
@@ -77,32 +79,46 @@ A session handed a path into a ledger meets no skill description, and
 39 past sessions wrote claim files with neither skill loaded. A new
 ledger starts from `skeleton/claims.kb/CLAUDE.md`, which carries them.
 
+> [!@bukzor] 2026-12-07, 29047d18, sensatim: the claims schema governs
+> a claims kb and everything within it that is not a kb, so a ledger has
+> no `.kb` inside it unless the schema changes there. A sub-kb that is
+> not meant as claims is allowed, per `Skill(llm-kb)`.
+
+So a theory's directory is plain, and needs no schema file of its own.
+A `.kb/` inside a ledger says the type changes: a theory of imperatives,
+or a collection that holds no claims, each with its
+`X.jsonschema.yaml` beside it. This is the ledger's exception to
+`Skill(llm-kb)`'s rule that what elaborates `X.md` goes under `X.kb/`.
+
+> [!DRAFT] agent-authored 2026-12-07, 29047d18, vetoable
+
+Ledgers written before this ruling have `X.kb/` on every theory, with a
+schema stub beside it. Read those as theories, and add no new one in
+that form. The tools read both. The migration is
+`.claude/todo.kb/2026-12-07-000-Theories-are-plain-directories.md`.
+
 The ledger's name follows its scope: `<name>.claims.kb/` where a
 subject token is needed, bare `claims.md` + `claims.kb/` inside a scope
 that already supplies the subject -- a source's `sources.kb/X.kb/`,
 say. Third case: the children of a bare `claims.kb/` take bare subject
-tokens -- `claims.kb/design.md` + `design.kb/`, never
+tokens -- `claims.kb/design.md` + `claims.kb/design/`, never
 `claims.kb/design.claims.kb/` -- because the container already supplied
 the word "claims" and a name repeats no token its container supplies.
 
 A claim may take a directory of its own, `<slug>/LABEL.md`: `skill.kb/must-read.kb/before/giving-a-claim-its-own-directory.md`.
 
-`X.kb/` alone, with the `.md` not yet written, is legal and means one
-thing only: an **open theory**. It stipulates no words, so its claims
-are confined to what the collections above it admit, and it renders and
-is cited `LABEL?` until someone defines and signs it. What it never
-means is a folder -- a ledger has no directory that is merely tidy, and
-a collection whose claims need no words of their own belongs in its
-parent.
+An **open theory** has its `.md` like any other: `standing: open`, and
+no `ontology:` yet. It stipulates no words, so its claims are confined
+to what the theories above it admit, and it renders and is cited
+`LABEL?` until someone defines and signs it. A directory with no `.md`
+beside it is never a theory, and a theory whose claims need no words of
+their own belongs in its parent.
 
 On disk a theory costs a directory and a header, so the
 split-for-the-reader move (`skill.kb/reference.kb/theories.md` in
 `Skill(llm-claims)`) is even cheaper here than in chat:
 auxiliary theories that simplify a citing theory's claims are
 encouraged, not exceptional.
-
-Worked instance: `../llm-claims/claims.kb/design.claims.kb/` -- the
-notation's own design, kept in this form.
 
 ## Claim bodies
 

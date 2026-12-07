@@ -146,7 +146,7 @@ def dot_claims(ledger: Ledger, rankdir: str) -> str:
         # The defining claim is drawn inside the cluster it names: it is a
         # claim, and the reader who wants the ontology wants it in place.
         lines.append(f'  subgraph "cluster_{theory.name}" {{')
-        lines.append(f'    label="{theory.stem}.kb"; color=gray75; style=rounded;')
+        lines.append(f'    label="{theory.path.name}"; color=gray75; style=rounded;')
         lines += [
             f'    "{claim.id}" [label={node_label(claim)}, color="{COLOR[claim.standing]}", URL="{claim.url}", tooltip="{node_tooltip(claim)}"];'
             for claim in (*filter(None, [theory.defining]), *theory.claims)
