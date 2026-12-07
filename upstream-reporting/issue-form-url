@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""Print a prefilled GitHub issue-form link built from a draft, and check it.
+
+The draft's header holds `repo: OWNER/REPO` and `template: NAME.yml`; a line of
+70 `=` ends the header; then one `## <field-id>` section per form field (and
+`## title`). An empty section stays out of the link: it is the user's to write,
+and GitHub reverts edits to a prefilled field.
+
+Checks, on stderr: section ids the form lacks, the form's required fields the
+draft lacks, and whether GitHub takes the link (too long answers 414 or 500).
+Exits nonzero if any check fails.
+
+    issue-form-url DRAFT.md
+"""
+
+import base64
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+from urllib.parse import quote, urlencode
+
+
+def form(repo: str, template: str) -> tuple[set[str], set[str], set[str]]:
+    """The form's field ids, those it requires, and its checkboxes."""
+    raw = subprocess.run(
+        ["gh", "api", f"repos/{repo}/contents/.github/ISSUE_TEMPLATE/{template}"],
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout
+    yml = base64.b64decode(json.loads(raw)["content"]).decode()
+    ids: set[str] = set()
+    required: set[str] = set()
+    boxes: set[str] = set()
+    for block in re.split(r"^\s*- type:", yml, flags=re.M)[1:]:
+        if m := re.search(r"^\s*id:\s*(\S+)", block, re.M):
+            ids.add(m[1])
+            if block.lstrip().startswith("checkboxes"):
+                boxes.add(m[1])
+                continue
+            if re.search(r"^\s*required:\s*true", block, re.M):
+                required.add(m[1])
+    return ids, required, boxes
+
+
+def status(url: str) -> str:
+    return subprocess.run(
+        ["curl", "-sS", "-o", "/dev/null", "-w", "%{http_code}", url],
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout
+
+
+def main(path: str) -> int:
+    head, rule, body = Path(path).read_text().partition("=" * 70)
+    assert rule, f"{path}: no line of 70 '=' after the header"
+    meta = dict(re.findall(r"^(repo|template):\s*(\S+)", head, re.M))
+    repo, template = meta["repo"], meta["template"]
+    sections = {
+        m[1]: m[2].strip()
+        for m in re.finditer(r"^## (\S+)\n(.*?)(?=^## |\Z)", body, re.M | re.S)
+    }
+    filled = {k: v for k, v in sections.items() if v}
+    url = f"https://github.com/{repo}/issues/new?" + urlencode(
+        {"template": template, **filled}, quote_via=quote
+    )
+    ids, required, boxes = form(repo, template)
+    unknown = sorted(set(sections) - ids - {"title"})
+    missing = sorted(required - set(sections))
+    code = status(url)
+    print(url)
+    note = sys.stderr.write
+    note(f"{len(url)} chars; GitHub answers {code} (302 or 200 is good)\n")
+    note(f"left for the user: {sorted(set(sections) - set(filled)) or 'none'}\n")
+    if boxes:
+        note(f"for the user to tick: {sorted(boxes)}\n")
+    if unknown:
+        note(f"not fields of {template}: {unknown}\n")
+    if missing:
+        note(f"required by {template}, absent here: {missing}\n")
+    return int(bool(unknown or missing or code not in {"200", "302"}))
+
+
+if __name__ == "__main__":
+    sys.exit(main(*sys.argv[1:]))
