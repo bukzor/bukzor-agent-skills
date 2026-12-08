@@ -42,8 +42,9 @@ from .ledger import (
     read_ledger,
 )
 
-# A claim file as a claim body cites one: `foo.md`, `../bar.kb/foo.md`.
-CITE = re.compile(r"(?:\.\./)*(?:[a-z0-9-]+\.kb/)?[a-z0-9-]+\.md")
+# A claim file as a claim body cites one: `foo.md`, `../bar/foo.md` (a theory's
+# plain directory), `../bar.kb/foo.md` (the older form).
+CITE = re.compile(r"(?:\.\./)*(?:[a-z0-9-]+(?:\.kb)?/)?[a-z0-9-]+\.md")
 
 # Enough notation to act on the paste without the skill loaded: a ledger's
 # own FRESH_READER and SELF_CONTAINED claims apply to the ledger's transport

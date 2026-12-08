@@ -1,8 +1,8 @@
 # llm-kb
 
-`claims.kb/design.claims.kb/` is a claim ledger in the file form,
+`claims.kb/design/` is a claim ledger in the file form,
 `Skill(llm-claims-kb)`: one claim per file, `label:` and `standing:` in
-frontmatter, `design.claims.md` the entry point. It holds what is
+frontmatter, `claims.kb/design.md` the entry point. It holds what is
 committed-but-contestable and what is still open about the kb pattern
 itself.
 

@@ -16,7 +16,7 @@ files" prose in SKILL.md, that's a signal to add a
 
 ## What changes warrant which artifact
 
-- **Claim ledger** (`claims.kb/design.claims.kb/`): any change to
+- **Claim ledger** (`claims.kb/design/`): any change to
   user-observable contracts — juncture semantics
   (`before/`/`after/`/`when/`/`while/`), filename slug rules, the
   "Required Reading" stanza wording, the directory name itself, what

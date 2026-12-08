@@ -45,3 +45,26 @@ class DescribeHeldOpenClaims:
         text = flatten(read_ledger(self.ledger(tmp_path)), tmp_path)
 
         assert "DD <- QQ? AH?+ UH?!:" in text
+
+
+class DescribeProseCites:
+    """A claim body cites a claim file by path; the paste has no files, so the
+    cite reads back as the label, whether the theory's directory is plain or
+    carries the older `.kb` suffix."""
+
+    def it_reads_a_cite_through_a_plain_theory_directory_as_a_label(
+        self, tmp_path: Path
+    ):
+        kb = tmp_path / "x.claims.kb"
+        (tmp_path / "x.claims.md").write_text(
+            "---\nlabel: ROOT\nstanding: user\nontology: [x]\n---\n\n# Root\n\nRoot.\n"
+        )
+        write_claim(kb / "t.md", "TT", "bare")
+        write_claim(kb / "t" / "a.md", "AA", "bare")
+        (kb / "u.md").write_text(
+            "---\nlabel: UU\nstanding: bare\n---\n\n# UU\n\nSee `t/a.md`.\n"
+        )
+
+        text = flatten(read_ledger(kb), tmp_path)
+
+        assert "See `AA`." in text
