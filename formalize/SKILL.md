@@ -134,4 +134,4 @@ down; `/deformalize` takes this output and adds the glossary and the
 plain-English successor theories that make it readable.
 
 The reasoning behind everything above, and the place to argue with it:
-`design.claims.md`.
+`claims.kb/design.md`.

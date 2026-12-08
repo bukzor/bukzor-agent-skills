@@ -80,7 +80,7 @@ later.
   `CONTINUUM`, the formal statement of assessor-relative validity and
   its named escape valve.
 - One claim in this repo has already been retracted in file form ahead
-  of any of this landing (`formalize/design.claims.kb/run.kb/what-the-stopping-rule-is.md`,
+  of any of this landing (`formalize/claims.kb/design/run/what-the-stopping-rule-is.md`,
   `STOP`) -- `standing: user` was kept as the closer fit for lack of
   anything better, explicitly flagged as provisional at the time.
 
