@@ -24,7 +24,7 @@ loses. A dissolved one is never reached: its presupposition fails
 first, so there is no content left to judge true or false. That is a
 verdict on the claim's framing, not on what it asserted -- a different
 question than VOID answers, and putting both on one mark would be the
-same category error `strata.claims.kb/standing.kb/standing-is-standing-according-to.md`
+same category error `../../../../docs/dev/claims.kb/strata/standing/standing-is-standing-according-to.md`
 names for standing itself: one mark asked to carry two questions.
 
 The live instance is `formalize/claims.kb/design/run/what-the-stopping-rule-is.md`:

@@ -7,7 +7,7 @@ Its filing rule: a claim belongs in the earliest theory whose ontology -- its ow
 - any claim standing `bare` that's actually a judgment? any `agent`-signed claim that's really a definition, needing no signature?
 - missing or unfalsifiable `defeated by:` lines? mutual-support rings in the `why:` graph?
 - is OBLIGATION the right open claim, and the only one?
-- does question.md's table still match question.kb/?
+- does question.md's table still match question/?
 
 Then the standing review lenses, in rank order (~/.claude/must-read.kb/when/asked-to-review-work.md) -- alignment, effectiveness, simplicity; accuracy-auditing isn't the deliverable. Press hardest on simplicity: twelve theories over one skill ecosystem is a lot of apparatus, and the ledger claims to *be* the simplification. Would less serve the same purpose?
 

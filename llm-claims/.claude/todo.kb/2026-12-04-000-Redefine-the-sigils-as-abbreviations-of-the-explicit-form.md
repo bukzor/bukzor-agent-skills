@@ -40,15 +40,15 @@ the notation has a formal meaning and extends to any number of parties.
       end state changes: each form is defined as a mapping from that model
       (`2026-12-04-002-Factor-a-reasoning-foundation-out-from-under-llm-claims.md`)
 - [ ] First: reconcile `structure` with the fleet's own theory of standing,
-      `../../../docs/dev/claims.kb/strata.claims.kb/standing.kb/`, which the
+      `../../../docs/dev/claims.kb/strata/standing/`, which the
       session that wrote `structure` did not survey. That theory is older,
       partly the owner's, and mechanized (`docs/dev/design-incubators/engine_tower`).
       Two collisions seen on a first look, neither examined: `STATUS`, the
       owner's, orders status as a poset with a fibered top, where `structure`
       declines any single scale; `ASSESSOR`, the owner's, makes parties and
       checkers one sort, where `structure` gives them different courts. Also
-      `COURTS` in `strata.claims.kb/fleet.kb/` and `VENUE` in
-      `design.claims.kb/principles.kb/` already use "court", for a judge
+      `COURTS` in `strata/fleet/` and `VENUE` in
+      `design/principles.kb/` already use "court", for a judge
       ordered by cost
 - [ ] The owner rules on the explicit form and on the table, or amends them
 - [ ] `+` changes sense. Today it is the agent's stipulation. In the table it

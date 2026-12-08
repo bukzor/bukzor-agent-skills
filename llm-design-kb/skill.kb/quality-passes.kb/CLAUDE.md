@@ -3,7 +3,7 @@
 > [!DRAFT] agent-authored 2026-11-25, vetoable
 
 One quality pass per file (`PASS_AT_OCCASION`, in the fleet ledger's
-`authorship.kb/`): a way a design record breaks the rung discipline, the walk
+`authorship/`): a way a design record breaks the rung discipline, the walk
 over the record that finds it, what a finding means, and the repair. A pass
 names no occasion: `../must-read.kb/` does, and
 `../procedures.kb/run-quality-passes.md` runs the passes in tiers.

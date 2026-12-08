@@ -74,7 +74,7 @@ managed-by: Skill(llm-subtask)
         checked. Fixed 2026-09-01 — the scan reads the defining claim
         with the rest, resolving it against the theory's own `why:`.
         Findings went 1 → 5, and all four new ones come from defining
-        claims (`strata.claims.md`, and GRAIN, which defines a
+        claims (`strata.md`, and GRAIN, which defines a
         sub-theory of notation)
   - [x] Settle BACKTICK_SCOPE before touching the code-span strip.
         Ruled 2026-09-03: a backtick exempts nothing, in both scans.
@@ -177,7 +177,7 @@ managed-by: Skill(llm-subtask)
         poset") and should say it outright.
 - [ ] `bin/llm-claims-kb-graph` fails on a bare container ledger: run on
       `docs/dev/claims.kb` it dies with `graph claims.kb has missing "pos"
-      information`, while each child (`docs/dev/claims.kb/design.claims.kb`)
+      information`, while each child (`docs/dev/claims.kb/design`)
       draws. The sweep's Tier 1 row (`skill.kb/procedures.kb/run-quality-passes.md`)
       hits it on every bare-container ledger; until fixed, graph each child.
       Found 2026-11-25 by the quality-passes burn-down, unit 001.

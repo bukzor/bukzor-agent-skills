@@ -12,7 +12,7 @@ ledger edit cheaper.
 passes and audits found faults nothing persisted would have caught. The rules
 they produced are filed (fleet `ONE_HOME`, `DERIVED_RECORD`, `SCOPE_KEPT`;
 `llm-design-kb` `REACH`); the layout to keep and run them is ruled in the
-fleet ledger's `authorship.kb/` (`PASS_AT_OCCASION`, `PASS_NAME`, `LAYOUT`,
+fleet ledger's `authorship/` (`PASS_AT_OCCASION`, `PASS_NAME`, `LAYOUT`,
 `SMOOTHING`, `SKILL_KB`, `REFERENCE_KB`, `OCCASION_LADDER`, `FROM_NOW_ON`).
 Burn down with `/subagent-handoffs`.
 

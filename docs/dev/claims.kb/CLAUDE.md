@@ -8,5 +8,6 @@ triggers:
 
 # claims.kb
 
-Claim ledgers, one per subject. Where a new claim goes is each ledger's
-own `CLAUDE.md` to say.
+The fleet's claim ledger: one theory per subject, `design/` and
+`strata/`. Where a new claim goes is each theory's own `CLAUDE.md` to
+say.

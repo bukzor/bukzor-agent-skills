@@ -20,11 +20,11 @@ todo to revise this repo by them.
 > - consider folding skills together, according to SHARED_NEED
 > - consider splitting skills, according to OCCASION_SPLIT
 
-The three claims are in `../../docs/dev/claims.kb/design.claims.kb/authorship.kb/`:
+The three claims are in `../../docs/dev/claims.kb/design/authorship/`:
 `the-invoker-pays-for-every-token.md`,
 `a-skill-body-holds-what-all-its-occasions-share.md`,
 `a-skill-splits-where-its-occasions-share-little.md`. What lies under all
-three is `EFFICIENCY`, `../../docs/dev/claims.kb/design.claims.kb/principles.kb/carry-only-what-the-work-uses.md`.
+three is `EFFICIENCY`, `../../docs/dev/claims.kb/design/principles.kb/carry-only-what-the-work-uses.md`.
 
 > [!DRAFT] agent-authored 2026-12-04, vetoable: everything below. A first
 > pass from section sizes and descriptions; one load is measured.
@@ -306,7 +306,7 @@ occasions are checked first, each skill's against the loads step 0 finds:
 
 The counts of occasions in sections 1 to 3, and the groups drawn from
 them, stand only as far as this audit leaves them.
-`../../docs/dev/claims.kb/design.claims.kb/authorship.kb/descriptions-are-triggers.md`
+`../../docs/dev/claims.kb/design/authorship/descriptions-are-triggers.md`
 is the rule a description is held to.
 
 ## Where the words are paid, measured 2026-12-06

@@ -5,7 +5,7 @@ Each file here is one sub-agent's unit of work toward the parent plan,
 directions of the handoff: the coordinator's brief, then the agent's own record
 and report. Belongs here: work one agent can finish in one sitting (≤60 min),
 scoped to named files. Does not belong: design (the fleet ledger,
-`docs/dev/claims.kb/design.claims.kb/authorship.kb/`), or work spanning waves
+`docs/dev/claims.kb/design/authorship/`), or work spanning waves
 (split it).
 
 A handoff file holds only what has no other home: what the unit was asked,

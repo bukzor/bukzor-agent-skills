@@ -56,9 +56,9 @@ directions, and the pass is done when the frontier is empty.
 
 Run the sweep again after the last walk.
 
-[SMOOTHING]: ../../../docs/dev/claims.kb/design.claims.kb/authorship.kb/smoothing-is-a-quality-pass.md
+[SMOOTHING]: ../../../docs/dev/claims.kb/design/authorship/smoothing-is-a-quality-pass.md
 [SWEEP]: ../procedures.kb/run-quality-passes.md
 [CONFINEMENT]: confinement.md
 [COROLLARIES]: corollaries.md
-[ONE_HOME]: ../../../docs/dev/claims.kb/design.claims.kb/principles.kb/one-home.md
+[ONE_HOME]: ../../../docs/dev/claims.kb/design/principles.kb/one-home.md
 [RULING_FIDELITY]: ruling-fidelity.md

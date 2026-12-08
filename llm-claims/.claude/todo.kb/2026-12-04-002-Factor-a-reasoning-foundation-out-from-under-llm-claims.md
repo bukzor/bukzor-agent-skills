@@ -47,7 +47,7 @@ On the explicit form:
 
 **The rule**, now filed in the fleet ledger as `SHARED_NEED` (ratified by the owner
 2026-12-04) with the owner's corollary `OCCASION_SPLIT`, both in
-`docs/dev/claims.kb/design.claims.kb/authorship.kb/`. A skill's `SKILL.md` holds what every one of its
+`docs/dev/claims.kb/design/authorship/`. A skill's `SKILL.md` holds what every one of its
 loading occasions needs, and nothing else; whatever only some occasions need
 is a file gated by an occasion. Two bodies of text are two skills when their
 loading occasions share nothing. Overweight is then measurable: the share of
@@ -92,7 +92,7 @@ skill went on to use.
 
 - [ ] One account of the reasoning. `structure`
       (`../../claims.kb/design/structure.md`) and the fleet's
-      `standing` theory (`../../../docs/dev/claims.kb/strata.claims.kb/standing.kb/`)
+      `standing` theory (`../../../docs/dev/claims.kb/strata/standing/`)
       are two, unreconciled
 - [ ] The owner pivots the explicit form into an object model: in-memory
       structures or messages. It then belongs with `structure`, since it is

@@ -13,4 +13,4 @@ it cites its premises and names the occasion that needs it ([DERIVED_RECORD]).
   an occasion needs it. If one does, it stays, naming that occasion.
 
 [DERIVED_RECORD]:
-  ../../../docs/dev/claims.kb/design.claims.kb/principles.kb/a-derivable-rule-is-written-at-the-occasion-that-needs-it.md
+  ../../../docs/dev/claims.kb/design/principles.kb/a-derivable-rule-is-written-at-the-occasion-that-needs-it.md

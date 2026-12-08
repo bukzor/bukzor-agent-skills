@@ -9,4 +9,4 @@ qualifier, condition, and alternative in them survives. A finding is restored,
 or, if the narrowing is the agent's proposal, the claim says so and is signed
 `+`, where it rides as written unless vetoed.
 
-[SCOPE_KEPT]: ../../../docs/dev/claims.kb/design.claims.kb/commitment.kb/a-paraphrase-keeps-the-rulings-scope.md
+[SCOPE_KEPT]: ../../../docs/dev/claims.kb/design/commitment/a-paraphrase-keeps-the-rulings-scope.md

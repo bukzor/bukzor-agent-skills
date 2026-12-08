@@ -21,7 +21,7 @@ just replaced.
 - `skeleton/docs/dev/technical-policy.jsonschema.yaml` — a **copy** of
   a schema, not a `$ref` to one. Its canonical home is now
   `skill://llm-claims-kb/jsonschema/policy.jsonschema.yaml`. This is
-  the same drift that had `docs/dev/claims.kb/design.claims.kb/principles.jsonschema.yaml`
+  the same drift that had `docs/dev/claims.kb/design/principles.jsonschema.yaml`
   claiming to import `force` while duplicating its whole `oneOf`
   (fixed 2026-08-29).
 

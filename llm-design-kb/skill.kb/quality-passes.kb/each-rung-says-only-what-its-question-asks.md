@@ -18,4 +18,4 @@ case. Receipt: my-own-shadertoy (`github.com/bukzor-sandbox/my-own-shadertoy`),
 session 59b55f01 -- a mission that defined understanding, and five goals
 carrying architecture's vocabulary and the milestone ladder's feature list.
 
-[ONE_HOME]: ../../../docs/dev/claims.kb/design.claims.kb/principles.kb/one-home.md
+[ONE_HOME]: ../../../docs/dev/claims.kb/design/principles.kb/one-home.md

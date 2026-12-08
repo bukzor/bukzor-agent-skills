@@ -21,5 +21,5 @@ the routing work: an agent meeting a numbered tower loads
 needs to read next has to be reachable from there.
 
 This mirrors the fleet's ruling for its first extension
-(`../../../../../docs/dev/claims.kb/design.claims.kb/extension.kb/migration-plan.md`),
+(`../../../../../docs/dev/claims.kb/design/extension/migration-plan.md`),
 which had already priced every part of the question.

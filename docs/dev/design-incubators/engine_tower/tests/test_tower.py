@@ -6,7 +6,7 @@ import ast
 from pathlib import Path
 
 SRC = Path(__file__).parent.parent / "src" / "engine_tower"
-LEDGER = Path(__file__).parents[3] / "strata.claims.kb"
+LEDGER = Path(__file__).parents[3] / "claims.kb" / "strata"
 assert LEDGER.is_dir(), LEDGER  # no ledger, no poset: fail, never skip
 
 # theories with no computational content, so no module: regime

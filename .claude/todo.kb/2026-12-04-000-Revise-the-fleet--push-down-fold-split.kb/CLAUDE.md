@@ -36,8 +36,8 @@ Wave 1 units are all this one job, on one skill each. They change no skill.
 The owner will decide, per skill, what its loading occasions should be and
 which text moves out of its `SKILL.md`. Your report is the evidence for
 that discussion. The rules being applied are three claims; read them:
-`../../../docs/dev/claims.kb/design.claims.kb/authorship.kb/a-skill-body-holds-what-all-its-occasions-share.md`,
-`../../../docs/dev/claims.kb/design.claims.kb/authorship.kb/a-skill-splits-where-its-occasions-share-little.md`,
+`../../../docs/dev/claims.kb/design/authorship/a-skill-body-holds-what-all-its-occasions-share.md`,
+`../../../docs/dev/claims.kb/design/authorship/a-skill-splits-where-its-occasions-share-little.md`,
 and LOAD_COST beside them (`ls` that directory for it). The worked
 example is the parent plan's section "Pilot: `llm-claims`, measured".
 

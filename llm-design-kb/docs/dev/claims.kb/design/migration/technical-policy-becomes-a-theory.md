@@ -21,7 +21,7 @@ schema of its own at all: a policy is an imperative, and grading how
 hard it binds is meaningless on a descriptive claim.
 
 The canonical definition had to move because it was already being
-copied. `docs/dev/claims.kb/design.claims.kb/principles.jsonschema.yaml`
+copied. `docs/dev/claims.kb/design/principles.jsonschema.yaml`
 described itself as importing `force` from this skill and in fact
 duplicated the whole `oneOf` -- a schema drifting from its stated
 source, in the fleet's own constitution. This skill's

@@ -48,7 +48,7 @@ low for what `certified` wants to mean.
   answering what this task answers. The four statements are now filed
   as claims that run those checks (ABSORB, LOCAL, BLIND standing
   `bare`, plus SENSE for the collapse rule they lean on), and the
-  bound is recorded as debt at them and in `strata.claims.md`
+  bound is recorded as debt at them and in `strata.md`
   (Verify) -- so the general-form requirement below now has named
   claims to discharge rather than a devlog to re-read.
 - The standing theory is still re-rulable: KEY, CUT open; GRAIN

@@ -1,6 +1,6 @@
 # Strata, replicated
 
-A blind re-derivation of `claims.kb/strata.claims.kb/`, run as a conversation.
+A blind re-derivation of `claims.kb/strata/`, run as a conversation.
 `strata.replication.kb/` holds the turns, numbered in send order, and
 `strata.replication.kb/instructions.d/` holds what each one sends --
 a whole file per paste, so sending it is select-all-and-send with no
@@ -55,7 +55,7 @@ files a turn (or a repair) only if the next run would need it too.
 
 ## The blind
 
-`010` tells the agent not to open `strata.*`, `design.claims.*`,
+`010` tells the agent not to open `strata.*`, `claims.kb/`,
 `design-incubators/engine_tower/`, `devlog/`, `adr/`,
 `.claude/todo*`, or `trash/`, and not to `git log` this repo's
 commits from 2026-08-09 on -- every one of them leaks the answer.

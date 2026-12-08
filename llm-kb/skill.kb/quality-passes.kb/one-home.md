@@ -26,4 +26,4 @@ banks included.
   means the cut lost it: move it where it belongs, or say in the commit that it
   was meant to go.
 
-[ONE_HOME]: ../../../docs/dev/claims.kb/design.claims.kb/principles.kb/one-home.md
+[ONE_HOME]: ../../../docs/dev/claims.kb/design/principles.kb/one-home.md

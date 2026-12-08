@@ -88,7 +88,7 @@ maintenance affordances (schemas, validation, self-audit passes).
 
 Executed as its own reform; the record is
 `llm-design-kb/docs/dev/claims.kb/design/`, and COHORT
-(`docs/dev/claims.kb/design.claims.kb/extension.kb/which-other-skills-want-the-same-reform.md`)
+(`docs/dev/claims.kb/design/extension/which-other-skills-want-the-same-reform.md`)
 rules it the fleet's second extension of `/llm-claims`.
 
 - [x] Rewrite the skill as a discipline over the ledger: rungs are

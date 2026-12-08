@@ -27,11 +27,11 @@ the held-open-question clauses a sub-agent had added to
 > [!DRAFT] agent-authored 2026-12-04, vetoable
 
 - The fleet ledger already says the two skills are one thing. `COURTS`
-  (`../../../docs/dev/claims.kb/strata.claims.kb/fleet.kb/the-courts-are-the-sigils.md`):
+  (`../../../docs/dev/claims.kb/strata/fleet/the-courts-are-the-sigils.md`):
   "one verdict taxonomy at two enforcement grades", kept aligned by that
   claim because neither skill may cite the other. Folding one into the other
   retires the claim's job. `one-skill-beats-two-that-overlap.md` in
-  `docs/dev/claims.kb/design.claims.kb/authorship.kb/` is the rule for it.
+  `docs/dev/claims.kb/design/authorship/` is the rule for it.
 - `review-open-questions` coins its own vocabulary for what the notation
   marks: a court, a species named by what silence does, a kill. Each clause
   added for `?+` and `?!` had to restate the notation in that vocabulary.
@@ -46,7 +46,7 @@ the held-open-question clauses a sub-agent had added to
   1780, of which the Core block is 205; `review-open-questions` is 66 and
   1483. Folded, the review's body lands in files that load on an occasion,
   so the always-loaded cost is the description clauses alone. The fleet's
-  `DOMAINS` and `PARSIMONY` (`docs/dev/claims.kb/design.claims.kb/authorship.kb/`)
+  `DOMAINS` and `PARSIMONY` (`docs/dev/claims.kb/design/authorship/`)
   put a separable part at the grain of the occasion-gated file, and move a
   skill boundary only for a new domain. The weight that is not gated is
   `SKILL.md` outside its Core block.

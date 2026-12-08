@@ -1,6 +1,6 @@
 # skill.kb -- maintenance guide
 
-The skill's runtime kbs (`SKILL_KB`, in the fleet ledger's `authorship.kb/`),
+The skill's runtime kbs (`SKILL_KB`, in the fleet ledger's `authorship/`),
 for an agent with a claims.kb in front of it. Only what is ledger-specific:
 anything a plain `.kb` also needs is `Skill(llm-kb)`'s, cited, never copied.
 
