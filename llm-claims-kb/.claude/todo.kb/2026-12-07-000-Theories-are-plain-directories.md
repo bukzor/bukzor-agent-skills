@@ -37,7 +37,7 @@ changes there: a theory is `X.md` beside a plain `X/`.
     - [x] `2026-12-07-000-Theories-are-plain-directories.kb/2026-12-08-001-llm-must-read-kb-and-llm-kb.md` (dfc9606; `flatten` now reads a
       prose cite through a plain theory directory)
   - Wave 2:
-    - [ ] `2026-12-07-000-Theories-are-plain-directories.kb/2026-12-08-002-llm-design-kb.md`
+    - [x] `2026-12-07-000-Theories-are-plain-directories.kb/2026-12-08-002-llm-design-kb.md` (daa6e43)
   - Wave 3:
     - [ ] `2026-12-07-000-Theories-are-plain-directories.kb/2026-12-08-003-llm-claims.md`
   - Wave 4:
