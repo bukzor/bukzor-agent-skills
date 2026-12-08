@@ -3,7 +3,7 @@ label: EXTEND
 standing: agent
 why:
   - authorship.md
-  - ../../../../llm-design-kb/docs/dev/claims.kb/design.kb/migration.md
+  - ../../../../llm-design-kb/docs/dev/claims.kb/design/migration.md
 ontology:
   - extension
   - basis

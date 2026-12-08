@@ -9,7 +9,7 @@ why:
 # The Record Lives Under docs/dev
 
 The normative default home is `docs/dev/claims.kb/design.md` beside
-`docs/dev/claims.kb/design.kb/`. The `claims.kb/` container is what
+`docs/dev/claims.kb/design/`. The `claims.kb/` container is what
 gives a project room for the several ledgers it accumulates, and the
 child takes a bare subject token because the container already
 supplied the word "claims" -- `claims.kb/design.claims.kb/` repeats

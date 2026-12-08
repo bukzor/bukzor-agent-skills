@@ -4,7 +4,7 @@ standing: user
 authority: "@bukzor 2026-08-29: 'a skeleton/ that consumers can copy wholesale to bootstrap. This removes a bunch of toil around the schema and such' -- prior art named: llm-collab/skeleton/"
 why:
   - ../operation.md
-  - ../stratification.kb/the-rung-set-is-seeded-not-legislated.md
+  - ../stratification/the-rung-set-is-seeded-not-legislated.md
 ---
 
 # The Skeleton Is Copied, Not Generated

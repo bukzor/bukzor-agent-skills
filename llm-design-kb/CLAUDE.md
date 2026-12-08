@@ -20,7 +20,7 @@ consumers writing a project's own design record).
 - `jsonschema/` — retained for legacy numbered towers only
   (`layer-entry`, `technical-policy`). New records bind
   `skill://llm-claims-kb/jsonschema/`; see
-  `docs/dev/claims.kb/design.kb/migration.kb/`.
+  `docs/dev/claims.kb/design/migration/`.
 
 ## Dogfooding
 

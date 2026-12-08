@@ -41,6 +41,6 @@ Each is the claim file beside its collection, so `ls` is the index.
 ## Scans
 
 ```bash
-grep -rH '^standing:' docs/dev/claims.kb/design.kb/
-llm-claims-kb-flatten docs/dev/claims.kb/design.kb
+grep -rH '^standing:' docs/dev/claims.kb/design/
+llm-claims-kb-flatten docs/dev/claims.kb/design
 ```

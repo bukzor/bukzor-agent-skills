@@ -13,4 +13,4 @@ Extends `Skill(llm-claims)`'s [smoothing] for a claims.kb.
 [SWEEP]: ../procedures.kb/run-quality-passes.md
 [GRAPH_HEALTH]: graph-health.md
 [EACH_RUNG]: ../../../llm-design-kb/skill.kb/quality-passes.kb/each-rung-says-only-what-its-question-asks.md
-[REACH]: ../../../llm-design-kb/docs/dev/claims.kb/design.kb/stratification.kb/every-claim-reaches-the-mission.md
+[REACH]: ../../../llm-design-kb/docs/dev/claims.kb/design/stratification/every-claim-reaches-the-mission.md

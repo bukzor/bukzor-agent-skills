@@ -10,9 +10,9 @@ why:
 # The Older Ledgers Take Bare Subject Tokens
 
 The six ledgers minted before the naming rule carry bare subject
-tokens: `<scope>/claims.kb/design.kb/`, not
-`<scope>/claims.kb/design.claims.kb/`, with each `.md` and
-`.jsonschema.yaml` renamed to match.
+tokens: `<scope>/claims.kb/design/`, not
+`<scope>/claims.kb/design.claims.kb/`, with each `.md` renamed
+to match and each `.jsonschema.yaml` stub dropped.
 
 - `docs/dev/claims.kb/` -- `design.claims.kb/` and `strata.claims.kb/`
 - `deformalize/claims.kb/`, `formalize/claims.kb/`,

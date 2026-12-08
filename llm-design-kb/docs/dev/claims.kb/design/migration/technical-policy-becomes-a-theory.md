@@ -4,7 +4,7 @@ standing: user
 authority: "@bukzor 2026-08-29: 'technical policy fits neatly at claims.kb/technical-policy.kb/. We provide a jsonschema/policy.jsonschema.yaml for it. Which has a $defs.force in case anyone wants to borrow just that bit.'"
 why:
   - ../migration.md
-  - ../operation.kb/the-skeleton-is-copied-not-generated.md
+  - ../operation/the-skeleton-is-copied-not-generated.md
 ---
 
 # Technical Policy Becomes a Theory

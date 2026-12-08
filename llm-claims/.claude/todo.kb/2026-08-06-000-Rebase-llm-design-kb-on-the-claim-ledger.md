@@ -87,7 +87,7 @@ maintenance affordances (schemas, validation, self-audit passes).
 ### llm-design-kb — DONE 2026-08-29
 
 Executed as its own reform; the record is
-`llm-design-kb/docs/dev/claims.kb/design.kb/`, and COHORT
+`llm-design-kb/docs/dev/claims.kb/design/`, and COHORT
 (`docs/dev/claims.kb/design.claims.kb/extension.kb/which-other-skills-want-the-same-reform.md`)
 rules it the fleet's second extension of `/llm-claims`.
 

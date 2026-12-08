@@ -12,8 +12,8 @@ The rung answering "how do we satisfy the requirements?" is
 `architecture`, renamed from `design`.
 
 The reason is the container: the record lives at
-`docs/dev/claims.kb/design.md` beside `design.kb/`, so the old name
-yields `design.kb/design.kb/` -- a name repeating the word its
+`docs/dev/claims.kb/design.md` beside `design/`, so the old name
+yields `design/design/` -- a name repeating the word its
 container already supplies. That is the same redundancy that removed
 the middle token from `claims.kb/design.claims.kb/`, applied one level
 down.
