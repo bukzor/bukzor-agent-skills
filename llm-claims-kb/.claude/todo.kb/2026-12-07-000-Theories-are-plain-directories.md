@@ -33,8 +33,9 @@ changes there: a theory is `X.md` beside a plain `X/`.
       `design.claims.kb/` become `design/` in the same move. Units, in waves
       ordered so that no two running units touch one file:
   - Wave 1:
-    - [ ] `2026-12-07-000-Theories-are-plain-directories.kb/2026-12-08-000-formalize-and-deformalize.md`
-    - [ ] `2026-12-07-000-Theories-are-plain-directories.kb/2026-12-08-001-llm-must-read-kb-and-llm-kb.md`
+    - [x] `2026-12-07-000-Theories-are-plain-directories.kb/2026-12-08-000-formalize-and-deformalize.md` (0bbed6f)
+    - [x] `2026-12-07-000-Theories-are-plain-directories.kb/2026-12-08-001-llm-must-read-kb-and-llm-kb.md` (dfc9606; `flatten` now reads a
+      prose cite through a plain theory directory)
   - Wave 2:
     - [ ] `2026-12-07-000-Theories-are-plain-directories.kb/2026-12-08-002-llm-design-kb.md`
   - Wave 3:
