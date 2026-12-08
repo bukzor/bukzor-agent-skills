@@ -48,7 +48,18 @@ changes there: a theory is `X.md` beside a plain `X/`.
 - [ ] The scans in the quality passes and in `SKILL.md` that name
       `<name>.claims.kb/` or `*.kb` paths
 - [ ] Ledgers in other repos, and paths into this repo's ledgers from
-      `~/.claude`
+      `~/.claude`. Surveyed 2026-12-08 with `bukzor-homedir-archeology find
+      -path '*claims.kb/*' -name CLAUDE.md` (a floor: it sees only ledgers
+      holding a `CLAUDE.md`). In the old form, under `~`:
+      `.claude/docs/dev/claims.kb`, `docs/dev/user-attention.claims.kb`,
+      `claude/{binary-messaging/docs/dev,bukzor-packaging}/claims.kb`,
+      `claude/mitmproxy/keying.claims.kb`, and under `repo/github.com/`:
+      `bukzor.sandbox/docs/dev/claims.kb` and its `bukzor-tea.git` and
+      `my-own-shadertoy` checkouts, `bukzor/ideation.epistemics`
+      (`kb-dynamics/docs/dev/claims.kb`, `session-model/session-model.claims.kb`),
+      `bukzor/private.bukzor-llc` (two), `bukzor/private.meta-reasoning-corpus`
+      (two), `bukzor/prototype.agent-harness/docs/dev/claims.kb`,
+      `bukzor/prototype.personal-reasoning-management/docs/dev/design.claims.kb`
 
 ## Open Questions
 
