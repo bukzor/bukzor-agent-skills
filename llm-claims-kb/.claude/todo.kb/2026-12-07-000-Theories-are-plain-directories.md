@@ -28,9 +28,21 @@ changes there: a theory is `X.md` beside a plain `X/`.
       skill's skeleton holds no theory
 - [ ] `Skill(llm-kb)`: say that a ledger is the exception to "what elaborates
       `X.md` goes under `X.kb/`", or point at this skill for it
-- [ ] Migrate this repo's ledgers one at a time: `git mv`, delete the stubs,
-      sweep `why:` and prose references (`SKILL.md`, "Renames"). The six
-      `design.claims.kb/` become `design/` in the same move
+- [ ] Migrate this repo's ledgers: `git mv`, delete the stubs, sweep `why:`
+      and prose references (`SKILL.md`, "Renames"). The six
+      `design.claims.kb/` become `design/` in the same move. Units, in waves
+      ordered so that no two running units touch one file:
+  - Wave 1:
+    - [ ] `2026-12-07-000-Theories-are-plain-directories.kb/2026-12-08-000-formalize-and-deformalize.md`
+    - [ ] `2026-12-07-000-Theories-are-plain-directories.kb/2026-12-08-001-llm-must-read-kb-and-llm-kb.md`
+  - Wave 2:
+    - [ ] `2026-12-07-000-Theories-are-plain-directories.kb/2026-12-08-002-llm-design-kb.md`
+  - Wave 3:
+    - [ ] `2026-12-07-000-Theories-are-plain-directories.kb/2026-12-08-003-llm-claims.md`
+  - Wave 4:
+    - [ ] `2026-12-07-000-Theories-are-plain-directories.kb/2026-12-08-004-docs-dev.md`
+  - Not migrated here: `subagent-handoffs/claims.kb/`, left to the session
+    rewriting that skill
 - [ ] The scans in the quality passes and in `SKILL.md` that name
       `<name>.claims.kb/` or `*.kb` paths
 - [ ] Ledgers in other repos, and paths into this repo's ledgers from
