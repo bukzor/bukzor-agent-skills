@@ -223,10 +223,9 @@ Pushed down 2026-12-06, at the owner's go-ahead; `SKILL.md` 1774 words to
   `create-new-trigger.md`. Outside this repo, uncommitted in `~`:
   `claude-tokens --help` prints its usage, and the delegation entry gained
   a `[!DRAFT]` bullet, "name the skills the work falls under"
-- Still nobody's:
-  - `llm-claims-kb` says the children of a bare `claims.kb/` are named
-    `design.kb`; this repo's are `design.claims.kb`. Two test agents
-    remarked on it
+- The `design.claims.kb` naming is settled: the owner ruled 2026-12-07
+  that theories are plain directories, and this repo's ledgers moved
+  (`llm-claims-kb/.claude/todo.kb/2026-12-07-000-Theories-are-plain-directories.md`)
 - Folds and splits (sections 2 and 3): no report supports a split
 
 ## Rulings, 2026-12-07

@@ -28,7 +28,7 @@ changes there: a theory is `X.md` beside a plain `X/`.
       skill's skeleton holds no theory
 - [ ] `Skill(llm-kb)`: say that a ledger is the exception to "what elaborates
       `X.md` goes under `X.kb/`", or point at this skill for it
-- [ ] Migrate this repo's ledgers: `git mv`, delete the stubs, sweep `why:`
+- [x] Migrate this repo's ledgers: `git mv`, delete the stubs, sweep `why:`
       and prose references (`SKILL.md`, "Renames"). The six
       `design.claims.kb/` become `design/` in the same move. Units, in waves
       ordered so that no two running units touch one file:
@@ -42,7 +42,12 @@ changes there: a theory is `X.md` beside a plain `X/`.
     - [x] `2026-12-07-000-Theories-are-plain-directories.kb/2026-12-08-003-llm-claims.md` (65c17ac; also repaired nine
       `verify:` paths and a test that were broken before the move)
   - Wave 4:
-    - [ ] `2026-12-07-000-Theories-are-plain-directories.kb/2026-12-08-004-docs-dev.md`
+    - [x] `2026-12-07-000-Theories-are-plain-directories.kb/2026-12-08-004-docs-dev.md` (8cc9431;
+      `principles.kb` keeps its suffix, its schema is the policy one)
+  - Closed 2026-12-08 (accepted: coordinator, session 29047d18). Commits
+    0bbed6f..8cc9431; the handoff files are in
+    `git log -- '*2026-12-07-000-Theories*.kb/'`. 73 schema stubs and copies
+    are gone; every ledger flattens to the same labels, sigils and arrows
   - Not migrated here: `subagent-handoffs/claims.kb/`, left to the session
     rewriting that skill
 - [ ] The scans in the quality passes and in `SKILL.md` that name
@@ -60,6 +65,26 @@ changes there: a theory is `X.md` beside a plain `X/`.
       `bukzor/private.bukzor-llc` (two), `bukzor/private.meta-reasoning-corpus`
       (two), `bukzor/prototype.agent-harness/docs/dev/claims.kb`,
       `bukzor/prototype.personal-reasoning-management/docs/dev/design.claims.kb`
+
+## Left by the migration
+
+- Under `docs/dev/claims.kb/`, `design` and `strata` were two ledgers and
+  are now two theories of one root, on the coordinator's reading of the
+  ruling. That put two pairs of labels in one namespace (`JUNCTURE`,
+  `MIGRATE`; a third, `PURPOSE`, collides with an import) and four words
+  in contention between the two theories (extension, migration, occasion,
+  trigger). Either the labels and ontologies are reconciled, or a bare
+  `claims.kb/` holds ledgers and not theories. The owner's to rule
+- [ ] The repo root's `.claude/todo.md` names old paths on 26 lines (listed
+      in the unit reports, in git). It carried another session's edits
+      throughout, so no unit committed it
+- [ ] `docs/dev/claims.kb/strata/` `engine_tower/tests/test_tower.py`: loads
+      again, 63 pass and 3 fail. Its reader of the theory order predates
+      two theories and path-valued `why:`
+- [ ] `llm-design-kb/docs/dev/claims.kb/design/operation/the-skeleton-is-copied-not-generated.md`
+      still says a rung has "no `.kb/` beside it"
+- Finished todos keep their old paths, so three more files fail the link
+  check than before
 
 ## Open Questions
 

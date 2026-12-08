@@ -1,9 +1,12 @@
 ---
 managed-by: Skill(llm-subtask)
-status: open
+status: duplicate
 ---
 
 # Rename the bare claims.kb children to bare subject tokens
+
+Superseded 2026-12-08 by `../../llm-claims-kb/.claude/todo.kb/2026-12-07-000-Theories-are-plain-directories.md`,
+which renamed these ledgers and dropped `.kb` from their theories as well.
 
 **Priority:** Medium
 **Complexity:** Medium (mechanical, but wide)
