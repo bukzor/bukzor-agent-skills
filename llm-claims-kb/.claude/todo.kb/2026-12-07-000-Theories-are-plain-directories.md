@@ -39,7 +39,8 @@ changes there: a theory is `X.md` beside a plain `X/`.
   - Wave 2:
     - [x] `2026-12-07-000-Theories-are-plain-directories.kb/2026-12-08-002-llm-design-kb.md` (daa6e43)
   - Wave 3:
-    - [ ] `2026-12-07-000-Theories-are-plain-directories.kb/2026-12-08-003-llm-claims.md`
+    - [x] `2026-12-07-000-Theories-are-plain-directories.kb/2026-12-08-003-llm-claims.md` (65c17ac; also repaired nine
+      `verify:` paths and a test that were broken before the move)
   - Wave 4:
     - [ ] `2026-12-07-000-Theories-are-plain-directories.kb/2026-12-08-004-docs-dev.md`
   - Not migrated here: `subagent-handoffs/claims.kb/`, left to the session
