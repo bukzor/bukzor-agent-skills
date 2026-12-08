@@ -2,7 +2,7 @@
 label: ENGINE
 standing: agent
 why:
-  - ../../../llm-claims/claims.kb/design.claims.kb/notation.md
+  - ../../../llm-claims/claims.kb/design/notation.md
 ontology:
   - stratum
   - tower

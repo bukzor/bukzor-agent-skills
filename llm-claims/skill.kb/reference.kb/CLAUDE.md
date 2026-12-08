@@ -11,7 +11,7 @@ carries.
 ## What does NOT belong here
 
 - Operations and writing disciplines -> `../must-read.kb/`.
-- Why a rule is the way it is -> `../../claims.kb/design.claims.kb/`.
+- Why a rule is the way it is -> `../../claims.kb/design/`.
 
 ## When to add
 

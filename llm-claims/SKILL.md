@@ -198,4 +198,4 @@ trigger, not a user request.
 Render a ledger as one nested list, one claim per line, in ASCII (`<-`).
 
 Why the notation is shaped this way, and
-where to argue with it: `design.claims.md`.
+where to argue with it: `design.md`.

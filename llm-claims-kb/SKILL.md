@@ -237,7 +237,7 @@ Purpose: report where the fleet's stipulations and the licensing law
 disagree -- the word two theories both claim, the word a neighbour
 says without license, the import nobody uses -- and propose which
 words are worth owning at all. The law itself is the ownership
-theory, `../llm-claims/claims.kb/design.claims.kb/ownership.md`, whose
+theory, `../llm-claims/claims.kb/design/ownership.md`, whose
 `ownership.py` this tool imports and runs: the scan adapts the fleet
 to the law and reports, and defines nothing of its own.
 

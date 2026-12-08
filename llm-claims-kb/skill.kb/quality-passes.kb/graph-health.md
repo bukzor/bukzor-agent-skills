@@ -26,7 +26,7 @@ The lints ride along. A dangling `why:` target is drawn red and
 reported on stderr. `ccomps` and `acyclic` print component count and
 cycle check, for dust and rings. The two ledgers in this
 repo read as the two ends of that scale -- a fully wired one comes
-back a single component, and `../../../llm-claims/claims.kb/design.claims.kb/`
+back a single component, and `../../../llm-claims/claims.kb/design/`
 came back 25 components across 27 claims.
 
 [graph-health]: ../../../llm-claims/skill.kb/quality-passes.kb/graph-health.md

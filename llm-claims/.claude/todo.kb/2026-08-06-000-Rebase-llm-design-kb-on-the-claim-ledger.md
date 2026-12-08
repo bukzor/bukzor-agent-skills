@@ -69,7 +69,7 @@ maintenance affordances (schemas, validation, self-audit passes).
   - [ ] reconcile frontmatter standing vs prose sigils (no drift)
 - [ ] Write the footnote-provenance convention into `skill.kb/` (new
       entry beside `must-read.kb/before/signing-a-claim.md`) and demo it in
-      `design.claims.kb/`
+      `design/`
 - [ ] Promote file-per-claim conventions into skill.kb: theory-header
       file + one prose claim per file (prior art:
       `~/claude/meta-reasoning/multi-design-merge.claim.kb/`)

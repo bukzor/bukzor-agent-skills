@@ -1,6 +1,6 @@
 """The ownership scan: where the fleet's stipulations and the law disagree.
 
-The law is the ownership theory (llm-claims/design.claims.kb/ownership.md),
+The law is the ownership theory (llm-claims/claims.kb/design/ownership.md),
 and this scan does not restate it: `ownership.py` beside that theory is
 imported and run over the real fleet, so `owner`, `reach` and the findings
 have exactly one definition. What lives here is the adapter -- reading
@@ -49,7 +49,7 @@ from .ledger import Theory, is_ledger_root, ledger_roots, read_ledger
 def load_law():
     """The runnable law, imported from beside the theory the claims cite."""
     here = Path(__file__).resolve()
-    path = here.parents[4] / "llm-claims/claims.kb/design.claims.kb/ownership.py"
+    path = here.parents[4] / "llm-claims/claims.kb/design/ownership.py"
     assert path.exists(), (path, "the law must sit beside its theory")
     spec = importlib.util.spec_from_file_location("ownership_law", path)
     assert spec and spec.loader, path

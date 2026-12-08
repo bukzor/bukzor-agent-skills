@@ -53,7 +53,7 @@ low for what `certified` wants to mean.
   claims to discharge rather than a devlog to re-read.
 - The standing theory is still re-rulable: KEY, CUT open; GRAIN
   closes on their tripwires
-  (`llm-claims/design.claims.kb/notation.kb/how-should-judge-verdict-standing-be-represented-long-term.md`).
+  (`llm-claims/claims.kb/design/notation/how-should-judge-verdict-standing-be-represented-long-term.md`).
 
 ## Triggers -- schedule this task when any fires
 

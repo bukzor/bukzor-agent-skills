@@ -20,5 +20,5 @@ already distinguishes:
 The bucket conflated all three, and filing by tense rather than by
 subject put an idea about the mission at maximum distance from the
 mission. Scheduling the work remains `Skill(llm-subtask)`'s job, which
-is the warrant `skill://llm-claims/claims.kb/design.claims.kb/notation.kb/an-open-question-needs-no-new-mark.md`
+is the warrant `skill://llm-claims/claims.kb/design/notation/an-open-question-needs-no-new-mark.md`
 already established for the ledger generally.

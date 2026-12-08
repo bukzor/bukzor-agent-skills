@@ -1,4 +1,4 @@
-"""The act algebra over a real ledger, llm-claims/design.claims.kb.
+"""The act algebra over a real ledger, llm-claims/claims.kb/design.
 
 The ledger is REIFY's degenerate case: every judgment rides as
 fields on the claim it judges -- `standing:`/`verdict:` the signing
@@ -17,7 +17,7 @@ from pathlib import Path
 
 from engine_tower.standing import FALSE, TRUE, Act, Disposition, disposition, effective
 
-LEDGER = Path(__file__).parents[5] / "llm-claims" / "design.claims.kb"
+LEDGER = Path(__file__).parents[5] / "llm-claims" / "claims.kb" / "design"
 assert LEDGER.is_dir(), LEDGER  # no ledger, no witness: fail, never skip
 
 SIGNERS = ("agent", "user")  # the standings that name a judge

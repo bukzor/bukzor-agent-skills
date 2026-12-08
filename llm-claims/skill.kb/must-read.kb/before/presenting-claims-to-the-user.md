@@ -17,7 +17,7 @@ or disagree.
 Refer back to a claim by its label, never by position ("the first and
 third"): a label survives re-rendering, and the reader can grep it.
 
-See SIGNATURE, PROVISIONAL, PLUS_DUTY (`../../../claims.kb/design.claims.kb/notation.kb/`);
+See SIGNATURE, PROVISIONAL, PLUS_DUTY (`../../../claims.kb/design/notation/`);
 incident: session "over-veto", 2026-08-09.
 
 [standing-honesty]: ../../quality-passes.kb/standing-honesty.md

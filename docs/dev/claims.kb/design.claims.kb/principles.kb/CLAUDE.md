@@ -14,7 +14,7 @@ is written down at all is `../principles.md`'s question.
 ## What does NOT belong here
 
 The design commitments themselves -- they live in their own ledgers
-(`../`, `llm-claims/design.claims.kb/`, ...); a principle is what
+(`../`, `llm-claims/claims.kb/design/`, ...); a principle is what
 those commitments derive from, not one of them. Plans and open
 questions -- a question binds nobody, so it lives with its theory
 (e.g. `../extension.kb/`). Restatements of already-ratified law --

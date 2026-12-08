@@ -3,7 +3,7 @@ label: VENUE
 standing: agent
 force: must
 why:
-  - ../../../../../llm-claims/claims.kb/design.claims.kb/notation.kb/the-sigil-signs-the-judge.md
+  - ../../../../../llm-claims/claims.kb/design/notation/the-sigil-signs-the-judge.md
   - ../authorship.kb/the-invoker-pays-for-every-token.md
   - a-claim-is-worth-its-evidence.md
 ---

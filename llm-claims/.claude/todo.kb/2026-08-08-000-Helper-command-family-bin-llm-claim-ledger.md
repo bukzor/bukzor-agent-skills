@@ -30,7 +30,7 @@ token-grep yields false positives (acronyms like MCP/LSP need a mental
 whitelist; one hit was literally the `A-Z` inside a grep hint); and the
 one-time accounting audit of a serialized corpus is archaeology rather
 than a re-runnable check. Per
-`design.claims.kb/good-smells.kb/enforceable-invariants-win.md`, an
+`design/good-smells/enforceable-invariants-win.md`, an
 invariant nothing checks is a hope.
 
 ## Requirements
@@ -176,7 +176,7 @@ Rules this tooling mechanizes:
   `grep -nE '[A-Z_][?+]'` scan that `-attention` productizes
 - `skill.kb/reference.kb/theories.md` — confinement and conservativity; the
   placement rule `-lint` checks the mechanical slice of
-- `design.claims.kb/good-smells.kb/enforceable-invariants-win.md`,
+- `design/good-smells/enforceable-invariants-win.md`,
   `.../survives-dumb-media-and-tools.md` — the criteria this tooling
   serves (and must not violate: plain files stay the substrate)
 

@@ -34,5 +34,5 @@ each claim's mark against what makes the claim true.
 - **`?`** wants an answer, not tenure: `grep -nE '[A-Z_]\?'` and ask of
   each what could settle it.
 
-[PROVISIONAL]: ../../claims.kb/design.claims.kb/notation.kb/agent-fiat-gets-its-own-sigil.md
+[PROVISIONAL]: ../../claims.kb/design/notation/agent-fiat-gets-its-own-sigil.md
 [Sigils]: ../../SKILL.md

@@ -83,6 +83,6 @@ the held-open-question clauses a sub-agent had added to
 
 The sweep sorts each item by its court, and a pending claim's court is
 recorded only in prose
-(`../../claims.kb/design.claims.kb/structure.kb/where-is-the-court-of-a-pending-claim-recorded.md`).
+(`../../claims.kb/design/structure/where-is-the-court-of-a-pending-claim-recorded.md`).
 The fold can go ahead with the court in prose; it is the first real consumer
 of an answer.

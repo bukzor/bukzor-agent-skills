@@ -52,7 +52,7 @@ the argument with the owner's name.
 ## Current Situation
 
 The notation's own design already leans this way: see
-`claims.kb/design.claims.kb/notation.kb/stipulation-is-a-legal-stop.md` and
+`claims.kb/design/notation/stipulation-is-a-legal-stop.md` and
 `a-warrant-is-a-discharged-stipulation.md`. Against it stand the texts that
 teach `+` for any agent judgment:
 
@@ -63,7 +63,7 @@ teach `+` for any agent judgment:
   `before/signing-a-claim.md`. The first already says "a `+` is a finished
   claim, not an IOU"; the compound is what makes that true.
 
-Claims in `notation.kb/` that the ruling touches, each to be reconciled and
+Claims in `notation/` that the ruling touches, each to be reconciled and
 none to be silently contradicted:
 
 - `the-sigil-signs-the-judge.md`, `agent-fiat-gets-its-own-sigil.md`,
@@ -95,7 +95,7 @@ success criterion remain, below.
 
 ## Implementation Steps
 
-- [x] File the ruling in `claims.kb/design.claims.kb/notation.kb/`, the
+- [x] File the ruling in `claims.kb/design/notation/`, the
       owner's words as `standing: user` and the reading above as the agent's,
       and reconcile the claims listed under Current Situation
 - [x] `SKILL.md`: the Core block's sigil sentence and example, the Sigils
@@ -114,7 +114,7 @@ success criterion remain, below.
 
 ## Open Questions
 
-Ruled 2026-12-04, in `claims.kb/design.claims.kb/notation.kb/`: a fact we
+Ruled 2026-12-04, in `claims.kb/design/notation/`: a fact we
 want checked carries a `?`; a declined alternative is struck or deleted;
 the `?` leads. The claims: `is-an-unchecked-fact-bare-or-held.md`,
 `which-glyph-leads-a-compound-mark.md`,

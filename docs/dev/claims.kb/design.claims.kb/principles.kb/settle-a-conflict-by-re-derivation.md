@@ -6,7 +6,7 @@ authority: "user correction, 2026-08-31: 'use rationality not seniority to decid
 why:
   - ../../strata.claims.kb/standing.kb/assessor-identity-carries-no-force-of-its-own.md
   - ../../strata.claims.kb/standing.kb/contravention-must-name-its-target.md
-  - ../../../../../llm-claims/claims.kb/design.claims.kb/good-smells.kb/names-outlive-contents.md
+  - ../../../../../llm-claims/claims.kb/design/good-smells/names-outlive-contents.md
 ---
 
 # Settle a Conflict by Re-derivation

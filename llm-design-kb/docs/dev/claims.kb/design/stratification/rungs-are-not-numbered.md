@@ -15,7 +15,7 @@ filename is a second copy of it. The copy drifts in the expensive
 direction: inserting a rung between `020` and `030` renames a
 directory that every `why:` in the record points into, which is the
 same rename-cascade objection that defeated a `-TODO` label suffix in
-`skill://llm-claims/claims.kb/design.claims.kb/notation.kb/how-decided-but-unbuilt-intent-is-marked.md`.
+`skill://llm-claims/claims.kb/design/notation/how-decided-but-unbuilt-intent-is-marked.md`.
 
 What the digits bought was reading order from `ls`. The route for that
 is `skill://llm-claims-kb/bin/llm-claims-kb-graph`, which topologically sorts the arrows and

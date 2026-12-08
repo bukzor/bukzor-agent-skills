@@ -7,7 +7,7 @@ directory.
 
 Single audience, and it is narrow — an agent with a ledger in front of
 it and something to do to it. Write for that reader only. The reasoning
-behind these rules lives in `../claims.kb/design.claims.kb/`, and mixing the two here
+behind these rules lives in `../claims.kb/design/`, and mixing the two here
 costs the operator tokens they cannot skip.
 
 ## What belongs here
@@ -30,7 +30,7 @@ a second one wants justifying.
 Directives, not claims. These files carry no frontmatter — no `label:`,
 no `standing:`. A directive has no standing to contest; the decision it
 implements does, and that decision is a claim in
-`../claims.kb/design.claims.kb/notation.kb/`.
+`../claims.kb/design/notation/`.
 
 ## The notation's passes are here
 
@@ -40,7 +40,7 @@ implements does, and that decision is a claim in
 > ledger that is not a kb is ordinary work.
 
 The ruling is `SKILL_BOUNDARY`,
-`../claims.kb/design.claims.kb/purpose.kb/the-notation-skill-is-whole-without-its-file-form.md`.
+`../claims.kb/design/purpose/the-notation-skill-is-whole-without-its-file-form.md`.
 A pass that judges the notation is this skill's, its occasions are in
 `must-read.kb/`, and its sweep is in `procedures.kb/`. What a directory
 of claim files adds -- scans, frontmatter -- is `Skill(llm-claims-kb)`'s,
@@ -50,7 +50,7 @@ which extends these passes and runs this sweep first.
 
 - Notation a reader must decode in place — sigils, statuses, arrows,
   strikethrough -> `SKILL.md`. That is vocabulary, not lookup.
-- Why a rule is the way it is -> `../claims.kb/design.claims.kb/`. A sentence of
+- Why a rule is the way it is -> `../claims.kb/design/`. A sentence of
   rationale is fine where it makes the rule memorable; an argument is
   not, and a rule that needs one is under-stated.
 

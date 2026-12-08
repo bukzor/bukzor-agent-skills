@@ -8,7 +8,7 @@
       procedure of this skill; not ruled
 - [ ] .claude/todo.kb/2026-12-04-000-Redefine-the-sigils-as-abbreviations-of-the-explicit-form.md
       -- pending the owner's consideration: each mark becomes an
-      abbreviation of the explicit form, `design.claims.kb/notation.kb/explicit-form.md`
+      abbreviation of the explicit form, `design/notation/explicit-form.md`
 - [ ] .claude/todo.kb/2026-12-03-000-Compound-sigils--an-open-question-with-a-held-answer.md
       — the owner's ruling of 2026-12-03: `+` and `!` sign stipulations
       only, and an open question with a held answer takes `?+` or `?!`.
@@ -17,16 +17,16 @@
 - [ ] Review how ontology cascades — ruled vs wanted. The owner,
       2026-09-01: "I don't think that's how ontology cascades, or not
       how it should, at least." The ruled form is CONTAINMENT_ADMITS
-      (`design.claims.kb/ownership.kb/containment-admits-without-an-arrow.md`,
+      (`design/ownership/containment-admits-without-an-arrow.md`,
       standing bare): a descendant reads every word its container
       stipulates, no arrow needed; `ledger.py`'s `Theory.container`
       docstring restates it and the ownership law computes with it.
       Reconcile that against the owner's doubt. The outcome also sets
       the scope rule for `non-claim-tokens:` — NON_CLAIM_FIELD
-      (`design.claims.kb/notation.kb/the-non-claim-list-rides-the-defining-claim.md`)
+      (`design/notation/the-non-claim-list-rides-the-defining-claim.md`)
       holds the minimal reading (declaring theory's interior) until
       this rules
-- [ ] Wire design.claims.kb's `why:` edges: 27 claims carry only 3
+- [ ] Wire `design/`'s `why:` edges: 27 claims carry only 3
       `why:` edges -- ccomps reports 25 components (found 2026-08-09 by
       the new llm-claims-kb/bin/llm-claims-kb-graph; its SKILL.md
       names arrows-in-prose-not-frontmatter as the failure the file
@@ -42,7 +42,7 @@
       attention, poset, replay + provenance-map convention), distilled
       from the prototype.llm-stet serialization audit; details the
       rebase plan's "ledger gains lint" leg
-- [ ] Settle `design.claims.kb/notation.kb/how-decided-but-unbuilt-intent-is-marked.md`
+- [ ] Settle `design/notation/how-decided-but-unbuilt-intent-is-marked.md`
       (DECIDED_UNBUILT, `open`) -- TBD, current proposal there is a
       strawman, not a decision
 - [ ] USER: re-paste the SKILL.md Core block into claude.ai preferences
@@ -51,7 +51,7 @@
       place of the self-describing one; 2026-07-28 — `<-` no longer
       claims "entailment", per `skill.kb/must-read.kb/when/writing-or-reading-an-arrow.md`;
       2026-08-15 — policy 4, every render is a patch)
-- [ ] Give `good-smells.kb/` something it can fail. All 11 entries were
+- [ ] Give `good-smells/` something it can fail. All 11 entries were
       read off the finished notation in one conversation, so the notation
       satisfies every one by construction and 8 stand at `open`. A
       criterion nothing can fail is a description, not a criterion. Two
@@ -59,7 +59,7 @@
   - [ ] Score the criteria against the alternatives this design already
         rejected — `superseded` as a status, `obligated` as a status, the
         `'` sigil, node types beyond claims, formal entailment arrows.
-        Several are recorded as foils in `design.claims.kb/notation.kb/`
+        Several are recorded as foils in `design/notation/`
         bodies. Build the matrix: a criterion that rejects nothing in the
         set is a retraction candidate; a rejected alternative no criterion
         rejects means the criteria are incomplete and we made a call we
@@ -71,7 +71,7 @@
   - [ ] Prediction to check the result against, recorded 2026-07-28:
         `DEMO`, `WRITING` and `IMAGE` will not survive as *criteria* —
         each judges our method rather than the notation, and any notation
-        with a good example passes `DEMO`. They relocate to `purpose.kb/`
+        with a good example passes `DEMO`. They relocate to `purpose/`
         or `skill.kb/` rather than being deleted. `NAME_LOCUS` degenerates
         to "we have persistent labels and they don't". The other seven
         discriminate. Being wrong here is the informative outcome
@@ -120,8 +120,8 @@
       `superseded-by[]` suggests array-valued (one claim replaced by
       several). Ruling lives in llm-claims-kb; filed here per the
       user's pointer
-- [ ] Seven files under `claims.kb/design.claims.kb/` link the skill's
+- [ ] Seven files under `claims.kb/design/` link the skill's
       `skill.kb/` or `SKILL.md` one level short (`../skill.kb/` from
-      `design.claims.kb/CLAUDE.md` resolves to `claims.kb/skill.kb`).
+      `design/CLAUDE.md` resolves to `claims.kb/skill.kb`).
       `llm-kb/bin/llm.kb-validate-links llm-claims` lists them. Broken
       before 2026-11-25; found by the quality-passes burn-down, unit 004.

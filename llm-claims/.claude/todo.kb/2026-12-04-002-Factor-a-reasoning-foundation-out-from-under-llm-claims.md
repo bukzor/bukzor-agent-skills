@@ -91,7 +91,7 @@ skill went on to use.
 ## Before any of it
 
 - [ ] One account of the reasoning. `structure`
-      (`../../claims.kb/design.claims.kb/structure.md`) and the fleet's
+      (`../../claims.kb/design/structure.md`) and the fleet's
       `standing` theory (`../../../docs/dev/claims.kb/strata.claims.kb/standing.kb/`)
       are two, unreconciled
 - [ ] The owner pivots the explicit form into an object model: in-memory

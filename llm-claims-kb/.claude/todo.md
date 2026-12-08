@@ -57,10 +57,10 @@ managed-by: Skill(llm-subtask)
       Ruled 2026-09-01: "Skeleton is a valid albeit empty ledger, and
       should continue to be" — skeletons stay discovered. The
       label-pollution worry dissolves under NON_CLAIM_TOKENS
-      (llm-claims notation.kb): the fleet stops gating mentions and
+      (llm-claims `notation/`): the fleet stops gating mentions and
       becomes at most a "defined in X" hint
 - [x] Build the mention-gate reform once its open policies rule —
-      policies in llm-claims `design.claims.kb/notation.kb/`:
+      policies in llm-claims `claims.kb/design/notation/`:
   - [x] Mirror LABEL_MIN's two-character floor in `MENTION`
         (`mentions.py`); the schema pattern now enforces it at write
         time. Done 2026-09-01 — the mention form carries the schema's
