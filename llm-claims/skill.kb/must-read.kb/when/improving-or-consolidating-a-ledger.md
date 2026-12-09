@@ -21,4 +21,4 @@ Three passes, in this order, each over the whole ledger:
 
 [claim-freshness]: ../../quality-passes.kb/claim-freshness.md
 [stated-choices]: ../../quality-passes.kb/stated-choices.md
-[smoothing]: ../../quality-passes.kb/smoothing.md
+[smoothing]: ../../quality-passes.kb/smoothing--trace-up-and-down.md

@@ -12,7 +12,7 @@ finding means, how it is repaired. A pass names no occasion; an entry in
 - **Before presenting claims, committing a ledger file, or handing a
   ledger off** -- `./procedures.kb/run-quality-passes.md` runs them in
   tiers.
-- **At consolidation** -- `quality-passes.kb/smoothing.md`, the walk over
+- **At consolidation** -- `quality-passes.kb/smoothing--trace-up-and-down.md`, the walk over
   every claim of the ledger. No tier of the sweep runs it.
 
 ## Naming convention
