@@ -8,6 +8,9 @@ Repo-level list. Skill-scoped work lives in each skill's own
 - [ ] .claude/todo.kb/2026-12-04-000-Revise-the-fleet--push-down-fold-split.md
       -- the owner's brief: push content down by LOAD_COST, consider folds
       by SHARED_NEED and splits by OCCASION_SPLIT; measure real loads first
+- [ ] Split the repo by kind: `skills/` and `plugins/` (a marketplace), the
+      owner's rulings 2026-12-10 --
+      .claude/todo.kb/2026-12-10-000-Split-the-repo-by-kind--skills-and-plugins.md
 - [ ] Skill guidance still mandates per-repo re-declaration of a skill whose
       own `description:` already names the occasion — a pre-triggers leftover.
       llm-kb contradicts itself: SKILL.md says a root CLAUDE.md "needs no
