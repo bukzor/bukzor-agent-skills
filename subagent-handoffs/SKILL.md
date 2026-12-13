@@ -84,6 +84,11 @@ from `templates/CLAUDE.md`, and start each brief from `templates/brief.md`.
 
 - An **open** handoff file states the current truth. An amendment is an
   in-place edit; a mistake is deleted, not documented.
+  - An edit adds to what a running agent has read; it takes nothing away.
+    When the amendment withdraws something (a leak, a bias, a wrong
+    premise), stop the agent, edit, and start a fresh one on the edited
+    file. ([!@bukzor] 2026-12-13: "amend handoff protocol to handle
+    un-amendable context problems")
 - A **done** handoff file is a frozen record of what that agent did. It is
   never updated. A later correction is a new unit, or an edit to the
   fact's home. It is kept only until its work is accepted; then cleanup
@@ -128,7 +133,8 @@ for the user's review and waits. The close commit says who accepted:
    - a decision that belongs to the user goes to the user, briefly.
 6. **Amend** in the fact's home, never in chat, and commit it. Then
    `grep -l {{home}} {{plan}}.kb/*.md` finds the briefs that read it: message
-   each open one "reread {{path}}". A done unit that the change invalidates
+   each open one "reread {{path}}", or restart it where the change
+   withdraws what it has read (Tense). A done unit that the change invalidates
    gets follow-up work: a new unit, or the coordinator's own commit when
    that costs less.
 7. **Resume** after an interruption: the open handoff files are the

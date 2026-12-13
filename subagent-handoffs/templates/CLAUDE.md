@@ -28,7 +28,9 @@ copies them.
    `open` while it works; at the end it sets `status: done`, commits its
    unit, and replies with the path only.
 3. While open, a later instruction is an in-place edit of the brief, and the
-   message is just "reread {{path}}". Once done, the file is a frozen record:
+   message is just "reread {{path}}". An edit cannot take back what the agent has
+   read: to withdraw something (a leak, a bias, a wrong premise), stop the
+   agent, edit, and start a fresh one. Once done, the file is a frozen record:
    nobody updates it, and a correction is a new unit.
 
 ## Every agent, every task
