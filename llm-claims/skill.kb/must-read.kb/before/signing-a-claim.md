@@ -16,6 +16,14 @@ remains; the `+` then stands on its own merit (PLUS_DUTY). A `!` is the
 opposite motion -- the user's judgment is already spent, and
 recording it is what makes it reusable.
 
+> [!@bukzor] 2026-12-15, c2c75d77, sensatim: before stipulating,
+> consider whether underlying claims exist, or should, that carry it.
+
+Where nothing on file settles the claim, ask what premises should: a
+fact a check would confirm, or a goal more basic than the claim. Write
+those, and the claim goes bare over arrows to them. Sign only the
+choice no premise could make.
+
 > [!DRAFT] agent-authored 2026-11-25, vetoable
 
 A `!` puts the user's name on the line, so the line says what they
